@@ -985,38 +985,6 @@
         }
       }
     },
-    "Agents" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Agenten"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Agents"
-          }
-        }
-      }
-    },
-    "Agents can use the library" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Agenten können die Bibliothek verwenden"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Agents can use the library"
-          }
-        }
-      }
-    },
     "Agents work on this Mac’s library, and their changes sync like yours. They never see the Google Books key and can’t change Settings." : {
       "localizations" : {
         "de" : {
@@ -1505,22 +1473,6 @@
         }
       }
     },
-    "Buchhalter doesn’t let agents use the library. Turn it on in Buchhalter’s Settings → Agents." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Buchhalter lässt keine Agenten an die Bibliothek. Schalte es in den Einstellungen von Buchhalter unter Agenten ein."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Buchhalter doesn’t let agents use the library. Turn it on in Buchhalter’s Settings → Agents."
-          }
-        }
-      }
-    },
     "Buchhalter is the user’s book library on this Mac. Ids come from the list and get tools. Dates are written like 2026-11-23. Buchhalter can’t undo an agent’s changes: ask the user before you delete anything." : {
       "localizations" : {
         "de" : {
@@ -1581,6 +1533,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Buchhalter needs your permission to copy the library from before the first sync. Choose the folder “Buchhalter” and click Open."
+          }
+        }
+      }
+    },
+    "Buchhalter’s MCP server is off. Turn on “MCP Server enabled” in Buchhalter’s Settings → MCP Server." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der MCP-Server von Buchhalter ist aus. Schalte „MCP-Server aktiviert“ in den Einstellungen von Buchhalter unter MCP-Server ein."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buchhalter’s MCP server is off. Turn on “MCP Server enabled” in Buchhalter’s Settings → MCP Server."
           }
         }
       }
@@ -4021,22 +3989,6 @@
         }
       }
     },
-    "Let agents use the library" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Agenten dürfen die Bibliothek verwenden"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Let agents use the library"
-          }
-        }
-      }
-    },
     "Library" : {
       "localizations" : {
         "de" : {
@@ -4257,6 +4209,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "MCP Server"
+          }
+        }
+      }
+    },
+    "MCP Server enabled" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MCP-Server aktiviert"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MCP Server enabled"
+          }
+        }
+      }
+    },
+    "MCP Server enabled (%lld)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MCP-Server aktiviert (%lld)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MCP Server enabled (%lld)"
           }
         }
       }
@@ -5085,58 +5069,18 @@
         }
       }
     },
-    "On · %lld agents connected" : {
-      "localizations" : {
-        "de" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "An · %lld Agent verbunden"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "An · %lld Agenten verbunden"
-                }
-              }
-            }
-          }
-        },
-        "en" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "On · %lld agent connected"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "On · %lld agents connected"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "On · No agent connected" : {
+    "On" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "An · Kein Agent verbunden"
+            "value" : "An"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "On · No agent connected"
+            "value" : "On"
           }
         }
       }
@@ -5285,18 +5229,18 @@
         }
       }
     },
-    "Opens the Agents settings" : {
+    "Opens the MCP Server settings" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Öffnet die Einstellungen für Agenten"
+            "value" : "Öffnet die MCP-Server-Einstellungen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Opens the Agents settings"
+            "value" : "Opens the MCP Server settings"
           }
         }
       }
@@ -6885,18 +6829,18 @@
         }
       }
     },
-    "The agent starts the command itself and talks to it over standard input and output. Buchhalter must be open, with “Let agents use the library” on." : {
+    "The agent starts the command itself and talks to it over standard input and output. Buchhalter must be open, with “MCP Server enabled” turned on." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Der Agent startet den Befehl selbst und spricht über Standardeingabe und -ausgabe mit ihm. Buchhalter muss geöffnet sein, mit „Agenten dürfen die Bibliothek verwenden“ eingeschaltet."
+            "value" : "Der Agent startet den Befehl selbst und spricht über Standardeingabe und -ausgabe mit ihm. Buchhalter muss geöffnet sein, mit „MCP-Server aktiviert“ eingeschaltet."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The agent starts the command itself and talks to it over standard input and output. Buchhalter must be open, with “Let agents use the library” on."
+            "value" : "The agent starts the command itself and talks to it over standard input and output. Buchhalter must be open, with “MCP Server enabled” turned on."
           }
         }
       }

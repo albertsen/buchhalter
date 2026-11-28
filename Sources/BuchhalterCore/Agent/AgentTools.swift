@@ -1,7 +1,7 @@
 import Foundation
 import SwiftData
 
-/// What an agent's call changed, for "Last change" in Settings → Agents.
+/// What an agent's call changed, for "Last change" in Settings → MCP Server.
 public struct AgentChange: Sendable, Equatable {
     /// The tool's title, as the window names the action ("Add Book").
     public var action: String

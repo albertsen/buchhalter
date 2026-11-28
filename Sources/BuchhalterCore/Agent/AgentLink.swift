@@ -25,7 +25,7 @@ public enum AgentLink {
     }
 }
 
-/// The lines Settings → Agents offers to copy, for the helper inside the
+/// The lines Settings → MCP Server offers to copy, for the helper inside the
 /// copy of Buchhalter that is running.
 public struct AgentSetupLines: Sendable, Equatable {
     public var helperPath: String

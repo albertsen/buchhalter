@@ -1,8 +1,8 @@
 import SwiftUI
 
 /// The line at the very bottom of the sidebar while the MCP server is on.
-/// It says only that agents may use the library, never what they do. A
-/// click opens Settings on the Agents tab.
+/// It says only that the server is on, never what agents do. A click
+/// opens Settings on the MCP Server tab.
 struct SidebarAgentsLine: View {
     @Environment(\.agentsLine) private var line
 
@@ -15,7 +15,7 @@ struct SidebarAgentsLine: View {
                     .font(.system(size: 11))
                     .foregroundStyle(Theme.accent)
                     .accessibilityHidden(true)
-                Text("Agents can use the library")
+                Text("MCP Server enabled (\(line.connected))")
                     .font(.system(size: 11))
                     .foregroundStyle(.secondary)
                     .lineLimit(2)
@@ -25,6 +25,6 @@ struct SidebarAgentsLine: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityHint(Text("Opens the Agents settings"))
+        .accessibilityHint(Text("Opens the MCP Server settings"))
     }
 }

@@ -1,7 +1,7 @@
 import Foundation
 
 /// The agent's name and version, from `initialize`. The app shows the name
-/// in Settings → Agents.
+/// in Settings → MCP Server.
 public struct AgentClientInfo: Sendable, Equatable {
     public var name: String
     public var version: String
@@ -25,7 +25,7 @@ public struct AgentClientInfo: Sendable, Equatable {
 public enum AgentLinkState: Sendable, Equatable {
     /// The app is open and lets agents use the library.
     case on
-    /// The app is open, but the checkbox in Settings → Agents is off.
+    /// The app is open, but the checkbox in Settings → MCP Server is off.
     case off
     /// Nothing answered on the port: the app is closed.
     case notOpen

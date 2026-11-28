@@ -13,7 +13,7 @@ Design: https://claude.ai/artifact/KWjhfRAqkfyM8d4sYB3ggT (section "MCP Server")
 
 ### Turning it on
 
-Settings gets a third tab after Book Lookup and iCloud: `Agents` / `Agenten`. Its section `MCP Server` / `MCP-Server` has one checkbox, "Let agents use the library" / "Agenten dürfen die Bibliothek verwenden", off on a new Mac. Under it: "While Buchhalter is open, an agent such as Claude or Codex can do what you can do in the app: find and read books, add and edit them, track readings, keep collections, and look up covers and synopses." / "Solange Buchhalter geöffnet ist, kann ein Agent wie Claude oder Codex alles tun, was du in der App tun kannst: Bücher finden und lesen, hinzufügen und bearbeiten, Lektüren festhalten, Sammlungen pflegen und Cover und Klappentexte suchen."
+Settings gets a third tab after Book Lookup and iCloud: `MCP Server` / `MCP-Server`. Its section `MCP Server` / `MCP-Server` has one checkbox, "MCP Server enabled" / "MCP-Server aktiviert", off on a new Mac. Under it: "While Buchhalter is open, an agent such as Claude or Codex can do what you can do in the app: find and read books, add and edit them, track readings, keep collections, and look up covers and synopses." / "Solange Buchhalter geöffnet ist, kann ein Agent wie Claude oder Codex alles tun, was du in der App tun kannst: Bücher finden und lesen, hinzufügen und bearbeiten, Lektüren festhalten, Sammlungen pflegen und Cover und Klappentexte suchen."
 
 The choice is kept per Mac and survives a relaunch. With it on, the server starts with Buchhalter and stops when Buchhalter quits. Turning it off disconnects every agent at once.
 
@@ -21,13 +21,13 @@ The footnote reads "Agents work on this Mac’s library, and their changes sync 
 
 ### Status
 
-A status box like the one in the iCloud tab:
+A status box like the one in the iCloud tab. In every state its second row is `Connected` / `Verbunden` with the number of connected agents only: 0, 1, 2 (0 while the server is off or has a problem).
 
 | State | Status line | Below |
 |---|---|---|
 | Off | ● grey "Off" / "Aus" | — |
-| On, nothing connected | ● green "On · No agent connected" / "An · Kein Agent verbunden" | Last change: "None yet" / "Noch keine". Hint: "Add Buchhalter to your agent below, then ask it about your books." / "Füge Buchhalter unten zu deinem Agenten hinzu und frag ihn dann nach deinen Büchern." |
-| On, connected | ● green "On · 1 agent connected", "On · 2 agents connected" / "An · 1 Agent verbunden", "An · 2 Agenten verbunden" | Connected: the names the agents give ("Claude Code, Codex"). Last change: the day, the time and the change, as the app names it, with the book or collection ("Today, 14:32 · Add Book: “Der Zauberberg”" / "Heute, 14:32 · Buch hinzufügen: „Der Zauberberg“") |
+| On, nothing connected | ● green "On" / "An" | Connected: 0. Last change: "None yet" / "Noch keine". Hint: "Add Buchhalter to your agent below, then ask it about your books." / "Füge Buchhalter unten zu deinem Agenten hinzu und frag ihn dann nach deinen Büchern." |
+| On, connected | ● green "On" / "An" | Connected: the number, "1", "2". Last change: the day, the time and the change, as the app names it, with the book or collection ("Today, 14:32 · Add Book: “Der Zauberberg”" / "Heute, 14:32 · Buch hinzufügen: „Der Zauberberg“") |
 | Problem | ● red "Can’t start the MCP server" / "MCP-Server kann nicht starten" | "The connection for agents couldn’t be opened. Agents can’t use the library until it starts." / "Die Verbindung für Agenten konnte nicht geöffnet werden. Agenten können die Bibliothek erst verwenden, wenn sie startet." and a `Try Again` / `Erneut versuchen` button |
 
 The box updates while the tab is open. "Last change" covers the time since Buchhalter was opened; reading the library is not a change.
@@ -48,7 +48,7 @@ Only agents running on this Mac can connect. Nothing is reachable from the netwo
 
 ### In the main window
 
-While the server is on, the bottom of the sidebar shows a line with the server icon: "Agents can use the library" / "Agenten können die Bibliothek verwenden". It shows whether or not an agent is connected and whatever the agents do. A click opens Settings → Agents. When the iCloud line shows too, the agents line sits below it. Turning the server off removes the line.
+While the server is on, the bottom of the sidebar shows a line with the server icon and the number of connected agents in brackets: "MCP Server enabled (1)" / "MCP-Server aktiviert (1)", "(0)" when none is. It shows whether or not an agent is connected and whatever the agents do. A click opens Settings → MCP Server. When the iCloud line shows too, the agents line sits below it. Turning the server off removes the line.
 
 Nothing else in the window shows what agents do: no progress, no alerts, no badges. Their changes appear in the lists and the detail as a change synced from another device does.
 
@@ -86,7 +86,7 @@ Everything an agent receives is in the app's language: the descriptions of what 
 ### When the agent can't reach the library
 
 - **Buchhalter is not open:** "Buchhalter isn’t open. Open Buchhalter and try again." / "Buchhalter ist nicht geöffnet. Öffne Buchhalter und versuche es noch einmal."
-- **The server is off:** "Buchhalter doesn’t let agents use the library. Turn it on in Buchhalter’s Settings → Agents." / "Buchhalter lässt keine Agenten an die Bibliothek. Schalte es in den Einstellungen von Buchhalter unter Agenten ein."
+- **The server is off:** "Buchhalter’s MCP server is off. Turn on “MCP Server enabled” in Buchhalter’s Settings → MCP Server." / "Der MCP-Server von Buchhalter ist aus. Schalte „MCP-Server aktiviert“ in den Einstellungen von Buchhalter unter MCP-Server ein."
 - **Buchhalter quits during a request:** the request ends with the first message; a change that was already saved stays.
 
 ### Future features
@@ -95,19 +95,19 @@ The server always covers the whole app: a new feature that adds something the us
 
 ## Goals
 
-- Settings has an Agents tab; the checkbox is off on a new Mac and stays as set after a relaunch.
+- Settings has an MCP Server tab; the checkbox is off on a new Mac and stays as set after a relaunch.
 - With the checkbox off, Claude Code gets "Buchhalter doesn’t let agents use the library…" when asked about the library.
 - With Buchhalter closed, Claude Code gets "Buchhalter isn’t open…".
 - After pasting the copied Claude Code line into the Terminal, Claude Code lists the books in Reading; the same works for Claude Desktop and Codex with their lines.
-- The status shows "On · 1 agent connected" and "Claude Code" while Claude Code is connected, and the last change after it adds a book.
-- The sidebar shows "Agents can use the library" while the server is on, and a click on it opens Settings → Agents.
+- The status shows "On" and Connected "1" while Claude Code is connected, the sidebar "MCP Server enabled (1)", and the last change after it adds a book.
+- The sidebar shows "MCP Server enabled" while the server is on, and a click on it opens Settings → MCP Server.
 - Asked "add Der Zauberberg by Thomas Mann and look it up", the agent adds the book with the data, cover and synopsis Complete would give, and it appears in All Books on the Mac and, after a sync, on the iPhone.
 - Asked to finish a book with 4.5 stars, the agent sets Finished with today's date and 4½ stars; the book moves from Reading to Read.
 - Asked to delete a book, the agent asks first; after the yes the book is gone, and ⌘Z in the window does not bring it back.
 - Adding a book whose ISBN is already in the library names the existing book and adds nothing.
 - An agent's change does not appear in Edit → Undo, and the user's own last step stays undoable after it.
 - An agent can do each of the actions listed under "What an agent can do", and nothing in Settings.
-- With the app in German, the agent's results and errors are in German, and the Agents tab and the sidebar line are in German.
+- With the app in German, the agent's results and errors are in German, and the MCP Server tab and the sidebar line are in German.
 
 ## Non-goals
 

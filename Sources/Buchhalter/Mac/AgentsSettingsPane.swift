@@ -4,7 +4,7 @@ import BuchhalterCore
 
 // Mac-only: agents connect to the Mac app; iOS has no server.
 
-/// The Agents tab: the checkbox that lets agents use the library, the
+/// The MCP Server tab: the MCP Server enabled checkbox, the
 /// server's status, and the lines to add Buchhalter to an agent.
 struct AgentsSettingsPane: View {
     @Environment(AgentServer.self) private var server
@@ -36,7 +36,7 @@ struct AgentsSettingsPane: View {
         VStack(alignment: .leading, spacing: 10) {
             Text("MCP Server").font(.system(size: 13, weight: .semibold))
             Toggle(isOn: Binding(get: { server.isEnabled }, set: { server.setEnabled($0) })) {
-                Text("Let agents use the library").font(.system(size: 13))
+                Text("MCP Server enabled").font(.system(size: 13))
             }
             .toggleStyle(.checkbox)
             Text("While Buchhalter is open, an agent such as Claude or Codex can do what you can do in the app: find and read books, add and edit them, track readings, keep collections, and look up covers and synopses.")
@@ -70,6 +70,11 @@ struct AgentsSettingsPane: View {
                 .fontWeight(.semibold)
                 .foregroundStyle(statusColor)
             }
+            // Always there, with just the number: 0 while the server is off.
+            GridRow {
+                label("Connected")
+                Text(server.status == .on ? server.clientNames.count : 0, format: .number)
+            }
             switch server.status {
             case .off:
                 EmptyView()
@@ -80,12 +85,6 @@ struct AgentsSettingsPane: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
             case .on:
-                if !server.clientNames.isEmpty {
-                    GridRow {
-                        label("Connected")
-                        Text(verbatim: server.clientNames.formatted(.list(type: .and).locale(locale)))
-                    }
-                }
                 GridRow {
                     label("Last change")
                     if let last = server.lastChange {
@@ -111,7 +110,7 @@ struct AgentsSettingsPane: View {
     private var statusText: String {
         switch server.status {
         case .off: messages.statusOff
-        case .on: messages.statusOn(connected: server.clientNames.count)
+        case .on: messages.statusOn
         case .problem: messages.statusProblem
         }
     }
@@ -222,7 +221,7 @@ struct AgentsHelpSheet: View {
                 }
             }
             .font(.system(size: 12))
-            Text("The agent starts the command itself and talks to it over standard input and output. Buchhalter must be open, with “Let agents use the library” on.")
+            Text("The agent starts the command itself and talks to it over standard input and output. Buchhalter must be open, with “MCP Server enabled” turned on.")
                 .font(.system(size: 11))
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -238,14 +237,14 @@ struct AgentsHelpSheet: View {
 }
 
 /// Fills `AgentsLine` for the sidebar: on while the server is, and a click
-/// opens Settings on the Agents tab.
+/// opens Settings on the MCP Server tab.
 struct AgentsLineModifier: ViewModifier {
     @Environment(AgentServer.self) private var server
     @Environment(\.openSettings) private var openSettings
     @AppStorage(SyncDefaults.settingsTab) private var settingsTab = "bookLookup"
 
     func body(content: Content) -> some View {
-        content.environment(\.agentsLine, AgentsLine(isOn: server.isEnabled, openSettings: {
+        content.environment(\.agentsLine, AgentsLine(isOn: server.isEnabled, connected: server.clientNames.count, openSettings: {
             settingsTab = "agents"
             openSettings()
         }))

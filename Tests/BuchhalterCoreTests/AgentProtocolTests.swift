@@ -220,7 +220,7 @@ struct AgentSetupLinesTests {
 
     @Test func theStatusTexts() {
         let messages = AgentMessages()
-        #expect(messages.statusOn(connected: 0) == "On · No agent connected")
+        #expect(messages.statusOn == "On")
         let now = Date.now
         let line = messages.lastChange(AgentChange(action: "Add Book", subject: "Der Zauberberg"), at: now, now: now)
         #expect(line.hasSuffix("· Add Book: “Der Zauberberg”"))

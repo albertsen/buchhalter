@@ -19,7 +19,7 @@ public struct AgentMessages: Sendable {
     }
 
     public var off: String {
-        String(localized: "Buchhalter doesn’t let agents use the library. Turn it on in Buchhalter’s Settings → Agents.", locale: locale)
+        String(localized: "Buchhalter’s MCP server is off. Turn on “MCP Server enabled” in Buchhalter’s Settings → MCP Server.", locale: locale)
     }
 
     public var instructions: String {
@@ -34,17 +34,13 @@ public struct AgentMessages: Sendable {
         String(localized: "Buchhalter can’t read the file “\(path)”.", locale: locale)
     }
 
-    // MARK: Settings → Agents
+    // MARK: Settings → MCP Server
 
     public var statusOff: String { String(localized: "Off", locale: locale) }
+    /// The number of connected agents has its own row, "Connected".
+    public var statusOn: String { String(localized: "On", locale: locale) }
     public var statusProblem: String { String(localized: "Can’t start the MCP server", locale: locale) }
     public var noneYet: String { String(localized: "None yet", locale: locale) }
-
-    /// "On · No agent connected", "On · 1 agent connected", "On · 2 agents connected".
-    public func statusOn(connected: Int) -> String {
-        if connected == 0 { return String(localized: "On · No agent connected", locale: locale) }
-        return String(localized: "On · \(connected) agents connected", locale: locale)
-    }
 
     /// "Today, 14:32 · Add Book: “Der Zauberberg”".
     public func lastChange(_ change: AgentChange, at date: Date, now: Date = .now, timeZone: TimeZone = .current) -> String {
