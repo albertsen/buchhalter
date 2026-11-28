@@ -10,6 +10,7 @@ let package = Package(
         .library(name: "BuchhalterKeychain", targets: ["BuchhalterKeychain"]),
         .executable(name: "buchhalter", targets: ["Buchhalter"]),
         .executable(name: "buchhalter-cli", targets: ["BuchhalterCLI"]),
+        .executable(name: "buchhalter-mcp", targets: ["BuchhalterMCP"]),
     ],
     targets: [
         // Display-free core: model, store, operations and pure logic.
@@ -41,6 +42,13 @@ let package = Package(
                 .swiftLanguageMode(.v6),
                 .defaultIsolation(MainActor.self),
             ]
+        ),
+        // `buchhalter-mcp`: the MCP server agents start, inside the app bundle.
+        // It hands the tools to the running app over 127.0.0.1.
+        .executableTarget(
+            name: "BuchhalterMCP",
+            dependencies: ["BuchhalterCore"],
+            swiftSettings: [.swiftLanguageMode(.v6)]
         ),
         .testTarget(
             name: "BuchhalterCoreTests",

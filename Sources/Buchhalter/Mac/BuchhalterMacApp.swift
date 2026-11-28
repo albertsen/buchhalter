@@ -12,7 +12,9 @@ struct BuchhalterApp: App {
     /// iCloud status for Settings and the sidebar; off for a scratch store.
     private let syncMonitor: CloudSyncMonitor
     /// The book sources and the Google Books key, shared by the main window and Settings.
-    @State private var sources = BookSources()
+    @State private var sources: BookSources
+    /// The MCP server's end in the app: agents reach the library through it.
+    private let agentServer: AgentServer
 
     init() {
         // The one job of the schema bundle: it never opens the library.
@@ -52,6 +54,12 @@ struct BuchhalterApp: App {
         }
         monitor.start()
         syncMonitor = monitor
+
+        let sources = BookSources()
+        _sources = State(initialValue: sources)
+        let server = AgentServer(container: container, sources: sources)
+        server.start()
+        agentServer = server
     }
 
     /// The order of the built-in lists was a preference of the old app; with
@@ -73,6 +81,9 @@ struct BuchhalterApp: App {
                 .environment(\.bookLookup, sources.lookup)
                 .environment(\.scanFeedback, .mac)
                 .modifier(SyncActionsModifier())
+                // The modifier reads the server, so the server goes in outside it.
+                .modifier(AgentsLineModifier())
+                .environment(agentServer)
                 .task { await sources.refreshKey() }
         }
         .modelContainer(container)
@@ -84,6 +95,7 @@ struct BuchhalterApp: App {
             SettingsView()
                 .environment(sources)
                 .environment(syncMonitor)
+                .environment(agentServer)
                 .modifier(SyncActionsModifier())
                 .modelContainer(container)
                 .task { await sources.refreshKey() }

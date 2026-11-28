@@ -25,7 +25,7 @@ enum SyncDefaults {
     static let legacyCopyDate = "legacyCopyDate"
     /// Set once the one-time sheet was closed.
     static let syncNoticeShown = "syncNoticeShown"
-    /// The Settings tab to show: `bookLookup` or `iCloud`.
+    /// The Settings tab to show: `bookLookup`, `iCloud` or `agents` (Mac).
     static let settingsTab = "settingsTab"
     static let lastSynced = "iCloudLastSynced"
     static let firstTransfer = "iCloudFirstTransfer"

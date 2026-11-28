@@ -12,6 +12,7 @@ struct SidebarView: View {
     /// Nil only on an iPhone, where it means the Library screen itself.
     @Binding var selection: LibraryListID?
     @Environment(CloudSyncMonitor.self) private var syncMonitor
+    @Environment(\.agentsLine) private var agentsLine
 
     /// The user's order of the Library rows (`LibraryListOrder`).
     private var libraryOrder: LibraryListOrder { ListSettings.libraryListOrder(among: settings) }
@@ -66,6 +67,9 @@ struct SidebarView: View {
                     Spacer()
                 }
                 #endif
+                if agentsLine.isOn {
+                    SidebarAgentsLine()
+                }
             }
             .padding(.horizontal, 14)
             .padding(.vertical, 10)

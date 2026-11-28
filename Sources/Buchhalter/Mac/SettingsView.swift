@@ -3,9 +3,8 @@ import AppKit
 
 // Mac-only: the `Settings` scene's content. The panes themselves are shared-ready.
 
-/// The Settings window: Book Lookup and iCloud. The toolbar leaves room for
-/// more tabs, such as the Assistant's keys later. The selected tab is stored
-/// so the sidebar's sync line can open it on iCloud.
+/// The Settings window: Book Lookup, iCloud and Agents. The selected tab is
+/// stored so the sidebar's sync and agents lines can open theirs.
 struct SettingsView: View {
     @Environment(BookSources.self) private var sources
     @AppStorage(SyncDefaults.settingsTab) private var tab = "bookLookup"
@@ -17,6 +16,9 @@ struct SettingsView: View {
             }
             Tab("iCloud", systemImage: "icloud", value: "iCloud") {
                 ICloudSettingsPane()
+            }
+            Tab("Agents", systemImage: "powerplug", value: "agents") {
+                AgentsSettingsPane()
             }
         }
         .frame(width: 620)

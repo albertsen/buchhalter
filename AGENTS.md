@@ -30,6 +30,7 @@ The docs describe the current code only, never planned work. Specs under `specs/
 - Shared views (`Sources/Buchhalter/App`, `Sources/Buchhalter/Views`) compile for both apps: AppKit or UIKit only inside `#if os`. Mac-only code (menus, `Settings`, AppKit bridges) sits in `Sources/Buchhalter/Mac/`, iOS-only code in `iOS/Buchhalter/`; a shared file uses `#if os(macOS)` / `#if os(iOS)` only for a line or two. Build both after a shared change: `make app` and `make ios-sim`.
 - Never delete, move or modify the user's real library (the container folder above, and the old one in `~/Library/Application Support/Buchhalter/`), and never its iCloud data. Tests use in-memory containers. When you run the app from an agent, set `BUCHHALTER_HOME` to a scratch folder.
 - No third-party dependencies without asking.
+- Agents can do everything the window can do, through the MCP server (`Sources/BuchhalterCore/Agent/`). A change that adds something the user can do in the window adds its tool to `AgentToolCatalog` and `AgentTools` in the same change.
 - Network services (book lookup) sit behind protocols in `BuchhalterCore` with fakes; tests never hit the network. API keys live in the Keychain only, never in the store, files, logs or the repo.
 - Match the surrounding code: `///` doc comments that explain why, short `// MARK:` sections, no force unwraps, `@MainActor` for everything that touches the UI or the main `ModelContext`.
 

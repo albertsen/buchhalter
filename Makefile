@@ -1,5 +1,6 @@
 APP        := build/Buchhalter.app
 BIN        := .build/release/buchhalter
+MCP_BIN    := .build/release/buchhalter-mcp
 CATALOG    := Resources/Localizable.xcstrings
 INFO_CATALOG := Resources/InfoPlist.xcstrings
 INSTALLED  := /Applications/Buchhalter.app
@@ -23,13 +24,14 @@ SCHEMA_APP   := build/BuchhalterSchema.app
 .PHONY: build app install cli test strings icon isbn-ranges cloudkit-schema ios ios-sim ios-install clean
 
 # Rebuilt only when a source file is newer than the binary.
-$(BIN): $(SOURCES)
+$(BIN) $(MCP_BIN): $(SOURCES)
 	swift build -c release
 
 build: $(BIN)
 
 # Builds the signed, sandboxed bundle at $(1) with CloudKit environment $(2):
-# the binary, Info.plist, the icon, Google's attribution graphic, the compiled
+# the binary, buchhalter-mcp (the MCP server agents start; not sandboxed, and
+# signed before the bundle, whose seal covers it), Info.plist, the icon, Google's attribution graphic, the compiled
 # catalogs (en.lproj, de.lproj; InfoPlist.xcstrings gives the camera access
 # prompt its German text) and the provisioning profile. Texts live in the main
 # bundle, so SwiftUI and the core find them. The entitlements come from the
@@ -39,6 +41,7 @@ define bundle
 	rm -rf $(1)
 	mkdir -p $(1)/Contents/MacOS $(1)/Contents/Resources
 	cp $(BIN) $(1)/Contents/MacOS/Buchhalter
+	cp $(MCP_BIN) $(1)/Contents/MacOS/buchhalter-mcp
 	cp Resources/Info.plist $(1)/Contents/Info.plist
 	cp Resources/AppIcon.icns $(1)/Contents/Resources/AppIcon.icns
 	cp Resources/PoweredByGoogle.png $(1)/Contents/Resources/PoweredByGoogle.png
@@ -48,12 +51,13 @@ define bundle
 	sed -e 's/@TEAM_ID@/$(TEAM_ID)/g' -e 's/@BUNDLE_ID@/$(BUNDLE_ID)/g' \
 		-e 's/@CONTAINER_ID@/$(CONTAINER_ID)/g' -e 's/@CLOUDKIT_ENVIRONMENT@/$(2)/g' \
 		$(ENTITLEMENTS) > $(1).entitlements
+	codesign --force --options runtime --identifier $(BUNDLE_ID).mcp --sign "$(SIGN_ID)" $(1)/Contents/MacOS/buchhalter-mcp
 	codesign --force --options runtime --entitlements $(1).entitlements --sign "$(SIGN_ID)" $(1)
 endef
 
 # build/Buchhalter.app: CloudKit's production environment, the one the later
 # TestFlight and App Store versions use.
-app: $(BIN) $(CATALOG) $(INFO_CATALOG) Resources/Info.plist Resources/AppIcon.icns Resources/PoweredByGoogle.png $(ENTITLEMENTS)
+app: $(BIN) $(MCP_BIN) $(CATALOG) $(INFO_CATALOG) Resources/Info.plist Resources/AppIcon.icns Resources/PoweredByGoogle.png $(ENTITLEMENTS)
 	$(call bundle,$(APP),Production)
 	$(LSREGISTER) -f $(APP)
 
@@ -61,7 +65,7 @@ app: $(BIN) $(CATALOG) $(INFO_CATALOG) Resources/Info.plist Resources/AppIcon.ic
 # environment. Started once with `-initializeCloudKitSchema YES` it creates the
 # record types on a scratch store and quits; then "Deploy Schema Changes" in
 # the CloudKit Console makes them production's. Never used on the library.
-cloudkit-schema: $(BIN) $(CATALOG) $(INFO_CATALOG) Resources/Info.plist Resources/AppIcon.icns Resources/PoweredByGoogle.png $(ENTITLEMENTS)
+cloudkit-schema: $(BIN) $(MCP_BIN) $(CATALOG) $(INFO_CATALOG) Resources/Info.plist Resources/AppIcon.icns Resources/PoweredByGoogle.png $(ENTITLEMENTS)
 	$(call bundle,$(SCHEMA_APP),Development)
 
 # Replaces /Applications/Buchhalter.app. Only on the user's request.

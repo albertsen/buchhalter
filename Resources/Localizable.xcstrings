@@ -49,6 +49,22 @@
         }
       }
     },
+    "%@ · %@: “%@”" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$@: „%3$@“"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$@: “%3$@”"
+          }
+        }
+      }
+    },
     "%@, %@" : {
       "localizations" : {
         "de" : {
@@ -433,6 +449,22 @@
         }
       }
     },
+    "A Library row." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Zeile der Bibliothek."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Library row."
+          }
+        }
+      }
+    },
     "A book needs a title." : {
       "localizations" : {
         "de" : {
@@ -493,6 +525,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A copy of the library from before the first sync is kept on this Mac."
+          }
+        }
+      }
+    },
+    "A new book’s status. Without it, want_to_read." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Status eines neuen Buchs. Ohne Angabe want_to_read."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A new book’s status. Without it, want_to_read."
           }
         }
       }
@@ -625,6 +673,22 @@
         }
       }
     },
+    "Abandons the book being read." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bricht die Lektüre des Buchs ab, das gerade gelesen wird."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abandons the book being read."
+          }
+        }
+      }
+    },
     "Abandon…" : {
       "localizations" : {
         "de" : {
@@ -705,6 +769,38 @@
         }
       }
     },
+    "Add Buchhalter to your agent below, then ask it about your books." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Füge Buchhalter unten zu deinem Agenten hinzu und frag ihn dann nach deinen Büchern."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add Buchhalter to your agent below, then ask it about your books."
+          }
+        }
+      }
+    },
+    "Add Buchhalter to your agent once. It connects by itself whenever Buchhalter is open." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Füge Buchhalter einmal zu deinem Agenten hinzu. Er verbindet sich von selbst, wenn Buchhalter geöffnet ist."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add Buchhalter to your agent once. It connects by itself whenever Buchhalter is open."
+          }
+        }
+      }
+    },
     "Add and Scan Next" : {
       "localizations" : {
         "de" : {
@@ -733,6 +829,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Add author"
+          }
+        }
+      }
+    },
+    "Add the book even when the library already has its ISBN." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Buch auch hinzufügen, wenn die Bibliothek seine ISBN schon hat."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add the book even when the library already has its ISBN."
           }
         }
       }
@@ -837,6 +949,86 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "Adds a book. Only the title is required. A book whose ISBN is already in the library is not added unless add_even_if_duplicate is true." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fügt ein Buch hinzu. Nur der Titel ist nötig. Ein Buch, dessen ISBN schon in der Bibliothek ist, wird nur mit add_even_if_duplicate = true hinzugefügt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adds a book. Only the title is required. A book whose ISBN is already in the library is not added unless add_even_if_duplicate is true."
+          }
+        }
+      }
+    },
+    "Adds books to a collection." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fügt Bücher zu einer Sammlung hinzu."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adds books to a collection."
+          }
+        }
+      }
+    },
+    "Agents" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agenten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agents"
+          }
+        }
+      }
+    },
+    "Agents can use the library" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agenten können die Bibliothek verwenden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agents can use the library"
+          }
+        }
+      }
+    },
+    "Agents work on this Mac’s library, and their changes sync like yours. They never see the Google Books key and can’t change Settings." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agenten arbeiten mit der Bibliothek dieses Macs, ihre Änderungen werden wie deine synchronisiert. Sie sehen nie den Google-Books-Schlüssel und können die Einstellungen nicht ändern."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agents work on this Mac’s library, and their changes sync like yours. They never see the Google Books key and can’t change Settings."
           }
         }
       }
@@ -961,6 +1153,38 @@
         }
       }
     },
+    "An ISBN-10 or ISBN-13." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine ISBN-10 oder ISBN-13."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An ISBN-10 or ISBN-13."
+          }
+        }
+      }
+    },
+    "Any agent that can start a local MCP server can use Buchhalter. Add a server with these settings:" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeder Agent, der einen lokalen MCP-Server starten kann, kann Buchhalter verwenden. Füge einen Server mit diesen Einstellungen hinzu:"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Any agent that can start a local MCP server can use Buchhalter. Add a server with these settings:"
+          }
+        }
+      }
+    },
     "Applies to “%@” only." : {
       "localizations" : {
         "de" : {
@@ -973,6 +1197,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Applies to “%@” only."
+          }
+        }
+      }
+    },
+    "Arguments" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Argumente"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arguments"
           }
         }
       }
@@ -1217,6 +1457,22 @@
         }
       }
     },
+    "Buchhalter can’t read the file “%@”." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buchhalter kann die Datei „%@“ nicht lesen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buchhalter can’t read the file “%@”."
+          }
+        }
+      }
+    },
     "Buchhalter could not copy the library from %@. The old folder was not changed.\n\n%@" : {
       "localizations" : {
         "de" : {
@@ -1245,6 +1501,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Buchhalter could not open the library at %@. Nothing was changed.\n\n%@"
+          }
+        }
+      }
+    },
+    "Buchhalter doesn’t let agents use the library. Turn it on in Buchhalter’s Settings → Agents." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buchhalter lässt keine Agenten an die Bibliothek. Schalte es in den Einstellungen von Buchhalter unter Agenten ein."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buchhalter doesn’t let agents use the library. Turn it on in Buchhalter’s Settings → Agents."
+          }
+        }
+      }
+    },
+    "Buchhalter is the user’s book library on this Mac. Ids come from the list and get tools. Dates are written like 2026-11-23. Buchhalter can’t undo an agent’s changes: ask the user before you delete anything." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buchhalter ist die Bibliothek des Nutzers auf diesem Mac. Ids kommen von den list- und get-Werkzeugen. Daten werden wie 2026-11-23 geschrieben. Buchhalter kann die Änderungen eines Agenten nicht widerrufen: Frag den Nutzer, bevor du etwas löschst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buchhalter is the user’s book library on this Mac. Ids come from the list and get tools. Dates are written like 2026-11-23. Buchhalter can’t undo an agent’s changes: ask the user before you delete anything."
+          }
+        }
+      }
+    },
+    "Buchhalter isn’t open. Open Buchhalter and try again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buchhalter ist nicht geöffnet. Öffne Buchhalter und versuche es noch einmal."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buchhalter isn’t open. Open Buchhalter and try again."
           }
         }
       }
@@ -1409,6 +1713,22 @@
         }
       }
     },
+    "Can’t start the MCP server" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MCP-Server kann nicht starten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can’t start the MCP server"
+          }
+        }
+      }
+    },
     "Change Cover" : {
       "localizations" : {
         "de" : {
@@ -1421,6 +1741,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Change Cover"
+          }
+        }
+      }
+    },
+    "Changes a reading’s dates, stars or notes. Fields left out stay; null removes one." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ändert Daten, Sterne oder Notizen einer Lektüre. Weggelassene Felder bleiben; null entfernt eines."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changes a reading’s dates, stars or notes. Fields left out stay; null removes one."
+          }
+        }
+      }
+    },
+    "Changes how an author is sorted (“Mann, Thomas”), for all of the author’s books." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ändert, wie ein Autor sortiert wird („Mann, Thomas“), für alle seine Bücher."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changes how an author is sorted (“Mann, Thomas”), for all of the author’s books."
+          }
+        }
+      }
+    },
+    "Changes the fields given and leaves the others as they are. An empty text removes a field. Readings, collections and the cover have their own tools." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ändert die angegebenen Felder und lässt die anderen, wie sie sind. Ein leerer Text entfernt ein Feld. Lektüren, Sammlungen und das Cover haben eigene Werkzeuge."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changes the fields given and leaves the others as they are. An empty text removes a field. Readings, collections and the cover have their own tools."
           }
         }
       }
@@ -1617,6 +1985,22 @@
         }
       }
     },
+    "Command" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Befehl"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Command"
+          }
+        }
+      }
+    },
     "Complete" : {
       "localizations" : {
         "de" : {
@@ -1649,6 +2033,22 @@
         }
       }
     },
+    "Connect Other Agents" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andere Agenten verbinden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connect Other Agents"
+          }
+        }
+      }
+    },
     "Connect a camera or put an iPhone near this Mac. You can also type the ISBN." : {
       "localizations" : {
         "de" : {
@@ -1661,6 +2061,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Connect a camera or put an iPhone near this Mac. You can also type the ISBN."
+          }
+        }
+      }
+    },
+    "Connect an agent" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einen Agenten verbinden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connect an agent"
+          }
+        }
+      }
+    },
+    "Connected" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbunden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connected"
           }
         }
       }
@@ -1773,6 +2205,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Create an API key under Credentials."
+          }
+        }
+      }
+    },
+    "Creates a collection, optionally with books in it. Names are unique, ignoring case and accents." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legt eine Sammlung an, auf Wunsch gleich mit Büchern. Namen sind eindeutig, ohne Rücksicht auf Groß- und Kleinschreibung und Akzente."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creates a collection, optionally with books in it. Names are unique, ignoring case and accents."
           }
         }
       }
@@ -2029,6 +2477,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Delete “%@”?"
+          }
+        }
+      }
+    },
+    "Deletes a book with its readings, on all the user’s devices. Buchhalter can’t undo this." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Löscht ein Buch mit seinen Lektüren, auf allen Geräten des Nutzers. Buchhalter kann das nicht widerrufen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deletes a book with its readings, on all the user’s devices. Buchhalter can’t undo this."
+          }
+        }
+      }
+    },
+    "Deletes a collection. Its books stay in the library. Buchhalter can’t undo this." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Löscht eine Sammlung. Ihre Bücher bleiben in der Bibliothek. Buchhalter kann das nicht widerrufen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deletes a collection. Its books stay in the library. Buchhalter can’t undo this."
+          }
+        }
+      }
+    },
+    "Deletes one reading of a book. Buchhalter can’t undo this." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Löscht eine Lektüre eines Buchs. Buchhalter kann das nicht widerrufen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deletes one reading of a book. Buchhalter can’t undo this."
           }
         }
       }
@@ -2709,6 +3205,22 @@
         }
       }
     },
+    "Fills a book from an edition that look_up_book found, with its cover and synopsis. With book_id, only empty fields are filled, and fields with a different value are given back for you to decide. Without book_id, a new book is added." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Füllt ein Buch aus einer Ausgabe, die look_up_book gefunden hat, mit Cover und Klappentext. Mit book_id werden nur leere Felder gefüllt; Felder mit anderem Wert kommen zur Entscheidung zurück. Ohne book_id wird ein neues Buch hinzugefügt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fills a book from an edition that look_up_book found, with its cover and synopsis. With book_id, only empty fields are filled, and fields with a different value are given back for you to decide. Without book_id, a new book is added."
+          }
+        }
+      }
+    },
     "Find" : {
       "localizations" : {
         "de" : {
@@ -2769,6 +3281,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Finding Cover…"
+          }
+        }
+      }
+    },
+    "Finds a cover for a book without one in the book sources that are on, and saves it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sucht in den eingeschalteten Buchquellen ein Cover für ein Buch ohne Cover und sichert es."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finds a cover for a book without one in the book sources that are on, and saves it."
+          }
+        }
+      }
+    },
+    "Finds a synopsis for a book without one in the book sources that are on, preferring the book’s language, and saves it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sucht in den eingeschalteten Buchquellen einen Klappentext für ein Buch ohne Klappentext, am liebsten in der Sprache des Buchs, und sichert ihn."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finds a synopsis for a book without one in the book sources that are on, preferring the book’s language, and saves it."
           }
         }
       }
@@ -2869,6 +3413,38 @@
         }
       }
     },
+    "Finishes the book being read." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beendet das Buch, das gerade gelesen wird."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finishes the book being read."
+          }
+        }
+      }
+    },
+    "For a translation, the original’s language as an ISO 639-1 code." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bei einer Übersetzung die Sprache des Originals als ISO-639-1-Code."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For a translation, the original’s language as an ISO 639-1 code."
+          }
+        }
+      }
+    },
     "From Google Books" : {
       "localizations" : {
         "de" : {
@@ -2917,6 +3493,38 @@
         }
       }
     },
+    "Get Book" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buch abrufen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get Book"
+          }
+        }
+      }
+    },
+    "Get Cover" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cover abrufen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get Cover"
+          }
+        }
+      }
+    },
     "Get a Google Books Key" : {
       "localizations" : {
         "de" : {
@@ -2945,6 +3553,86 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Getting your library from iCloud…"
+          }
+        }
+      }
+    },
+    "Give a url, a file or image_base64." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib url, file oder image_base64 an."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Give a url, a file or image_base64."
+          }
+        }
+      }
+    },
+    "Give an ISBN, or a title and at least one author." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib eine ISBN an, oder einen Titel und mindestens einen Autor."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Give an ISBN, or a title and at least one author."
+          }
+        }
+      }
+    },
+    "Gives a book’s cover as an image." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gibt das Cover eines Buchs als Bild."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gives a book’s cover as an image."
+          }
+        }
+      }
+    },
+    "Gives a list or collection the default sort: Author, then Year Published." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gibt einer Liste oder Sammlung die Standardsortierung: Autor, dann Erscheinungsjahr."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gives a list or collection the default sort: Author, then Year Published."
+          }
+        }
+      }
+    },
+    "Gives one book with every field: authors in order, readings with dates, stars and notes, collections, synopsis and whether it has a cover." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gibt ein Buch mit allen Feldern: Autoren in ihrer Reihenfolge, Lektüren mit Daten, Sternen und Notizen, Sammlungen, Klappentext und ob es ein Cover hat."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gives one book with every field: authors in order, readings with dates, stars and notes, collections, synopsis and whether it has a cover."
           }
         }
       }
@@ -3157,6 +3845,22 @@
         }
       }
     },
+    "How to connect other agents…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andere Agenten verbinden…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How to connect other agents…"
+          }
+        }
+      }
+    },
     "How to get a key…" : {
       "localizations" : {
         "de" : {
@@ -3237,6 +3941,22 @@
         }
       }
     },
+    "Key" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schlüssel"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Key"
+          }
+        }
+      }
+    },
     "Language" : {
       "localizations" : {
         "de" : {
@@ -3249,6 +3969,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Language"
+          }
+        }
+      }
+    },
+    "Last change" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzte Änderung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last change"
           }
         }
       }
@@ -3285,6 +4021,22 @@
         }
       }
     },
+    "Let agents use the library" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agenten dürfen die Bibliothek verwenden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Let agents use the library"
+          }
+        }
+      }
+    },
     "Library" : {
       "localizations" : {
         "de" : {
@@ -3317,6 +4069,150 @@
         }
       }
     },
+    "List Authors" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autoren auflisten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "List Authors"
+          }
+        }
+      }
+    },
+    "List Author’s Books" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bücher eines Autors auflisten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "List Author’s Books"
+          }
+        }
+      }
+    },
+    "List Books" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bücher auflisten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "List Books"
+          }
+        }
+      }
+    },
+    "List Lists" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listen auflisten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "List Lists"
+          }
+        }
+      }
+    },
+    "Lists an author’s books, oldest first." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listet die Bücher eines Autors auf, die ältesten zuerst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lists an author’s books, oldest first."
+          }
+        }
+      }
+    },
+    "Lists the Library rows (Reading, Want to Read, Read, All Books, Authors) and the collections, in the sidebar’s order, with their ids and book counts." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listet die Zeilen der Bibliothek (Lese ich, Will ich lesen, Gelesen, Alle Bücher, Autoren) und die Sammlungen in der Reihenfolge der Seitenleiste auf, mit ihren Ids und der Zahl der Bücher."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lists the Library rows (Reading, Want to Read, Read, All Books, Authors) and the collections, in the sidebar’s order, with their ids and book counts."
+          }
+        }
+      }
+    },
+    "Lists the authors who have books in the library, by sort name, with their number of books. With a query, only the authors whose name or sort name match." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listet die Autoren mit Büchern in der Bibliothek nach ihrer Sortierung auf, mit der Zahl ihrer Bücher. Mit query nur die Autoren, deren Name oder Sortierung passt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lists the authors who have books in the library, by sort name, with their number of books. With a query, only the authors whose name or sort name match."
+          }
+        }
+      }
+    },
+    "Lists the books of a list or collection in that list’s sort. With a query, only the books whose title, subtitle, author, publisher or ISBN match, ignoring case and accents, like the search field." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listet die Bücher einer Liste oder Sammlung in deren Sortierung auf. Mit query nur die Bücher, deren Titel, Untertitel, Autor, Verlag oder ISBN passt, ohne Rücksicht auf Groß- und Kleinschreibung und Akzente, wie im Suchfeld."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lists the books of a list or collection in that list’s sort. With a query, only the books whose title, subtitle, author, publisher or ISBN match, ignoring case and accents, like the search field."
+          }
+        }
+      }
+    },
+    "Look Up Book" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buch suchen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Look Up Book"
+          }
+        }
+      }
+    },
     "Looking for a barcode…" : {
       "localizations" : {
         "de" : {
@@ -3345,6 +4241,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lowest first"
+          }
+        }
+      }
+    },
+    "MCP Server" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MCP-Server"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MCP Server"
           }
         }
       }
@@ -3457,6 +4369,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Move Up"
+          }
+        }
+      }
+    },
+    "Moves a collection to a place in the sidebar." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verschiebt eine Sammlung an eine Stelle in der Seitenleiste."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moves a collection to a place in the sidebar."
           }
         }
       }
@@ -3633,6 +4561,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No book found for “%1$@” by %2$@. Check the spelling, or enter the ISBN and try again."
+          }
+        }
+      }
+    },
+    "No book source is on. Turn one on in Buchhalter’s Settings → Book Lookup." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Buchquelle ist eingeschaltet. Schalte eine in den Einstellungen von Buchhalter unter Buchsuche ein."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No book source is on. Turn one on in Buchhalter’s Settings → Book Lookup."
           }
         }
       }
@@ -3837,6 +4781,22 @@
         }
       }
     },
+    "No image could be loaded from this address." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Von dieser Adresse konnte kein Bild geladen werden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No image could be loaded from this address."
+          }
+        }
+      }
+    },
     "No rating" : {
       "localizations" : {
         "de" : {
@@ -3949,6 +4909,22 @@
         }
       }
     },
+    "None yet" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch keine"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None yet"
+          }
+        }
+      }
+    },
     "Not yet" : {
       "localizations" : {
         "de" : {
@@ -3993,6 +4969,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Notes"
+          }
+        }
+      }
+    },
+    "Notes on the reading." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notizen zur Lektüre."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notes on the reading."
           }
         }
       }
@@ -4061,6 +5053,22 @@
         }
       }
     },
+    "Off" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Off"
+          }
+        }
+      }
+    },
     "Oldest first" : {
       "localizations" : {
         "de" : {
@@ -4073,6 +5081,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Oldest first"
+          }
+        }
+      }
+    },
+    "On · %lld agents connected" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "An · %lld Agent verbunden"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "An · %lld Agenten verbunden"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "On · %lld agent connected"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "On · %lld agents connected"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "On · No agent connected" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An · Kein Agent verbunden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On · No agent connected"
           }
         }
       }
@@ -4221,6 +5285,22 @@
         }
       }
     },
+    "Opens the Agents settings" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnet die Einstellungen für Agenten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens the Agents settings"
+          }
+        }
+      }
+    },
     "Opens the iCloud settings" : {
       "localizations" : {
         "de" : {
@@ -4345,6 +5425,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Point the camera at the barcode on the back of the book."
+          }
+        }
+      }
+    },
+    "Problem" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Problem"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Problem"
           }
         }
       }
@@ -4525,6 +5621,22 @@
         }
       }
     },
+    "Remove Cover" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cover entfernen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove Cover"
+          }
+        }
+      }
+    },
     "Remove Cover Image" : {
       "localizations" : {
         "de" : {
@@ -4637,6 +5749,22 @@
         }
       }
     },
+    "Removes a book’s cover." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entfernt das Cover eines Buchs."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Removes a book’s cover."
+          }
+        }
+      }
+    },
     "Rename" : {
       "localizations" : {
         "de" : {
@@ -4665,6 +5793,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rename Collection"
+          }
+        }
+      }
+    },
+    "Renames a collection." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benennt eine Sammlung um."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Renames a collection."
           }
         }
       }
@@ -4877,6 +6021,22 @@
         }
       }
     },
+    "Searches the book sources that are on, in the user’s order, by ISBN or by title and authors. Gives the matching editions of the first source that has the book, each with a record_id for fill_from_lookup." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sucht in den eingeschalteten Buchquellen in der Reihenfolge des Nutzers nach ISBN oder nach Titel und Autoren. Gibt die passenden Ausgaben der ersten Quelle, die das Buch hat, jede mit einer record_id für fill_from_lookup."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Searches the book sources that are on, in the user’s order, by ISBN or by title and authors. Gives the matching editions of the first source that has the book, each with a record_id for fill_from_lookup."
+          }
+        }
+      }
+    },
     "Searching Google Books for ISBN %@…" : {
       "localizations" : {
         "de" : {
@@ -4989,6 +6149,54 @@
         }
       }
     },
+    "Set Library Order" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reihenfolge der Bibliothek festlegen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set Library Order"
+          }
+        }
+      }
+    },
+    "Set Status" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status festlegen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set Status"
+          }
+        }
+      }
+    },
+    "Set View" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ansicht festlegen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set View"
+          }
+        }
+      }
+    },
     "Set up" : {
       "localizations" : {
         "de" : {
@@ -5001,6 +6209,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Set up"
+          }
+        }
+      }
+    },
+    "Sets a book’s cover from an image on the web, an image file on this Mac, or image data." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Setzt das Cover eines Buchs aus einem Bild im Web, einer Bilddatei auf diesem Mac oder Bilddaten."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sets a book’s cover from an image on the web, an image file on this Mac, or image data."
+          }
+        }
+      }
+    },
+    "Sets how a list or collection is sorted, by one or more levels." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legt fest, wie eine Liste oder Sammlung sortiert wird, nach einer oder mehreren Stufen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sets how a list or collection is sorted, by one or more levels."
+          }
+        }
+      }
+    },
+    "Sets the order of the Library rows in the sidebar. Rows left out go to the end." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legt die Reihenfolge der Bibliothekszeilen in der Seitenleiste fest. Weggelassene Zeilen kommen ans Ende."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sets the order of the Library rows in the sidebar. Rows left out go to the end."
+          }
+        }
+      }
+    },
+    "Sets the status as Edit Book does. A finished or abandoned reading stays and a new one starts. none removes the current reading unless it was abandoned." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Setzt den Status wie „Buch bearbeiten“. Eine beendete oder abgebrochene Lektüre bleibt, und eine neue beginnt. none entfernt die aktuelle Lektüre, außer sie wurde abgebrochen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sets the status as Edit Book does. A finished or abandoned reading stays and a new one starts. none removes the current reading unless it was abandoned."
           }
         }
       }
@@ -5081,6 +6353,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Show in Finder"
+          }
+        }
+      }
+    },
+    "Shows a list or collection as a list or as a grid of covers." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeigt eine Liste oder Sammlung als Liste oder als Raster aus Covern."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shows a list or collection as a list or as a grid of covers."
           }
         }
       }
@@ -5389,6 +6677,38 @@
         }
       }
     },
+    "Starts a new reading of a finished or abandoned book, from today. Earlier readings stay." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beginnt ab heute eine neue Lektüre eines beendeten oder abgebrochenen Buchs. Frühere Lektüren bleiben."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starts a new reading of a finished or abandoned book, from today. Earlier readings stay."
+          }
+        }
+      }
+    },
+    "Starts reading a book the user wants to read, from today." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beginnt ab heute die Lektüre eines Buchs, das der Nutzer lesen will."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starts reading a book the user wants to read, from today."
+          }
+        }
+      }
+    },
     "Status" : {
       "localizations" : {
         "de" : {
@@ -5501,6 +6821,38 @@
         }
       }
     },
+    "Takes books out of a collection. They stay in the library." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nimmt Bücher aus einer Sammlung. Sie bleiben in der Bibliothek."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Takes books out of a collection. They stay in the library."
+          }
+        }
+      }
+    },
+    "Text to search for." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Text, nach dem gesucht wird."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text to search for."
+          }
+        }
+      }
+    },
     "The Deutsche Nationalbibliothek has a different synopsis" : {
       "localizations" : {
         "de" : {
@@ -5513,6 +6865,86 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The Deutsche Nationalbibliothek has a different synopsis"
+          }
+        }
+      }
+    },
+    "The address of a JPEG, PNG or HEIC image." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Adresse eines JPEG-, PNG- oder HEIC-Bilds."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The address of a JPEG, PNG or HEIC image."
+          }
+        }
+      }
+    },
+    "The agent starts the command itself and talks to it over standard input and output. Buchhalter must be open, with “Let agents use the library” on." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Agent startet den Befehl selbst und spricht über Standardeingabe und -ausgabe mit ihm. Buchhalter muss geöffnet sein, mit „Agenten dürfen die Bibliothek verwenden“ eingeschaltet."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The agent starts the command itself and talks to it over standard input and output. Buchhalter must be open, with “Let agents use the library” on."
+          }
+        }
+      }
+    },
+    "The authors’ names, in order." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Namen der Autoren, in ihrer Reihenfolge."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The authors’ names, in order."
+          }
+        }
+      }
+    },
+    "The authors’ names." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Namen der Autoren."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The authors’ names."
+          }
+        }
+      }
+    },
+    "The author’s id." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Id des Autors."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The author’s id."
           }
         }
       }
@@ -5533,6 +6965,22 @@
         }
       }
     },
+    "The book to fill. Without it, a new book." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Buch, das gefüllt wird. Ohne Angabe ein neues Buch."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The book to fill. Without it, a new book."
+          }
+        }
+      }
+    },
     "The books in it stay in your library." : {
       "localizations" : {
         "de" : {
@@ -5545,6 +6993,214 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The books in it stay in your library."
+          }
+        }
+      }
+    },
+    "The books’ ids." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Ids der Bücher."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The books’ ids."
+          }
+        }
+      }
+    },
+    "The book’s id." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Id des Buchs."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The book’s id."
+          }
+        }
+      }
+    },
+    "The book’s status. Without it, want_to_read." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Status des Buchs. Ohne Angabe want_to_read."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The book’s status. Without it, want_to_read."
+          }
+        }
+      }
+    },
+    "The collection’s id, from list_lists." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Id der Sammlung, aus list_lists."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The collection’s id, from list_lists."
+          }
+        }
+      }
+    },
+    "The collection’s name." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Name der Sammlung."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The collection’s name."
+          }
+        }
+      }
+    },
+    "The connection for agents couldn’t be opened. Agents can’t use the library until it starts." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Verbindung für Agenten konnte nicht geöffnet werden. Agenten können die Bibliothek erst verwenden, wenn sie startet."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The connection for agents couldn’t be opened. Agents can’t use the library until it starts."
+          }
+        }
+      }
+    },
+    "The day it was abandoned." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Tag, an dem sie abgebrochen wurde."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The day it was abandoned."
+          }
+        }
+      }
+    },
+    "The day it was finished or abandoned." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Tag, an dem sie beendet oder abgebrochen wurde."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The day it was finished or abandoned."
+          }
+        }
+      }
+    },
+    "The day it was finished. Without it, today." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Tag, an dem es fertig gelesen wurde. Ohne Angabe heute."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The day it was finished. Without it, today."
+          }
+        }
+      }
+    },
+    "The day the book came into the library." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Tag, an dem das Buch in die Bibliothek kam."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The day the book came into the library."
+          }
+        }
+      }
+    },
+    "The day the reading started." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Tag, an dem die Lektüre begann."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The day the reading started."
+          }
+        }
+      }
+    },
+    "The day the reading was finished. Without it, today." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Tag, an dem die Lektüre beendet wurde. Ohne Angabe heute."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The day the reading was finished. Without it, today."
+          }
+        }
+      }
+    },
+    "The edition’s record_id." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die record_id der Ausgabe."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The edition’s record_id."
           }
         }
       }
@@ -5577,6 +7233,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The first upload of a large library can take a while. You can keep working, and you can quit Buchhalter: it goes on at the next launch."
+          }
+        }
+      }
+    },
+    "The ids of the collections the book goes into." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Ids der Sammlungen, in die das Buch kommt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The ids of the collections the book goes into."
+          }
+        }
+      }
+    },
+    "The image, base64-encoded." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Bild, base64-kodiert."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The image, base64-encoded."
           }
         }
       }
@@ -5741,6 +7429,38 @@
         }
       }
     },
+    "The language as an ISO 639-1 code, such as de or en." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Sprache als ISO-639-1-Code, etwa de oder en."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The language as an ISO 639-1 code, such as de or en."
+          }
+        }
+      }
+    },
+    "The library already has a book with this ISBN: %@, id %@. To add another copy, send the request again with add_even_if_duplicate set to true." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Bibliothek hat schon ein Buch mit dieser ISBN: %1$@, Id %2$@. Um ein weiteres Exemplar hinzuzufügen, sende die Anfrage noch einmal mit add_even_if_duplicate = true."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The library already has a book with this ISBN: %1$@, id %2$@. To add another copy, send the request again with add_even_if_duplicate set to true."
+          }
+        }
+      }
+    },
     "The library could not be copied" : {
       "localizations" : {
         "de" : {
@@ -5789,6 +7509,102 @@
         }
       }
     },
+    "The list: reading, wantToRead, read, all, or a collection’s id." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Liste: reading, wantToRead, read, all oder die Id einer Sammlung."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The list: reading, wantToRead, read, all, or a collection’s id."
+          }
+        }
+      }
+    },
+    "The list: reading, wantToRead, read, all, or a collection’s id. Without it, all books." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Liste: reading, wantToRead, read, all oder die Id einer Sammlung. Ohne Angabe alle Bücher."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The list: reading, wantToRead, read, all, or a collection’s id. Without it, all books."
+          }
+        }
+      }
+    },
+    "The name as it is sorted." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Name, wie er sortiert wird."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The name as it is sorted."
+          }
+        }
+      }
+    },
+    "The new place, from 0 for the top." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die neue Stelle, ab 0 für ganz oben."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The new place, from 0 for the top."
+          }
+        }
+      }
+    },
+    "The new status." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der neue Status."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The new status."
+          }
+        }
+      }
+    },
+    "The number of pages." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Zahl der Seiten."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The number of pages."
+          }
+        }
+      }
+    },
     "The page count is a number from 1 to 99999." : {
       "localizations" : {
         "de" : {
@@ -5801,6 +7617,118 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The page count is a number from 1 to 99999."
+          }
+        }
+      }
+    },
+    "The path of an image file on this Mac." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Pfad einer Bilddatei auf diesem Mac."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The path of an image file on this Mac."
+          }
+        }
+      }
+    },
+    "The publisher." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Verlag."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The publisher."
+          }
+        }
+      }
+    },
+    "The rating, 0.5 to 5 stars in halves." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Bewertung, 0,5 bis 5 Sterne in halben Schritten."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The rating, 0.5 to 5 stars in halves."
+          }
+        }
+      }
+    },
+    "The reading’s id, from get_book." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Id der Lektüre, aus get_book."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The reading’s id, from get_book."
+          }
+        }
+      }
+    },
+    "The rows, top first." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Zeilen, die oberste zuerst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The rows, top first."
+          }
+        }
+      }
+    },
+    "The sort levels, first one first." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Sortierstufen, die erste zuerst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The sort levels, first one first."
+          }
+        }
+      }
+    },
+    "The subtitle." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Untertitel."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The subtitle."
           }
         }
       }
@@ -5821,6 +7749,54 @@
         }
       }
     },
+    "The synopsis, plain text." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Klappentext, als reiner Text."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The synopsis, plain text."
+          }
+        }
+      }
+    },
+    "The title, with authors." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Titel, mit Autoren."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The title, with authors."
+          }
+        }
+      }
+    },
+    "The title." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Titel."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The title."
+          }
+        }
+      }
+    },
     "The year is a number from 1 to 9999." : {
       "localizations" : {
         "de" : {
@@ -5833,6 +7809,134 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The year is a number from 1 to 9999."
+          }
+        }
+      }
+    },
+    "The year published." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Erscheinungsjahr."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The year published."
+          }
+        }
+      }
+    },
+    "There is no author with the id “%@”." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es gibt keinen Autor mit der Id „%@“."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There is no author with the id “%@”."
+          }
+        }
+      }
+    },
+    "There is no book with the id “%@”." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es gibt kein Buch mit der Id „%@“."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There is no book with the id “%@”."
+          }
+        }
+      }
+    },
+    "There is no collection with the id “%@”." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es gibt keine Sammlung mit der Id „%@“."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There is no collection with the id “%@”."
+          }
+        }
+      }
+    },
+    "There is no edition “%@” from a recent lookup. Look the book up again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es gibt keine Ausgabe „%@“ aus einer der letzten Suchen. Such das Buch noch einmal."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There is no edition “%@” from a recent lookup. Look the book up again."
+          }
+        }
+      }
+    },
+    "There is no list “%@”. Use reading, wantToRead, read, all or a collection’s id." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es gibt keine Liste „%@“. Nimm reading, wantToRead, read, all oder die Id einer Sammlung."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There is no list “%@”. Use reading, wantToRead, read, all or a collection’s id."
+          }
+        }
+      }
+    },
+    "There is no reading with the id “%@”." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es gibt keine Lektüre mit der Id „%@“."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There is no reading with the id “%@”."
+          }
+        }
+      }
+    },
+    "There is no tool “%@”." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es gibt kein Werkzeug „%@“."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There is no tool “%@”."
           }
         }
       }
@@ -5869,6 +7973,38 @@
         }
       }
     },
+    "This book already has a cover. Remove it first to find another one." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Buch hat schon ein Cover. Entferne es erst, um ein anderes zu finden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This book already has a cover. Remove it first to find another one."
+          }
+        }
+      }
+    },
+    "This book already has a synopsis. Remove it first to find another one." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Buch hat schon einen Klappentext. Entferne ihn erst, um einen anderen zu finden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This book already has a synopsis. Remove it first to find another one."
+          }
+        }
+      }
+    },
     "This book already has an open reading." : {
       "localizations" : {
         "de" : {
@@ -5881,6 +8017,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This book already has an open reading."
+          }
+        }
+      }
+    },
+    "This book has neither an ISBN nor a title and an author to search by." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Buch hat weder eine ISBN noch Titel und Autor, nach denen gesucht werden kann."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This book has neither an ISBN nor a title and an author to search by."
+          }
+        }
+      }
+    },
+    "This book has no cover." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Buch hat kein Cover."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This book has no cover."
           }
         }
       }
@@ -5913,6 +8081,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This image can't be used."
+          }
+        }
+      }
+    },
+    "This isn’t an image Buchhalter can use as a cover." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das ist kein Bild, das Buchhalter als Cover verwenden kann."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This isn’t an image Buchhalter can use as a cover."
           }
         }
       }
@@ -6301,6 +8485,38 @@
         }
       }
     },
+    "What to sort by." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wonach sortiert wird."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What to sort by."
+          }
+        }
+      }
+    },
+    "While Buchhalter is open, an agent such as Claude or Codex can do what you can do in the app: find and read books, add and edit them, track readings, keep collections, and look up covers and synopses." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solange Buchhalter geöffnet ist, kann ein Agent wie Claude oder Codex alles tun, was du in der App tun kannst: Bücher finden und lesen, hinzufügen und bearbeiten, Lektüren festhalten, Sammlungen pflegen und Cover und Klappentexte suchen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "While Buchhalter is open, an agent such as Claude or Codex can do what you can do in the app: find and read books, add and edit them, track readings, keep collections, and look up covers and synopses."
+          }
+        }
+      }
+    },
     "Year" : {
       "localizations" : {
         "de" : {
@@ -6461,6 +8677,22 @@
         }
       }
     },
+    "asc or desc. Without it, asc." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "asc oder desc. Ohne Angabe asc."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "asc or desc. Without it, asc."
+          }
+        }
+      }
+    },
     "editorTab.reading" : {
       "localizations" : {
         "de" : {
@@ -6573,6 +8805,22 @@
         }
       }
     },
+    "list or grid." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "list oder grid."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "list or grid."
+          }
+        }
+      }
+    },
     "or drop an image here" : {
       "localizations" : {
         "de" : {
@@ -6665,6 +8913,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "with %@"
+          }
+        }
+      }
+    },
+    "“%@” has a value Buchhalter can’t use." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ hat einen Wert, den Buchhalter nicht verwenden kann."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” has a value Buchhalter can’t use."
+          }
+        }
+      }
+    },
+    "“%@” is missing." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ fehlt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” is missing."
+          }
+        }
+      }
+    },
+    "“%@” must be a date like 2026-11-23." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ muss ein Datum wie 2026-11-23 sein."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” must be a date like 2026-11-23."
           }
         }
       }
