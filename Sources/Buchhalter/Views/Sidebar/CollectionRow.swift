@@ -34,6 +34,10 @@ struct CollectionRow: View {
             }
         }
         .contextMenu {
+            #if os(macOS)
+            CompleteBooksMenuItem(model: model, target: .list(.collection(collection.id)))
+            Divider()
+            #endif
             Button("Rename") { model.renamingCollectionID = collection.id }
             Button("Delete Collection…", role: .destructive) { model.pendingDeleteCollectionID = collection.id }
         }

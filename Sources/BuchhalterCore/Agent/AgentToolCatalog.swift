@@ -220,6 +220,22 @@ public struct AgentToolCatalog: Sendable {
                  ], usesInternet: true),
             tool("remove_cover", "Remove Cover", "Removes a book’s cover.",
                  .change, [param("book_id", bookID, required: true)]),
+            // Complete Books
+            tool("complete_books", "Complete Books", "Starts Complete Books in the background: completes every book of a list, a collection or an author from the book sources that are on, one at a time, at a pace the sources allow. Only one run at a time; read its progress with get_completion.",
+                 .change, [
+                    param("list", string("The list: reading, wantToRead, read, all, or a collection’s id. Or give author_id.")),
+                    param("author_id", string("The author’s id, for the author’s books.")),
+                    param("parts", .fields([
+                        ("type", .string("array")),
+                        ("items", .fields([("type", .string("string")), ("enum", .array([.string("data"), .string("cover"), .string("synopsis")]))])),
+                        ("description", textValue("What to look up: data, cover, synopsis. Without it, all three.")),
+                    ])),
+                    param("mode", enumeration(["keep", "replace"], "keep fills only empty fields; replace takes the source’s values (never title and authors). Without it, keep.")),
+                 ], usesInternet: true),
+            tool("get_completion", "Get Completion", "Gives the Complete Books run: its state, progress, counts, the books that need an edition choice and the books not found.",
+                 .read, []),
+            tool("control_completion", "Control Completion", "Pauses, resumes or stops the Complete Books run, or removes a finished one (done). What was filled stays.",
+                 .change, [param("action", enumeration(["pause", "resume", "stop", "done"], "What to do."), required: true)]),
         ]
     }
 

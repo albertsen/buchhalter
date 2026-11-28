@@ -15,6 +15,8 @@ struct BuchhalterApp: App {
     @State private var sources: BookSources
     /// The MCP server's end in the app: agents reach the library through it.
     private let agentServer: AgentServer
+    /// Complete Books, shared by the window, the menu and the agents.
+    private let completion: CompletionRunner
 
     init() {
         // The one job of the schema bundle: it never opens the library.
@@ -57,7 +59,13 @@ struct BuchhalterApp: App {
 
         let sources = BookSources()
         _sources = State(initialValue: sources)
-        let server = AgentServer(container: container, sources: sources)
+        let completion = CompletionRunner(
+            context: container.mainContext, lookup: { sources.lookup }, store: FileCompletionStore()
+        )
+        completion.onActiveChange = CompletionActivity.shared.update
+        completion.restore()
+        self.completion = completion
+        let server = AgentServer(container: container, sources: sources, completion: completion)
         server.start()
         agentServer = server
     }
@@ -80,6 +88,7 @@ struct BuchhalterApp: App {
                 .environment(syncMonitor)
                 .environment(\.bookLookup, sources.lookup)
                 .environment(\.scanFeedback, .mac)
+                .environment(\.completionRunner, completion)
                 .modifier(SyncActionsModifier())
                 // The modifier reads the server, so the server goes in outside it.
                 .modifier(AgentsLineModifier())
@@ -88,7 +97,7 @@ struct BuchhalterApp: App {
         }
         .modelContainer(container)
         .commands {
-            LibraryCommands()
+            LibraryCommands(completion: completion)
             BookCommands()
         }
         Settings {

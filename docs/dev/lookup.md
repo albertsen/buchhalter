@@ -11,7 +11,7 @@ Complete in Add and Edit Book pulls a book's data, cover and synopsis, by a vali
 
 ## Layers
 
-- `HTTPClient` (ephemeral `URLSession`, User-Agent "Buchhalter/0.1 (personal book app)") and `BookLookupService` (`DNBService`, `OpenLibraryService`, `GoogleBooksService`) are protocols with fakes; parsers and URL building are tested against recorded answers in `Fixtures/`.
+- `HTTPClient` (ephemeral `URLSession`, User-Agent "Buchhalter/0.1 (personal book app)"; `fetch` also gives a 429's `Retry-After`, as seconds or an HTTP-date) and `BookLookupService` (`DNBService`, `OpenLibraryService`, `GoogleBooksService`) are protocols with fakes; parsers and URL building are tested against recorded answers in `Fixtures/`.
 - `MARCXMLParser` reads structure, `DNBRecordMapper` applies the bibliographic rules, `LookupMatching` filters real matches and orders editions (newest first), `BookLookup` is the coordinator, `LookupMerge` merges a record into a `BookDraft`, `LookupMessages` holds every sentence.
 - `BookSources` (`@Observable`, one per app) builds `BookLookup` from the user's list and is injected as `\.bookLookup`, so a switch in Settings enables Complete in an open sheet at once.
 
@@ -32,6 +32,21 @@ Several matches open `EditionPickerSheet`. A book added after a lookup has origi
 - **Find Synopsis** is in the row menu and the cover menu of a book without a synopsis (`BookFinder`, `WindowModel.findingSynopsis`). It searches like Find Cover, saves with `Library.setSynopsis` as one undo step ("Find Synopsis"; clearing is "Remove Synopsis"), and ends in `FindAlert.noSynopsis` or `.noSourceReached`. A synopsis typed meanwhile wins.
 - **The source** is stored with the text and drives the "From …" line; the editor clears it whenever the text changes, so an edited text is the user's.
 
+## Pace and limits
+
+- `BookSources` gives each service its own `PacedHTTPClient`, which starts requests to the same host at least 1 s apart. Open Library allows 1 request per second without a contact in the User-Agent; the others get the same pace. Complete in the editor, Find Cover, Find Synopsis, the agents and Complete Books share these clients, so together they stay under each limit. Covers usually come from another host than the search, so a single Complete barely waits.
+- A search answered with 429 throws `LookupError.rateLimited(source, retryAfter:)`; Google's daily quota throws `.quotaExhausted`. `BookLookup.run` treats both like `.unreachable`: the next source is asked. A cover or synopsis download that hits a limit gives nil like any failure.
+
+## Complete Books
+
+Mac only. The core's `Completion/` area runs Complete over a list, a collection or an author's books in the background.
+
+- `CompletionStep` completes one book. In keep mode a book with nothing missing in the checked parts is skipped without a request (missing book data means year, pages, language, publisher or ISBN is empty). It searches like Complete, fetches cover and synopsis for the checked parts, merges, and writes keep mode's filled fields or replace mode's filled and offered fields (never title and authors), limited to the checked parts, through `Library.applyLookupFields`. Several matches give Needs a choice, no match or no query Not found. A `rateLimited` or `quotaExhausted` event during the book interrupts it, so a source skipped for its limit never decides the book.
+- `CompletionRunner` (`@MainActor`, `@Observable`) owns the loop. Rate limited: it waits `Retry-After` or 60 s and redoes the book. Quota: Google Books is left out until the next local day (`googleUnavailableDay`); when Google was the only source, the run waits until midnight. No source reached: it retries every 30 s. It builds a fresh `BookLookup` from `BookSources` before each book, so Settings changes count from the next one.
+- `CompletionRun` is written atomically to `complete-books.json` in the library folder after every book and every change of state, and loaded at launch: a running run goes on with the next book, a paused one stays paused, a finished one shows its result until Done deletes the file. The file never syncs.
+- Writes go through a `Library` without an undo manager: a run is no undo step. The app holds `ProcessInfo.beginActivity(.userInitiated)` while a run goes on, so App Nap doesn't throttle it (`CompletionActivity`).
+- The agents' `complete_books`, `get_completion` and `control_completion` work on the same runner.
+
 ## Find Cover
 
 Offered over a book without a cover (on hover on the Mac, on a tap on iOS) and in the cover's context menu (`BookLookup.findCover`). It searches by the ISBN, then by title and authors (`LookupQuery.coverQueries`, the title cut at the first colon or parenthesis). Each search asks every source that is on and takes the first cover that downloads: the matching editions' own covers first (at most 5 per source and search), then Open Library's work cover, which can show another edition. Unlike Complete it falls through to the next source when one has no cover. No cover gives "No cover found", with an Open Settings… button when Google Books has no key or is off. A cover set by hand while it runs wins.
@@ -41,8 +56,8 @@ Offered over a book without a cover (on hover on the Mac, on a tap on iOS) and i
 - **Key:** a generic password, service `Buchhalter Google Books`, account `api-key`, with `kSecAttrComment` holding the last four characters, so the masked key shows without reading the secret. `KeychainSecretStore` (an actor) caches the secret after the first read; it is read only when Google Books is asked, and never goes into the store, a file, a URL or a log.
 - **iCloud Keychain:** both apps use `.synchronized(accessGroup: "3PT9KVM9AJ.de.juergenalbertsen.buchhalter")` (`kSecAttrSynchronizable`, `kSecAttrAccessibleAfterFirstUnlock`), so a key saved on one device is on all of the user's devices. `BookSources.refreshKey()` runs at launch and whenever the app becomes active, after `migrateIfNeeded()`: with no synchronized item, it copies the older data protection item, then the file-based login keychain item, into iCloud Keychain and deletes the data protection item. Remove deletes the item everywhere. `buchhalter-cli` uses the file-based item (`.fileBased`), where macOS asks once per build.
 - **Request:** `GET https://www.googleapis.com/books/v1/volumes` with `q=isbn:<isbn13>` or `intitle:`/`inauthor:` terms, `printType=books`, `maxResults=40`, `projection=full` and a `fields` list. The key goes in the `X-goog-api-key` header.
-- **Failures:** 401, 403 and 429 mean a rejected key; 400 only when the answer names the key; anything else is unreachable. A rejected key turns the Settings line red but leaves Google Books on.
-- **Checking a key:** Save Key runs one search (`isbn:9781804993750`, `maxResults=1`) before saving. Works: saved, Google Books on. Rejected: nothing saved. Unreachable: Save Anyway saves it unchecked.
+- **Failures:** a 429 whose message names "Queries per day", or a 403 with `dailyLimitExceeded` or `quotaExceeded`, is the used-up quota (`quotaExhausted`); any other 429 is `rateLimited`. 401 and other 403s mean a rejected key; 400 only when the answer names the key; anything else is unreachable. A rejected key turns the Settings line red but leaves Google Books on; the quota and the rate limit leave the line as it is.
+- **Checking a key:** Save Key runs one search (`isbn:9781804993750`, `maxResults=1`) before saving. Works (also when the quota is used up or busy): saved, Google Books on. Rejected: nothing saved. Unreachable: Save Anyway saves it unchecked.
 - **Records:** printed books only (`printType` `BOOK`, not `isEbook`). A role in brackets is cut from authors, "pt-BR" gives "pt", 0 pages means none. The record id is "googlebooks:<volume id>".
 - **Covers:** large means the content URL with `zoom=3`, then `zoom=2`, then the single-volume request's largest link. Google answers a volume without a scan with grey placeholders; `GoogleBooksCover.isPlaceholder` recognizes them by pixel size and byte count (recorded in `googlebooks-placeholder*.png`).
 - **Branding:** the edition picker shows "powered by Google" (`PoweredByGoogleMark`) and a `Google Books` link on every Google row. Lists are never truncated, because `totalItems` is an estimate (`LookupSource.maximumListedRecords`).

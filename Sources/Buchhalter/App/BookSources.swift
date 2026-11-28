@@ -42,9 +42,11 @@ final class BookSources {
     /// Mac's item from before (data protection, then file-based).
     @ObservationIgnored private let store = KeychainSecretStore(mode: .synchronized(accessGroup: BookSources.keychainGroup))
     @ObservationIgnored private let defaults: UserDefaults
-    @ObservationIgnored private let dnb = DNBService()
-    @ObservationIgnored private let openLibrary = OpenLibraryService()
-    @ObservationIgnored private lazy var googleBooks = GoogleBooksService(keys: store)
+    // One paced client per source, shared by Complete, Find Cover, the agents
+    // and Complete Books, so together they stay under each source's limit.
+    @ObservationIgnored private let dnb = DNBService(client: PacedHTTPClient())
+    @ObservationIgnored private let openLibrary = OpenLibraryService(client: PacedHTTPClient())
+    @ObservationIgnored private lazy var googleBooks = GoogleBooksService(keys: store, client: PacedHTTPClient())
 
     /// The `keychain-access-groups` entry both apps' entitlements carry.
     nonisolated static let keychainGroup = "3PT9KVM9AJ.de.juergenalbertsen.buchhalter"

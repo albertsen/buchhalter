@@ -27,6 +27,8 @@ public struct AgentCallResult: Sendable {
 public final class AgentTools {
     private let library: Library
     private let lookup: @MainActor () -> BookLookup
+    /// The app's Complete Books runner; nil where there is none (tests, the helper).
+    private let completion: CompletionRunner?
     private let suggestsGoogleBooks: @MainActor () -> Bool
     private let http: any HTTPClient
     private let locale: Locale
@@ -44,11 +46,13 @@ public final class AgentTools {
         context: ModelContext,
         lookup: @escaping @MainActor () -> BookLookup,
         suggestsGoogleBooks: @escaping @MainActor () -> Bool = { false },
+        completion: CompletionRunner? = nil,
         http: any HTTPClient = URLSessionHTTPClient(),
         locale: Locale = .current
     ) {
         library = Library(context: context, undoManager: nil)
         self.lookup = lookup
+        self.completion = completion
         self.suggestsGoogleBooks = suggestsGoogleBooks
         self.http = http
         self.locale = locale
@@ -145,6 +149,9 @@ public final class AgentTools {
         case "find_synopsis": return try await findSynopsis(arguments)
         case "set_cover": return try await setCover(arguments)
         case "remove_cover": return try removeCover(arguments)
+        case "complete_books": return try completeBooks(arguments)
+        case "get_completion": return try getCompletion()
+        case "control_completion": return try controlCompletion(arguments)
         default: throw Failure(message: messages.unknownTool(name))
         }
     }
@@ -643,10 +650,84 @@ public final class AgentTools {
         }
     }
 
+    // MARK: Complete Books
+
+    private func runner() throws -> CompletionRunner {
+        guard let completion else { throw Failure(message: messages.notOpen) }
+        return completion
+    }
+
+    private func completeBooks(_ arguments: Arguments) throws -> Outcome {
+        let runner = try runner()
+        let target: CompletionTarget
+        if try arguments.string("author_id") != nil {
+            target = .author(try author(arguments).id)
+        } else {
+            target = .list(try sortableList(arguments))
+        }
+        let parts = Set(try arguments.strings("parts") ?? ["data", "cover", "synopsis"])
+        guard parts.isSubset(of: ["data", "cover", "synopsis"]), !parts.isEmpty else { throw Failure(message: messages.invalid("parts")) }
+        let mode = try arguments.string("mode") ?? "keep"
+        guard mode == "keep" || mode == "replace" else { throw Failure(message: messages.invalid("mode")) }
+        guard !lookup().isEmpty else { throw Failure(message: messages.noSourceOn) }
+        let options = CompletionOptions(
+            bookData: parts.contains("data"), covers: parts.contains("cover"), synopses: parts.contains("synopsis"),
+            replace: mode == "replace"
+        )
+        do {
+            try runner.start(target, options: options)
+        } catch CompletionError.alreadyRunning {
+            throw Failure(message: CompletionMessages(locale: locale).alreadyRunning)
+        } catch CompletionError.nothingToDo {
+            throw Failure(message: messages.invalid(target == .list(.all) ? "list" : "author_id"))
+        }
+        return .changed(try completionJSON(runner), subject: runner.run?.name)
+    }
+
+    private func getCompletion() throws -> Outcome {
+        .read(try completionJSON(try runner()))
+    }
+
+    private func controlCompletion(_ arguments: Arguments) throws -> Outcome {
+        let runner = try runner()
+        switch try arguments.string("action") {
+        case "pause": runner.pause()
+        case "resume": runner.resume()
+        case "stop": runner.stop()
+        case "done": runner.done()
+        case nil: throw Failure(message: messages.missing("action"))
+        default: throw Failure(message: messages.invalid("action"))
+        }
+        return .changed(try completionJSON(runner), subject: nil)
+    }
+
+    private func completionJSON(_ runner: CompletionRunner) throws -> JSONValue {
+        guard let run = runner.run else { return .fields([("state", .string("none"))]) }
+        let state = run.stopped ? "stopped" : run.isFinished ? "finished" : run.paused ? "paused" : runner.notice != nil ? "waiting" : "running"
+        func items(_ list: [CompletionItem]) -> JSONValue {
+            .array(list.map { item in
+                var fields: [(String, JSONValue?)] = [("book_id", .string(item.bookID.uuidString)), ("title", .string(item.title))]
+                if let editions = item.editions { fields.append(("editions", .integer(editions))) }
+                return .fields(fields)
+            })
+        }
+        var fields: [(String, JSONValue?)] = [
+            ("state", .string(state)), ("list", .string(run.name)),
+            ("done", .integer(run.next)), ("total", .integer(run.total)),
+            ("filled", .integer(run.filled)), ("nothing_missing", .integer(run.nothingMissing)),
+            ("needs_choice", items(run.needsChoice)), ("not_found", items(run.notFound)),
+        ]
+        if let notice = runner.notice { fields.append(("notice", .string(CompletionMessages(locale: locale).notice(notice)))) }
+        if runner.googleQuotaUsedUp { fields.append(("google_books", .string(CompletionMessages(locale: locale).googleQuota))) }
+        if let title = runner.currentTitle, run.isRunning { fields.append(("current", .string(title))) }
+        return .fields(fields)
+    }
+
     private func lookupText(_ error: LookupError) -> String {
         switch error {
         case .noSourceReached(let sources): lookupMessages.unreachable(sources)
-        case .unreachable(let source), .keyRejected(let source): lookupMessages.unreachable([source])
+        case .unreachable(let source), .keyRejected(let source), .rateLimited(let source, _), .quotaExhausted(let source):
+            lookupMessages.unreachable([source])
         }
     }
 

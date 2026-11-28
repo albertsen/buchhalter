@@ -34,6 +34,7 @@ struct BookEditorSheet: View {
     @Environment(\.locale) private var locale
     @Environment(\.bookLookup) private var bookLookup
     @Environment(BookSources.self) private var sources
+    @Environment(\.completionRunner) private var completionRunner
     var model: WindowModel
     /// Nil for Add Book.
     var editing: Book?
@@ -44,6 +45,8 @@ struct BookEditorSheet: View {
     var scan: ScanEditorConfig?
     /// Puts the cursor in the ISBN field ("Type ISBN Instead").
     var focusISBN: Bool
+    /// Starts Complete at once (Choose… in Complete Books), so the edition picker shows.
+    var completesOnAppear = false
 
     @State private var draft: BookDraft
     @State private var pendingAuthor = ""
@@ -63,8 +66,9 @@ struct BookEditorSheet: View {
         model: WindowModel, editing: Book?, books: [Book], collections: [Collection],
         onAdded: @escaping (UUID) -> Void, onShowBook: @escaping (UUID) -> Void,
         scan: ScanEditorConfig? = nil, focusISBN: Bool = false, initialTab: EditorTab = .book,
-        initialAuthor: AuthorDraft? = nil
+        initialAuthor: AuthorDraft? = nil, completesOnAppear: Bool = false
     ) {
+        self.completesOnAppear = completesOnAppear
         _tab = State(initialValue: initialTab)
         self.model = model
         self.editing = editing
@@ -298,7 +302,7 @@ struct BookEditorSheet: View {
         .onAppear {
             if focusISBN { isbnFocused = true }
             // A scanned ISBN is looked up at once.
-            if scan != nil, !didAutoComplete {
+            if (scan != nil || completesOnAppear), !didAutoComplete {
                 didAutoComplete = true
                 if sources.hasActiveSource { complete() }
             }
@@ -609,6 +613,8 @@ struct BookEditorSheet: View {
         model.attempt {
             if let editing {
                 try library.updateBook(editing, with: draft)
+                // Leaves Complete Books' Needs a choice and Not found lists.
+                completionRunner?.resolved(editing.id)
             } else {
                 // Origin and lookup id only when something from the lookup is still in the draft.
                 if let result = lookup.result, result.hasHighlight(in: draft) {

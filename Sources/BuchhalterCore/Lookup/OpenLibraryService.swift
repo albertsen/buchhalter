@@ -140,15 +140,16 @@ public struct OpenLibraryService: BookLookupService {
 
     @concurrent
     public func search(_ query: LookupQuery) async throws -> LookupResponse {
-        let data: Data
-        let status: Int
+        let response: HTTPResponse
         do {
-            (data, status) = try await client.get(Self.url(for: query), timeout: Self.searchTimeout)
+            response = try await client.fetch(Self.url(for: query), timeout: Self.searchTimeout)
         } catch {
             if error.isCancellation { throw CancellationError() }
             throw LookupError.unreachable(.openLibrary)
         }
         try Task.checkCancellation()
+        let (data, status) = (response.data, response.status)
+        if status == 429 { throw LookupError.rateLimited(.openLibrary, retryAfter: response.retryAfter) }
         guard status == 200, let decoded = try? JSONDecoder().decode(SearchResponse.self, from: data) else {
             throw LookupError.unreachable(.openLibrary)
         }

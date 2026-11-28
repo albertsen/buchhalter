@@ -31,6 +31,30 @@ struct AgentToolsTests {
 
     private func id(_ book: Book) -> JSONValue { .string(book.id.uuidString) }
 
+    // MARK: Complete Books
+
+    @Test func anAgentStartsReadsAndStopsARun() async throws {
+        let collection = try t.library.createCollection(named: "Read in 2026")
+        try t.add("Notizbuch", collections: [collection.id])
+        let service = FakeLookupService(.dnb, records: [])
+        let runner = CompletionRunner(
+            context: t.context, lookup: { BookLookup(services: [service]) }, store: MemoryCompletionStore(),
+            sleep: { _ in await Task.yield() }
+        )
+        let agent = AgentTools(context: t.context, lookup: { BookLookup(services: [service]) }, completion: runner)
+        let started = await call("complete_books", [("list", .string(collection.id.uuidString)), ("parts", .array([.string("cover")]))], on: agent)
+        #expect(started.value?["list"]?.string == "Read in 2026")
+        #expect(started.change?.action == "Complete Books")
+        let again = await call("complete_books", [("list", .string("all"))], on: agent)
+        #expect(again.error == "Books are already being completed.")
+        for _ in 0..<200 where runner.run?.isFinished != true { try await Task.sleep(for: .milliseconds(5)) }
+        let read = await call("get_completion", on: agent).value
+        #expect(read?["state"]?.string == "finished")
+        #expect(read?["not_found"]?.array?.first?["title"]?.string == "Notizbuch")
+        _ = await call("control_completion", [("action", .string("done"))], on: agent)
+        #expect(runner.run == nil)
+    }
+
     // MARK: Reading
 
     @Test func listsAndBooksFollowTheWindow() async throws {

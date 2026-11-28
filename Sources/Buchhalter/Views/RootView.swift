@@ -225,6 +225,7 @@ struct RootView: View {
         .modifier(FindCoverAlertModifier(model: model))
         .focusedSceneValue(\.windowModel, model)
         .focusedSceneValue(\.bookMenu, bookMenuState)
+        .focusedSceneValue(\.completeBooksMenu, completeBooksMenuState)
         .onChange(of: model.isSearchFocused) { _, wants in
             if wants {
                 searchFocused = true
@@ -536,6 +537,16 @@ struct RootView: View {
                 .environment(\.library, library)
         case .syncNotice:
             SyncNoticeSheet(bookCount: books.count)
+        case .completeBooks(let target):
+            CompleteBooksSheet(target: target, model: model)
+        case .editBookChoosing(let id):
+            if let book = book(id) {
+                BookEditorSheet(
+                    model: model, editing: book, books: books, collections: collections,
+                    onAdded: { _ in }, onShowBook: { id in reveal(id) }, completesOnAppear: true
+                )
+                .environment(\.library, library)
+            }
         case .editSortName(let id):
             if let author = library.author(withID: id) {
                 EditSortNameSheet(model: model, author: author).environment(\.library, library)
@@ -552,6 +563,22 @@ struct RootView: View {
     }
 
     private func book(_ id: UUID) -> Book? { books.first { $0.id == id } }
+
+    /// The menu's Complete Books item for the open list, or the open author in Authors.
+    private var completeBooksMenuState: CompleteBooksMenuState {
+        if listID == .authors {
+            let id = model.openAuthorID
+            let name = id.flatMap { id in authorEntries.first { $0.id == id }?.name } ?? ""
+            let target = id.map(CompletionTarget.author)
+            return CompleteBooksMenuState(target: target, name: name, isAuthor: true) {
+                if let target { model.sheet = .completeBooks(target) }
+            }
+        }
+        let list = listID
+        return CompleteBooksMenuState(target: .list(list), name: listName, isAuthor: false) {
+            model.sheet = .completeBooks(.list(list))
+        }
+    }
 
     /// Selects the book saved at the last quit, and reopens its detail in grid
     /// mode, if it still exists and is in the selected list.

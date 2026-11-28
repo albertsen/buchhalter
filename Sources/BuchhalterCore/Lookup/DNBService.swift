@@ -77,15 +77,16 @@ public struct DNBService: BookLookupService {
 
     @concurrent
     public func search(_ query: LookupQuery) async throws -> LookupResponse {
-        let data: Data
-        let status: Int
+        let response: HTTPResponse
         do {
-            (data, status) = try await client.get(Self.url(for: query), timeout: Self.searchTimeout)
+            response = try await client.fetch(Self.url(for: query), timeout: Self.searchTimeout)
         } catch {
             if error.isCancellation { throw CancellationError() }
             throw LookupError.unreachable(.dnb)
         }
         try Task.checkCancellation()
+        let (data, status) = (response.data, response.status)
+        if status == 429 { throw LookupError.rateLimited(.dnb, retryAfter: response.retryAfter) }
         guard status == 200, let parsed = try? MARCXMLParser.parse(data), !parsed.hasDiagnostic else {
             throw LookupError.unreachable(.dnb)
         }

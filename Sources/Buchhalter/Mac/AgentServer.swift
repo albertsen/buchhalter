@@ -41,14 +41,17 @@ final class AgentServer {
 
     @ObservationIgnored private let container: ModelContainer
     @ObservationIgnored private let sources: BookSources
+    /// Complete Books, which agents can start, read and control.
+    @ObservationIgnored private let completion: CompletionRunner
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private let port: UInt16
     @ObservationIgnored private var listener: NWListener?
     @ObservationIgnored private var connections: [AgentConnection] = []
 
-    init(container: ModelContainer, sources: BookSources, defaults: UserDefaults = .standard) {
+    init(container: ModelContainer, sources: BookSources, completion: CompletionRunner, defaults: UserDefaults = .standard) {
         self.container = container
         self.sources = sources
+        self.completion = completion
         self.defaults = defaults
         port = AgentLink.port()
         isEnabled = defaults.bool(forKey: Self.enabledKey)
@@ -113,11 +116,12 @@ final class AgentServer {
     }
 
     private func accept(_ connection: NWConnection) {
-        let agent = AgentConnection(connection: connection, server: self) { [container, sources] in
+        let agent = AgentConnection(connection: connection, server: self) { [container, sources, completion] in
             AgentTools(
                 context: container.mainContext,
                 lookup: { sources.lookup },
-                suggestsGoogleBooks: { sources.suggestsGoogleBooks }
+                suggestsGoogleBooks: { sources.suggestsGoogleBooks },
+                completion: completion
             )
         }
         connections.append(agent)

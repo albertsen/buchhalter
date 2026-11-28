@@ -67,6 +67,7 @@ struct SidebarView: View {
                     Spacer()
                 }
                 #endif
+                SidebarCompletionLine(model: model)
                 if agentsLine.isOn {
                     SidebarAgentsLine()
                 }
@@ -103,6 +104,11 @@ struct SidebarView: View {
                 .monospacedDigit()
         }
         .tag(list)
+        #if os(macOS)
+        .contextMenu {
+            if list != .authors { CompleteBooksMenuItem(model: model, target: .list(list)) }
+        }
+        #endif
     }
 }
 

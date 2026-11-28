@@ -53,6 +53,20 @@ extension Library {
         }
     }
 
+    /// Complete Books: writes only `fields` from `source` (the lookup's
+    /// proposed draft), in one save. Status, readings and collections are
+    /// never touched, unlike `updateBook`. Through the run's undo-free
+    /// `Library` it lands on no undo stack.
+    public func applyLookupFields(_ fields: Set<LookupField>, from source: BookDraft, to book: Book) throws {
+        guard !fields.isEmpty else { return }
+        var draft = BookDraft(book: book)
+        for field in fields { LookupResult.copy(field, from: source, to: &draft) }
+        try change("Complete Books", covers: [book]) {
+            apply(draft, to: book, includingCover: fields.contains(.cover))
+            if fields.contains(.authors) { setAuthors(draft.authors, on: book) }
+        }
+    }
+
     /// Deletes the book with its readings and authorships. Authors stay, which
     /// keeps their corrected sort names. Collections keep their other books.
     public func deleteBook(_ book: Book) throws {

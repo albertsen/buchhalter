@@ -17,6 +17,22 @@
         }
       }
     },
+    "%@ asked to slow down. Continuing in %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ bittet um eine Pause. Weiter in %@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ asked to slow down. Continuing in %@."
+          }
+        }
+      }
+    },
     "%@ stars" : {
       "localizations" : {
         "de" : {
@@ -61,6 +77,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ · %2$@: “%3$@”"
+          }
+        }
+      }
+    },
+    "%@ · %lld books" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ · %lld Buch"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ · %lld Bücher"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ · %lld book"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ · %lld books"
+                }
+              }
+            }
           }
         }
       }
@@ -277,6 +333,158 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "%lld books · %@" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Buch · %@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Bücher · %@"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld book · %@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld books · %@"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld editions" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Ausgabe"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Ausgaben"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld edition"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld editions"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld need a choice" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld braucht eine Auswahl"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld brauchen eine Auswahl"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld needs a choice"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld need a choice"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld of %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld von %lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld of %lld"
+          }
+        }
+      }
+    },
+    "%lld of %lld · Now: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld von %lld · Jetzt: %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld of %lld · Now: %@"
           }
         }
       }
@@ -701,6 +909,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abandon…"
+          }
+        }
+      }
+    },
+    "About %@ left" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch etwa %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About %@ left"
           }
         }
       }
@@ -1297,6 +1521,22 @@
         }
       }
     },
+    "Book data" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buchdaten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Book data"
+          }
+        }
+      }
+    },
     "Books" : {
       "localizations" : {
         "de" : {
@@ -1325,6 +1565,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Books appear as they arrive. Covers can take a few minutes."
+          }
+        }
+      }
+    },
+    "Books are already being completed." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es werden bereits Bücher vervollständigt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Books are already being completed."
           }
         }
       }
@@ -1889,6 +2145,22 @@
         }
       }
     },
+    "Choose…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auswählen…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose…"
+          }
+        }
+      }
+    },
     "Clear" : {
       "localizations" : {
         "de" : {
@@ -1985,6 +2257,70 @@
         }
       }
     },
+    "Complete Books" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bücher vervollständigen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Complete Books"
+          }
+        }
+      }
+    },
+    "Complete Books by %@…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bücher von %@ vervollständigen…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Complete Books by %@…"
+          }
+        }
+      }
+    },
+    "Complete Books in “%@”…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bücher in „%@“ vervollständigen…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Complete Books in “%@”…"
+          }
+        }
+      }
+    },
+    "Complete Books…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bücher vervollständigen…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Complete Books…"
+          }
+        }
+      }
+    },
     "Complete and Find Cover ask the sources that are on, from top to bottom. Drag a source to change the order." : {
       "localizations" : {
         "de" : {
@@ -1997,6 +2333,126 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Complete and Find Cover ask the sources that are on, from top to bottom. Drag a source to change the order."
+          }
+        }
+      }
+    },
+    "Completed %lld books" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Buch vervollständigt"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Bücher vervollständigt"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Completed %lld book"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Completed %lld books"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Completed “%@”" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ vervollständigt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Completed “%@”"
+          }
+        }
+      }
+    },
+    "Completing books · %lld of %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bücher werden vervollständigt · %lld von %lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Completing books · %lld of %lld"
+          }
+        }
+      }
+    },
+    "Completing books · paused" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bücher werden vervollständigt · pausiert"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Completing books · paused"
+          }
+        }
+      }
+    },
+    "Completing books · waiting" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bücher werden vervollständigt · wartet"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Completing books · waiting"
+          }
+        }
+      }
+    },
+    "Completing “%@”" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ wird vervollständigt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Completing “%@”"
           }
         }
       }
@@ -2065,6 +2521,22 @@
         }
       }
     },
+    "Control Completion" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vervollständigung steuern"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Control Completion"
+          }
+        }
+      }
+    },
     "Copy" : {
       "localizations" : {
         "de" : {
@@ -2125,6 +2597,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cover"
+          }
+        }
+      }
+    },
+    "Covers" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cover"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Covers"
           }
         }
       }
@@ -2749,6 +3237,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Filled by Complete"
+          }
+        }
+      }
+    },
+    "Filled in" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ergänzt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filled in"
           }
         }
       }
@@ -3477,6 +3981,22 @@
         }
       }
     },
+    "Get Completion" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vervollständigung abrufen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get Completion"
+          }
+        }
+      }
+    },
     "Get Cover" : {
       "localizations" : {
         "de" : {
@@ -3605,6 +4125,22 @@
         }
       }
     },
+    "Gives the Complete Books run: its state, progress, counts, the books that need an edition choice and the books not found." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gibt den Lauf von „Bücher vervollständigen“: Zustand, Fortschritt, Zahlen, die Bücher, die eine Ausgabe brauchen, und die nicht gefundenen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gives the Complete Books run: its state, progress, counts, the books that need an edition choice and the books not found."
+          }
+        }
+      }
+    },
     "Google Books" : {
       "localizations" : {
         "de" : {
@@ -3681,6 +4217,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Google Books: %@"
+          }
+        }
+      }
+    },
+    "Google Books’ daily limit is used up. Continuing tomorrow." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Tageslimit von Google Books ist aufgebraucht. Es geht morgen weiter."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Google Books’ daily limit is used up. Continuing tomorrow."
+          }
+        }
+      }
+    },
+    "Google Books’ daily limit is used up. Continuing with the other sources; Google Books comes back tomorrow." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Tageslimit von Google Books ist aufgebraucht. Es geht mit den anderen Quellen weiter; Google Books ist morgen wieder dabei."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Google Books’ daily limit is used up. Continuing with the other sources; Google Books comes back tomorrow."
           }
         }
       }
@@ -3905,6 +4473,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Invalid value"
+          }
+        }
+      }
+    },
+    "Keep them, fill only empty fields" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Behalten, nur leere Felder füllen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep them, fill only empty fields"
           }
         }
       }
@@ -4165,6 +4749,22 @@
         }
       }
     },
+    "Look up" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nachschlagen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Look up"
+          }
+        }
+      }
+    },
     "Looking for a barcode…" : {
       "localizations" : {
         "de" : {
@@ -4385,6 +4985,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Name"
+          }
+        }
+      }
+    },
+    "Needs a choice" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auswahl nötig"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Needs a choice"
           }
         }
       }
@@ -4625,6 +5241,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No camera found"
+          }
+        }
+      }
+    },
+    "No connection to the book sources. Continuing when the Mac is online." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Verbindung zu den Buchquellen. Es geht weiter, sobald der Mac online ist."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No connection to the book sources. Continuing when the Mac is online."
           }
         }
       }
@@ -4909,6 +5541,22 @@
         }
       }
     },
+    "Not found" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht gefunden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not found"
+          }
+        }
+      }
+    },
     "Not yet" : {
       "localizations" : {
         "de" : {
@@ -4969,6 +5617,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Notes on the reading."
+          }
+        }
+      }
+    },
+    "Nothing missing" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nichts fehlte"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing missing"
           }
         }
       }
@@ -5353,6 +6017,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paste your key"
+          }
+        }
+      }
+    },
+    "Pause" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausieren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause"
+          }
+        }
+      }
+    },
+    "Paused · %lld of %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausiert · %lld von %lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paused · %lld of %lld"
+          }
+        }
+      }
+    },
+    "Pauses, resumes or stops the Complete Books run, or removes a finished one (done). What was filled stays." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausiert, setzt fort oder stoppt den Lauf von „Bücher vervollständigen“ oder entfernt einen beendeten (done). Was ergänzt wurde, bleibt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pauses, resumes or stops the Complete Books run, or removes a finished one (done). What was filled stays."
           }
         }
       }
@@ -5757,6 +6469,22 @@
         }
       }
     },
+    "Replace them with the source’s values" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durch die Werte der Quelle ersetzen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replace them with the source’s values"
+          }
+        }
+      }
+    },
     "Reset to Default" : {
       "localizations" : {
         "de" : {
@@ -5785,6 +6513,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Restrict the key to the Books API."
+          }
+        }
+      }
+    },
+    "Resume" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fortsetzen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resume"
           }
         }
       }
@@ -6317,6 +7061,22 @@
         }
       }
     },
+    "Shows the progress of Complete Books" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeigt den Fortschritt von „Bücher vervollständigen“"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shows the progress of Complete Books"
+          }
+        }
+      }
+    },
     "Sign in to iCloud on this iPad, or turn on iCloud for Buchhalter, to see the books from your Mac." : {
       "localizations" : {
         "de" : {
@@ -6573,6 +7333,22 @@
         }
       }
     },
+    "Start" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start"
+          }
+        }
+      }
+    },
     "Start Reading" : {
       "localizations" : {
         "de" : {
@@ -6617,6 +7393,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Started %@"
+          }
+        }
+      }
+    },
+    "Starts Complete Books in the background: completes every book of a list, a collection or an author from the book sources that are on, one at a time, at a pace the sources allow. Only one run at a time; read its progress with get_completion." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Startet „Bücher vervollständigen“ im Hintergrund: vervollständigt jedes Buch einer Liste, einer Sammlung oder eines Autors aus den eingeschalteten Buchquellen, eins nach dem anderen, in einem Tempo, das die Quellen erlauben. Immer nur ein Lauf; den Fortschritt liest get_completion."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starts Complete Books in the background: completes every book of a list, a collection or an author from the book sources that are on, one at a time, at a pace the sources allow. Only one run at a time; read its progress with get_completion."
           }
         }
       }
@@ -6669,6 +7461,22 @@
         }
       }
     },
+    "Status, dates, rating, notes and collections are never changed." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status, Daten, Bewertung, Notizen und Sammlungen werden nie geändert."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status, dates, rating, notes and collections are never changed."
+          }
+        }
+      }
+    },
     "Stop" : {
       "localizations" : {
         "de" : {
@@ -6701,6 +7509,22 @@
         }
       }
     },
+    "Stopped · %lld of %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gestoppt · %lld von %lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stopped · %lld of %lld"
+          }
+        }
+      }
+    },
     "Subtitle" : {
       "localizations" : {
         "de" : {
@@ -6729,6 +7553,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Syncing with iCloud…"
+          }
+        }
+      }
+    },
+    "Synopses" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inhaltsangaben"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synopses"
           }
         }
       }
@@ -6873,6 +7713,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The authors’ names."
+          }
+        }
+      }
+    },
+    "The author’s id, for the author’s books." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Id des Autors, für seine Bücher."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The author’s id, for the author’s books."
           }
         }
       }
@@ -7465,6 +8321,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The list: reading, wantToRead, read, all, or a collection’s id."
+          }
+        }
+      }
+    },
+    "The list: reading, wantToRead, read, all, or a collection’s id. Or give author_id." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Liste: reading, wantToRead, read, all oder die Id einer Sammlung. Oder author_id angeben."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The list: reading, wantToRead, read, all, or a collection’s id. Or give author_id."
           }
         }
       }
@@ -8109,6 +8981,22 @@
         }
       }
     },
+    "Title, subtitle, authors, year, pages, languages, publisher, ISBN" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Titel, Untertitel, Autoren, Jahr, Seiten, Sprachen, Verlag, ISBN"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Title, subtitle, authors, year, pages, languages, publisher, ISBN"
+          }
+        }
+      }
+    },
     "Today" : {
       "localizations" : {
         "de" : {
@@ -8397,6 +9285,22 @@
         }
       }
     },
+    "Values a book already has" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorhandene Werte"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Values a book already has"
+          }
+        }
+      }
+    },
     "View" : {
       "localizations" : {
         "de" : {
@@ -8425,6 +9329,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Want to Read"
+          }
+        }
+      }
+    },
+    "What to do." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was getan werden soll."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What to do."
+          }
+        }
+      }
+    },
+    "What to look up: data, cover, synopsis. Without it, all three." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was nachgeschlagen wird: data, cover, synopsis. Ohne Angabe alle drei."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What to look up: data, cover, synopsis. Without it, all three."
           }
         }
       }
@@ -8749,6 +9685,22 @@
         }
       }
     },
+    "keep fills only empty fields; replace takes the source’s values (never title and authors). Without it, keep." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "keep füllt nur leere Felder; replace übernimmt die Werte der Quelle (nie Titel und Autoren). Ohne Angabe keep."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "keep fills only empty fields; replace takes the source’s values (never title and authors). Without it, keep."
+          }
+        }
+      }
+    },
     "list or grid." : {
       "localizations" : {
         "de" : {
@@ -8761,6 +9713,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "list or grid."
+          }
+        }
+      }
+    },
+    "nothing was missing" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nichts fehlte"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nothing was missing"
           }
         }
       }
@@ -8809,22 +9777,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Finished"
-          }
-        }
-      }
-    },
-    "synopsis.none" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keiner"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "None"
           }
         }
       }

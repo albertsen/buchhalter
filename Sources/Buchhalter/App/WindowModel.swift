@@ -20,6 +20,11 @@ enum ActiveSheet: Identifiable, Hashable {
     case editSortName(UUID)
     /// The one-time sheet after the first launch of the synced version.
     case syncNotice
+    /// Complete Books' start sheet.
+    case completeBooks(CompletionTarget)
+    /// Edit Book from Complete Books' Needs a choice: Complete starts at
+    /// once, so the edition picker shows.
+    case editBookChoosing(UUID)
 
     var id: String {
         switch self {
@@ -35,6 +40,8 @@ enum ActiveSheet: Identifiable, Hashable {
         case .newCollection(let id): "newCollection-\(id?.uuidString ?? "none")"
         case .editSortName(let id): "editSortName-\(id)"
         case .syncNotice: "syncNotice"
+        case .completeBooks(let target): "completeBooks-\(target)"
+        case .editBookChoosing(let id): "editBookChoosing-\(id)"
         }
     }
 }

@@ -93,12 +93,19 @@ struct GoogleBooksTests {
 
     @Test func rejectedKeyStatusesAreKeyRejected() async throws {
         let query = try isbnQuery("9781804993750")
-        for status in [401, 403, 429] {
+        for status in [401, 403] {
             let client = FakeHTTPClient(data: Data("{}".utf8), status: status)
             await #expect(throws: LookupError.keyRejected(.googleBooks)) { try await self.service(client).search(query) }
         }
+    }
+
+    /// A 429 is no rejected key: the daily quota, or asking too often.
+    @Test func limitsAreNoRejectedKey() async throws {
+        let query = try isbnQuery("9781804993750")
+        let busy = FakeHTTPClient(data: Data("{}".utf8), status: 429)
+        await #expect(throws: LookupError.rateLimited(.googleBooks, retryAfter: nil)) { try await self.service(busy).search(query) }
         let quota = FakeHTTPClient(data: fixture("googlebooks-error-quota.json"), status: 429)
-        await #expect(throws: LookupError.keyRejected(.googleBooks)) { try await self.service(quota).search(query) }
+        await #expect(throws: LookupError.quotaExhausted(.googleBooks)) { try await self.service(quota).search(query) }
     }
 
     @Test func aBadRequestIsKeyRejectedOnlyWhenTheAnswerNamesTheKey() async throws {
@@ -284,8 +291,9 @@ struct GoogleBooksTests {
 
         let invalid = FakeHTTPClient(data: fixture("googlebooks-error-invalid-key.json"), status: 400)
         #expect(await GoogleBooksService.checkKey("bad", client: invalid) == .rejected)
+        // A used-up quota still means Google took the key.
         let quota = FakeHTTPClient(data: fixture("googlebooks-error-quota.json"), status: 429)
-        #expect(await GoogleBooksService.checkKey("bad", client: quota) == .rejected)
+        #expect(await GoogleBooksService.checkKey("k", client: quota) == .works)
         let server = FakeHTTPClient(data: Data(), status: 503)
         #expect(await GoogleBooksService.checkKey("k", client: server) == .unreachable)
         let offline = FakeHTTPClient { _ in throw URLError(.notConnectedToInternet) }

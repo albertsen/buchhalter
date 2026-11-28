@@ -21,7 +21,7 @@ This doc is the overview every change starts from. Each area has its own doc; re
 
 | Target | Kind | Imports | Contents |
 |---|---|---|---|
-| `BuchhalterCore` | library | Foundation, SwiftData, ImageIO | The `@Model` types, schemas and migration plan, container setup, `Library` with every operation that changes data (books, readings, collections, list settings) and its undo, and the pure logic: ISBN, names, folding, sorting, search, lists, drafts, duplicates, covers, formatting, book lookup, scan logic, sync status. Texts come from the app's catalog. Fully unit-tested |
+| `BuchhalterCore` | library | Foundation, SwiftData, ImageIO | The `@Model` types, schemas and migration plan, container setup, `Library` with every operation that changes data (books, readings, collections, list settings) and its undo, and the pure logic: ISBN, names, folding, sorting, search, lists, drafts, duplicates, covers, formatting, book lookup and its pace, Complete Books (`CompletionRunner`), scan logic, sync status. Texts come from the app's catalog. Fully unit-tested |
 | `BuchhalterKeychain` | library product | Foundation, Security, BuchhalterCore | `KeychainSecretStore` for the Google Books key, behind the core's `SecretStore` protocol. Its own target so the core stays Foundation and SwiftData only |
 | `Buchhalter` | executable `buchhalter` | SwiftUI, AVFoundation, Vision, CloudKit, Core Data, AppKit (Mac-only files), both libraries | The Mac app: `Mac/` plus the shared `App/` and `Views/`. `@MainActor` by default (`defaultIsolation`) |
 | `Buchhalter` (Xcode) | iOS app, iPhone and iPad | SwiftUI, UIKit, PhotosUI, AVFoundation, Vision, CloudKit, both libraries through a local package reference | `iOS/Buchhalter/` plus `Sources/Buchhalter/App` and `Sources/Buchhalter/Views` as synchronized folders, never `Mac/`. `SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor`, device family 1,2 |
@@ -39,7 +39,7 @@ Package.swift, Makefile
 Resources/        Mac Info.plist, the entitlements template, Localizable.xcstrings, InfoPlist.xcstrings, AppIcon.icns, PoweredByGoogle.png
 Scripts/          make-icon.swift, make-isbn-ranges.swift
 Sources/
-  BuchhalterCore/ Model/, Store/, Sync/, Logic/, Scan/, Lookup/
+  BuchhalterCore/ Model/, Store/, Sync/, Logic/, Scan/, Lookup/, Completion/, Agent/
   BuchhalterKeychain/
   BuchhalterCLI/
   Buchhalter/

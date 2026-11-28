@@ -196,12 +196,17 @@ public struct LookupResponse: Sendable {
 /// Services throw `unreachable` and `keyRejected`; `BookLookup` throws
 /// `noSourceReached` when every source it asked has failed.
 public enum LookupError: Error, Equatable, Sendable {
-    /// No connection, timeout, an HTTP status other than 200, a body that
-    /// cannot be read, or an SRU diagnostic.
+    /// No connection, timeout, an HTTP status other than 200 or 429, a body
+    /// that cannot be read, or an SRU diagnostic.
     case unreachable(LookupSource)
     /// The service refused the user's API key (Google Books): it is invalid,
     /// revoked, restricted from the Books API, or its quota is used up.
     case keyRejected(LookupSource)
+    /// The source answered 429: it is asked too often. `retryAfter` is how
+    /// long it asked to wait, when it said.
+    case rateLimited(LookupSource, retryAfter: Duration?)
+    /// Google Books' daily quota for the key is used up; it resets the next day.
+    case quotaExhausted(LookupSource)
     /// Every source that was asked failed. Carries the sources asked, in order.
     case noSourceReached([LookupSource])
 }

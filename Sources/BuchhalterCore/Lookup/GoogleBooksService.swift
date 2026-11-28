@@ -89,19 +89,28 @@ public struct GoogleBooksService: BookLookupService {
         var error: Body?
     }
 
-    /// Nil for status 200. 401, 403 and 429 are a rejected key (revoked, API
-    /// not enabled for it, quota used up). 400 is one only when the answer
-    /// names the key (`keyInvalid`, `API_KEY_INVALID` or "API key not valid"),
-    /// so a malformed query never turns the Settings line red. Anything else
-    /// is unreachable.
-    static func failure(status: Int, body: Data) -> LookupError? {
+    /// Nil for status 200. A 429 whose message names the daily limit
+    /// ("Queries per day") or a 403 with `dailyLimitExceeded` or
+    /// `quotaExceeded` is the used-up quota; any other 429 is asking too
+    /// often. 401 and other 403s are a rejected key (revoked, API not enabled
+    /// for it). 400 is one only when the answer names the key (`keyInvalid`,
+    /// `API_KEY_INVALID` or "API key not valid"), so a malformed query never
+    /// turns the Settings line red. Anything else is unreachable.
+    static func failure(status: Int, body: Data, retryAfter: Duration? = nil) -> LookupError? {
         if status == 200 { return nil }
+        let error = (try? JSONDecoder().decode(ErrorAnswer.self, from: body))?.error
+        let reasons = (error?.errors ?? []).compactMap(\.reason) + (error?.details ?? []).compactMap(\.reason)
         switch status {
-        case 401, 403, 429:
+        case 429:
+            if error?.message?.localizedCaseInsensitiveContains("per day") == true {
+                return .quotaExhausted(.googleBooks)
+            }
+            return .rateLimited(.googleBooks, retryAfter: retryAfter)
+        case 403 where reasons.contains("dailyLimitExceeded") || reasons.contains("quotaExceeded"):
+            return .quotaExhausted(.googleBooks)
+        case 401, 403:
             return .keyRejected(.googleBooks)
         case 400:
-            let error = (try? JSONDecoder().decode(ErrorAnswer.self, from: body))?.error
-            let reasons = (error?.errors ?? []).compactMap(\.reason) + (error?.details ?? []).compactMap(\.reason)
             if reasons.contains("keyInvalid") || reasons.contains("API_KEY_INVALID")
                 || error?.message?.contains("API key not valid") == true {
                 return .keyRejected(.googleBooks)
@@ -115,17 +124,18 @@ public struct GoogleBooksService: BookLookupService {
     /// One GET with the key. Cancellation stays cancellation; every other
     /// failure becomes a `LookupError`.
     private func fetch(_ url: URL, key: String) async throws -> Data {
-        let data: Data
-        let status: Int
+        let response: HTTPResponse
         do {
-            (data, status) = try await client.get(url, headers: [Self.keyHeader: key], timeout: Self.searchTimeout)
+            response = try await client.fetch(url, headers: [Self.keyHeader: key], timeout: Self.searchTimeout)
         } catch {
             if error.isCancellation { throw CancellationError() }
             throw LookupError.unreachable(.googleBooks)
         }
         try Task.checkCancellation()
-        if let failure = Self.failure(status: status, body: data) { throw failure }
-        return data
+        if let failure = Self.failure(status: response.status, body: response.data, retryAfter: response.retryAfter) {
+            throw failure
+        }
+        return response.data
     }
 
     // MARK: BookLookupService
@@ -185,7 +195,8 @@ public struct GoogleBooksService: BookLookupService {
         do {
             let (data, status) = try await client.get(url, headers: [keyHeader: key], timeout: searchTimeout)
             switch failure(status: status, body: data) {
-            case nil: return .works
+            // A used-up or busy quota still means Google accepted the key.
+            case nil, .quotaExhausted?, .rateLimited?: return .works
             case .keyRejected?: return .rejected
             default: return .unreachable
             }

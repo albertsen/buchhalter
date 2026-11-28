@@ -134,7 +134,7 @@ public struct LookupResult: Equatable, Sendable {
 
     // MARK: Field access
 
-    private static func isEmpty(_ field: LookupField, _ draft: BookDraft) -> Bool {
+    static func isEmpty(_ field: LookupField, _ draft: BookDraft) -> Bool {
         func blank(_ text: String) -> Bool { text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
         switch field {
         case .title: return blank(draft.title)
@@ -201,7 +201,7 @@ public struct LookupResult: Equatable, Sendable {
         }
     }
 
-    private static func copy(_ field: LookupField, from source: BookDraft, to target: inout BookDraft) {
+    static func copy(_ field: LookupField, from source: BookDraft, to target: inout BookDraft) {
         switch field {
         case .title: target.title = source.title
         case .subtitle: target.subtitle = source.subtitle
