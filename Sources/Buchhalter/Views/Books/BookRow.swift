@@ -1,7 +1,8 @@
 import SwiftUI
 import BuchhalterCore
 
-/// One book in the list: small cover, serif title, author, status line.
+/// One book in the list: small cover, serif title, author, then the year
+/// published and the status line.
 struct BookRow: View {
     @Environment(\.locale) private var locale
     var book: Book
@@ -25,7 +26,9 @@ struct BookRow: View {
                         .foregroundStyle(isSelected ? AnyShapeStyle(.white.opacity(0.9)) : AnyShapeStyle(.secondary))
                         .lineLimit(1)
                 }
-                if let reading = book.currentReading, let line = formatting.statusLine(reading) {
+                if let line = formatting.rowDetailLine(
+                    year: book.year, reading: book.currentReading, withYear: lineInsteadOfAuthors == nil
+                ) {
                     Text(line)
                         .font(.system(size: 12))
                         .foregroundStyle(isSelected ? AnyShapeStyle(.white.opacity(0.9)) : AnyShapeStyle(.secondary))

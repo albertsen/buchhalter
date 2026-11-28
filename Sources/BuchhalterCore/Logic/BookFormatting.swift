@@ -116,6 +116,17 @@ public struct BookFormatting: Sendable {
         return parts.joined(separator: " · ")
     }
 
+    /// The line under the authors in a book row: "1924 · Finished 14 Aug
+    /// 2021". The year published, then the status line; nil when there is
+    /// neither. Among an author's books the year is already on the line
+    /// above, so `withYear` is false there.
+    public func rowDetailLine(year: Int?, reading: Reading?, withYear: Bool = true) -> String? {
+        var parts: [String] = []
+        if withYear, let year { parts.append(self.year(year)) }
+        if let reading, let status = statusLine(reading) { parts.append(status) }
+        return parts.isEmpty ? nil : parts.joined(separator: " · ")
+    }
+
     /// "Thomas Mann · Reclam · 2026": the authors, the publisher and the year of a lookup record.
     public func editionByline(_ record: LookupRecord) -> String {
         var parts: [String] = []

@@ -77,6 +77,17 @@ struct BookFormattingTests {
         #expect(en.sortButtonLabel(.default) == "Sort: Author, Year")
     }
 
+    @Test func rowDetailLine() throws {
+        let t = try TestLibrary()
+        let book = try t.add("Der Zauberberg", status: .reading, year: 1924, started: date(2026, 10, 3))
+        #expect(en.rowDetailLine(year: book.year, reading: book.currentReading) == "1924 · Started 3 Oct 2026")
+        #expect(en.rowDetailLine(year: book.year, reading: book.currentReading, withYear: false) == "Started 3 Oct 2026")
+        let wanted = try t.add("Effi Briest", year: 1896)
+        #expect(en.rowDetailLine(year: wanted.year, reading: wanted.currentReading) == "1896")
+        let bare = try t.add("Notizbuch")
+        #expect(en.rowDetailLine(year: bare.year, reading: bare.currentReading) == nil)
+    }
+
     // MARK: Lookup rows
 
     private var edition: LookupRecord {

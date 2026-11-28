@@ -23,6 +23,10 @@ The visual language: a deep green accent (#1F6F5C), serif (New York) titles, a f
 - The editor's header holds Complete (`LookupHeader`, see [lookup.md](lookup.md)), one button that shows Stop with a spinner while a lookup runs; both labels are laid out, one hidden, so its width never changes. Under it: an explanation, a status line, an amber or red hint, or a green banner with Undo. Filled fields get a light green fill (`lookupFilled`), differing fields a note (`LookupOfferNote`).
 - Finished on is optional like Started. Leaving or saving the ISBN field rewrites a valid ISBN as hyphenated ISBN-13.
 
+## Book list
+
+- A row (`BookRow`) shows the cover, the title, the authors, then the year published and the status line ("1924 · Finished 14 Aug 2021", `BookFormatting.rowDetailLine`). Among an author's books the year is on the second line already, so the third shows the status alone.
+
 ## Book detail
 
 - Buttons follow the current reading: Start Reading and Edit for Want to Read (`Library.startReading`: Reading, started today, one undo step), Finish Reading…, Abandon… and Edit while reading, Read Again and Edit otherwise. The same status actions are in the book's context menu and the Mac's Book menu.
