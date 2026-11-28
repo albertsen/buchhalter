@@ -56,15 +56,13 @@ struct BookEditorSheet: View {
     @State private var didAutoComplete = false
     /// The ISBN a scan put in the field: highlighted until the user changes it.
     @State private var scannedISBN: String?
-    /// Mac: the selected tab. iOS: whether the synopsis page is pushed.
+    /// Mac: the selected tab. iOS: the pushed page, or `.book` for the form.
     @State private var tab: EditorTab
-    /// The Details tab's height, which the Synopsis tab takes so the sheet keeps its size.
-    @State private var detailsHeight: CGFloat = 0
 
     init(
         model: WindowModel, editing: Book?, books: [Book], collections: [Collection],
         onAdded: @escaping (UUID) -> Void, onShowBook: @escaping (UUID) -> Void,
-        scan: ScanEditorConfig? = nil, focusISBN: Bool = false, initialTab: EditorTab = .details,
+        scan: ScanEditorConfig? = nil, focusISBN: Bool = false, initialTab: EditorTab = .book,
         initialAuthor: AuthorDraft? = nil
     ) {
         _tab = State(initialValue: initialTab)
@@ -132,6 +130,9 @@ struct BookEditorSheet: View {
         return (LookupMessages(locale: locale).coverOffer(source: result.source), { lookup.use(.cover, draft: &draft) })
     }
 
+    /// The red dot on the Reading tab or row: Save is off because of the dates.
+    private var marksReadingError: Bool { draft.issues.contains(.finishBeforeStart) }
+
     /// The dot on the Synopsis tab or row: Complete filled the synopsis, or offers another.
     private var marksSynopsis: Bool {
         guard let result = lookup.result else { return false }
@@ -174,8 +175,7 @@ struct BookEditorSheet: View {
     var body: some View {
         #if os(iOS)
         NavigationStack {
-            ScrollView { content }
-                .scrollDismissesKeyboard(.interactively)
+            content
                 .toolbar {
                     ToolbarItemGroup(placement: .keyboard) {
                         Spacer()
@@ -197,16 +197,12 @@ struct BookEditorSheet: View {
                     }
                 }
                 .navigationBarTitleDisplayMode(.inline)
-                .navigationDestination(isPresented: Binding(
-                    get: { tab == .synopsis }, set: { tab = $0 ? .synopsis : .details }
-                )) {
-                    SynopsisEditor(draft: $draft, lookup: lookup)
-                }
         }
         #else
+        // One size for every tab and every state of Complete: a sheet that
+        // resizes shows a black strip at its top while the window catches up.
         content
-            .frame(width: 650)
-            .fixedSize(horizontal: false, vertical: true)
+            .frame(width: 650, height: 700)
         #endif
     }
 
@@ -217,22 +213,43 @@ struct BookEditorSheet: View {
                 hasSources: sources.hasActiveSource,
                 complete: complete, stop: { lookup.stop() }, undo: { lookup.undo(draft: &draft) }
             )
-            #if os(macOS)
-            EditorTabs(tab: $tab, marksSynopsis: marksSynopsis)
+            EditorTabs(tab: $tab, marksSynopsis: marksSynopsis, marksReadingError: marksReadingError)
+                #if os(iOS)
+                .padding(.horizontal, 16)
+                #endif
                 .padding(.bottom, 12)
-            if tab == .synopsis {
-                SynopsisEditor(draft: $draft, lookup: lookup)
-                    .frame(height: max(detailsHeight, 360))
-                    .padding(.horizontal, 24)
-                    .padding(.top, 4)
-                    .padding(.bottom, 12)
-            } else {
-                details
-                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { detailsHeight = $0 }
+            Group {
+                switch tab {
+                case .book:
+                    // On the Mac it scrolls only when Complete's offer notes
+                    // make it taller than the sheet.
+                    ScrollView { details }
+                        .scrollDismissesKeyboard(.interactively)
+                case .reading:
+                    #if os(iOS)
+                    ScrollView {
+                        ReadingEditor(draft: $draft)
+                            .frame(maxWidth: .infinity, alignment: .topLeading)
+                            .padding(.horizontal, 24)
+                            .padding(.top, 4)
+                            .padding(.bottom, 12)
+                    }
+                    .scrollDismissesKeyboard(.interactively)
+                    #else
+                    ReadingEditor(draft: $draft)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                        .padding(.horizontal, 24)
+                        .padding(.top, 4)
+                        .padding(.bottom, 12)
+                    #endif
+                case .synopsis:
+                    SynopsisEditor(draft: $draft, lookup: lookup)
+                        .padding(.horizontal, 24)
+                        .padding(.top, 4)
+                        .padding(.bottom, 12)
+                }
             }
-            #else
-            details
-            #endif
+            .frame(maxHeight: .infinity, alignment: .top)
             #if os(macOS)
             Divider()
             HStack {
@@ -255,6 +272,11 @@ struct BookEditorSheet: View {
             .padding(.horizontal, 24)
             .padding(.vertical, 12)
             #endif
+        }
+        // An original equal to the language would be dropped on save; clear
+        // it in view, so the picker never shows a value that is not kept.
+        .onChange(of: draft.language) { _, language in
+            if language != nil, draft.originalLanguage == language { draft.originalLanguage = nil }
         }
         .onChange(of: draft.status) { _, status in
             if status == .reading, draft.startedAt == nil {
@@ -287,8 +309,8 @@ struct BookEditorSheet: View {
         )) { editionPicker }
     }
 
-    /// No ScrollView on the Mac: the sheet grows with the banner, hints and
-    /// notes, so every field stays in view.
+    /// On the Mac inside a scroll view in a sheet of fixed height, which fits
+    /// the fields with Complete's banner and the duplicate banner.
     private var details: some View {
         VStack(alignment: .leading, spacing: 14) {
             form
@@ -321,15 +343,19 @@ struct BookEditorSheet: View {
 
     // MARK: Fields
 
-    /// One grid for the book fields and the status, so both share the label
-    /// column, which grows to the widest label (German runs longer).
+    /// One grid for the book fields, the collections and the date added, so
+    /// they share the label column, which grows to the widest label (German
+    /// runs longer). The reading has its own tab or page.
     private var form: some View {
         Grid(alignment: .topLeading, horizontalSpacing: 12, verticalSpacing: 10) {
             fields
             GridRow {
                 Divider().gridCellColumns(2)
             }
-            statusRows
+            row("Collections") { collectionChips }
+            row("Date Added") {
+                DateField(label: "Date Added", date: $draft.addedAt, through: Date.now)
+            }
         }
     }
 
@@ -385,7 +411,7 @@ struct BookEditorSheet: View {
         }
         row("Original Language") {
             noted(.originalLanguage) {
-                languagePicker("Original Language", selection: $draft.originalLanguage)
+                languagePicker("Original Language", selection: $draft.originalLanguage, excluding: draft.language)
                     .lookupFilled(isFilled(.originalLanguage))
             }
         }
@@ -397,7 +423,7 @@ struct BookEditorSheet: View {
                 }
                 Text("Original Language").foregroundStyle(.secondary)
                 noted(.originalLanguage) {
-                    languagePicker("Original Language", selection: $draft.originalLanguage)
+                    languagePicker("Original Language", selection: $draft.originalLanguage, excluding: draft.language)
                         .lookupFilled(isFilled(.originalLanguage))
                 }
                 Spacer(minLength: 0)
@@ -432,9 +458,6 @@ struct BookEditorSheet: View {
                 offerNote(.isbn)
             }
         }
-        #if os(iOS)
-        row("Synopsis") { synopsisRow }
-        #endif
         row("Cover") {
             CoverPicker(
                 coverData: $draft.coverData, title: draft.title,
@@ -443,36 +466,6 @@ struct BookEditorSheet: View {
             )
         }
     }
-
-    #if os(iOS)
-    /// The first two lines of the synopsis, or "None"; opens the synopsis page.
-    private var synopsisRow: some View {
-        Button {
-            tab = .synopsis
-        } label: {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                if draft.synopsis.isEmpty {
-                    // "Keiner" in German: the synopsis is masculine, the languages' "None" is not.
-                    Text("synopsis.none").foregroundStyle(.secondary)
-                } else {
-                    Text(verbatim: draft.synopsis)
-                        .lineLimit(2)
-                        .foregroundStyle(.primary)
-                        .multilineTextAlignment(.leading)
-                }
-                Spacer(minLength: 0)
-                if marksSynopsis {
-                    Circle().fill(Theme.accent).frame(width: 7, height: 7)
-                        .accessibilityLabel("Filled by Complete")
-                }
-                Image(systemName: "chevron.right").foregroundStyle(.tertiary)
-            }
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel("Synopsis")
-    }
-    #endif
 
     private var scanButton: some View {
         Button {
@@ -522,8 +515,12 @@ struct BookEditorSheet: View {
         }
     }
 
-    private func languagePicker(_ label: LocalizedStringKey, selection: Binding<String?>) -> some View {
-        let options = LanguageOptions.codes(used: usedLanguages, locale: locale)
+    /// The Original Language picker leaves out the book's language: the
+    /// store keeps an original only for a translation.
+    private func languagePicker(
+        _ label: LocalizedStringKey, selection: Binding<String?>, excluding: String? = nil
+    ) -> some View {
+        let options = LanguageOptions.codes(used: usedLanguages, locale: locale, excluding: excluding)
         return Picker(label, selection: selection) {
             Text("None").tag(String?.none)
             if !options.used.isEmpty {
@@ -546,52 +543,7 @@ struct BookEditorSheet: View {
         #endif
     }
 
-    // MARK: Status
-
-    @ViewBuilder
-    private var statusRows: some View {
-        row("Status") {
-            StatusSegments(status: $draft.status)
-        }
-        switch draft.status {
-        case .reading:
-            row("Started") {
-                DateField(label: "Started", date: startedBinding)
-            }
-        case .read:
-            row("Started") { OptionalDatePicker(date: $draft.startedAt, label: "Started") }
-            row("Finished on") { OptionalDatePicker(date: $draft.finishedAt, label: "Finished on") }
-            if draft.issues.contains(.finishBeforeStart) {
-                GridRow {
-                    Color.clear.gridCellUnsizedAxes([.horizontal, .vertical])
-                    Text("The finish date can't be before the start date.")
-                        .font(.system(size: 12))
-                        .foregroundStyle(Theme.error)
-                }
-            }
-            row("Rating") { StarRatingControl(rating: $draft.rating) }
-            row("Notes") {
-                TextEditor(text: $draft.notes)
-                    .font(.body)
-                    .frame(height: 70)
-                    .overlay { RoundedRectangle(cornerRadius: 5).strokeBorder(Color.secondary.opacity(0.3)) }
-                    .accessibilityLabel("Notes")
-            }
-        case .wantToRead, nil:
-            EmptyView()
-        }
-        row("Collections") { collectionChips }
-        row("Date Added") {
-            DateField(label: "Date Added", date: $draft.addedAt, through: Date.now)
-        }
-    }
-
-    private var startedBinding: Binding<Date> {
-        Binding(
-            get: { draft.startedAt ?? Calendar.current.startOfDay(for: .now) },
-            set: { draft.startedAt = $0 }
-        )
-    }
+    // MARK: Collections
 
     private var collectionChips: some View {
         FlowLayout(spacing: 6) {

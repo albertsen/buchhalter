@@ -92,6 +92,52 @@ struct ReadingOperationsTests {
         #expect(book.readingsNewestFirst.first?.startedAt == date(2026, 6, 1))
     }
 
+    @Test func notesAreSavedWhileReading() throws {
+        let t = try TestLibrary()
+        let book = try t.add("A", status: .wantToRead)
+        var draft = BookDraft(book: book)
+        draft.status = .reading
+        draft.notes = "  Slow start  "
+        try t.library.updateBook(book, with: draft)
+        #expect(book.currentReading?.notes == "Slow start")
+        // Finishing in the editor keeps them.
+        draft = BookDraft(book: book)
+        draft.status = .read
+        try t.library.updateBook(book, with: draft)
+        #expect(book.currentReading?.notes == "Slow start")
+        #expect(book.readings?.count == 1)
+    }
+
+    @Test func aNewReadingDoesNotCopyTheFinishedOnesNotes() throws {
+        let t = try TestLibrary()
+        let book = try t.add("A", status: .read, started: date(2026, 1, 1), finished: date(2026, 2, 1), notes: "Great")
+        let finished = try #require(book.currentReading)
+        var draft = BookDraft(book: book)
+        draft.status = .reading
+        try t.library.updateBook(book, with: draft)
+        #expect(book.currentReading?.notes == nil)
+        #expect(finished.notes == "Great")
+
+        let other = try t.add("B", status: .read, finished: date(2026, 2, 1), notes: "Great")
+        draft = BookDraft(book: other)
+        draft.status = .reading
+        draft.notes = "Second time"
+        try t.library.updateBook(other, with: draft)
+        #expect(other.currentReading?.notes == "Second time")
+    }
+
+    @Test func wantToReadLeavesNotesAlone() throws {
+        let t = try TestLibrary()
+        let book = try t.add("A", status: .reading, started: date(2026, 1, 1))
+        let reading = try #require(book.currentReading)
+        try t.library.updateReading(reading, startedAt: reading.startedAt, endedAt: nil, rating: nil, notes: "Kept")
+        var draft = BookDraft(book: book)
+        draft.status = .wantToRead
+        draft.notes = ""
+        try t.library.updateBook(book, with: draft)
+        #expect(reading.status == .wantToRead && reading.notes == "Kept")
+    }
+
     @Test func wantToReadIsNotListedAsAReading() throws {
         let t = try TestLibrary()
         let book = try t.add("A", status: .wantToRead)

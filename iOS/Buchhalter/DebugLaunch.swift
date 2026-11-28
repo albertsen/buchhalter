@@ -9,10 +9,12 @@ import BuchhalterCore
 // what `make ios` installs, have none of this.
 //
 //   -debugSeed YES          fills an empty scratch library with sample books
-//   -debugScreen <screen>   list | book | addBook | settings | authors | author
+//   -debugScreen <screen>   list | book | addBook | editBook | editReading | settings | authors | author
 
 enum DebugLaunch {
     static let bookID = UUID(uuidString: "00000000-0000-0000-0000-00000000B00C") ?? UUID()
+    /// The seeded book's current reading, for `editReading`.
+    @MainActor private static var readingID: UUID?
 
     /// A scratch store, or the simulator's own, which is never the real library.
     private static var isScratch: Bool {
@@ -48,8 +50,14 @@ enum DebugLaunch {
             draft.yearText = String(year)
             draft.pagesText = "173"
             draft.language = "de"
-            if status == .reading { draft.startedAt = Calendar.current.startOfDay(for: .now) }
-            if let book = try? library.addBook(draft), title == "Piercing" { book.id = bookID }
+            if status == .reading {
+                draft.startedAt = Calendar.current.startOfDay(for: .now)
+                draft.notes = "Lakonisch und warm."
+            }
+            if let book = try? library.addBook(draft), title == "Piercing" {
+                book.id = bookID
+                readingID = book.currentReading?.id
+            }
         }
         for name in ["Gelesen 2025", "Gelesen 2026", "Klassiker"] {
             _ = try? library.createCollection(named: name)
@@ -68,6 +76,8 @@ enum DebugLaunch {
     static func openScreen(model: WindowModel, phone: PhoneUI) {
         switch screen {
         case "addBook": model.sheet = .addBook
+        case "editBook": model.sheet = .editBook(bookID)
+        case "editReading": if let readingID { model.sheet = .editReading(book: bookID, reading: readingID) }
         case "settings": phone.settings = .bookLookup
         default: break
         }

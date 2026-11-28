@@ -5,34 +5,32 @@ import UIKit
 // iOS-only: a cover from the photo library or the camera. The image goes
 // through `CoverImage.normalize` like a dropped one on the Mac.
 
-/// Choose Photo…, Take Photo… and Remove Image under the editor's cover.
-struct PhoneCoverButtons: View {
+/// The editor's cover as a button: a tap opens Choose Photo… (the photo
+/// library, no permission needed), Take Photo… (the camera, when the device
+/// has one) and Remove Image.
+struct PhoneCoverMenu<Cover: View>: View {
     var hasCover: Bool
     var onImage: (Data) -> Void
     var onRemove: () -> Void
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            PhotoSourceButtons(onImage: onImage)
-            if hasCover {
-                Button("Remove Image", role: .destructive, action: onRemove)
-            }
-        }
-        .buttonStyle(.bordered)
-    }
-}
-
-/// Choose Photo… (the photo library, no permission needed) and Take Photo…
-/// (the camera, when the device has one).
-struct PhotoSourceButtons: View {
-    var onImage: (Data) -> Void
+    @ViewBuilder var cover: () -> Cover
     @State private var item: PhotosPickerItem?
+    @State private var isPickingPhoto = false
     @State private var isTakingPhoto = false
 
     var body: some View {
-        PhotosPicker(selection: $item, matching: .images) {
-            Text("Choose Photo…")
+        Menu {
+            Button("Choose Photo…", systemImage: "photo") { isPickingPhoto = true }
+            if UIImagePickerController.isSourceTypeAvailable(.camera) {
+                Button("Take Photo…", systemImage: "camera") { isTakingPhoto = true }
+            }
+            if hasCover {
+                Button("Remove Image", systemImage: "trash", role: .destructive, action: onRemove)
+            }
+        } label: {
+            cover()
         }
+        .accessibilityLabel("Cover")
+        .photosPicker(isPresented: $isPickingPhoto, selection: $item, matching: .images)
         .onChange(of: item) { _, picked in
             guard let picked else { return }
             Task {
@@ -40,15 +38,12 @@ struct PhotoSourceButtons: View {
                 item = nil
             }
         }
-        if UIImagePickerController.isSourceTypeAvailable(.camera) {
-            Button("Take Photo…") { isTakingPhoto = true }
-                .fullScreenCover(isPresented: $isTakingPhoto) {
-                    CameraCapture { data in
-                        isTakingPhoto = false
-                        if let data { onImage(data) }
-                    }
-                    .ignoresSafeArea()
-                }
+        .fullScreenCover(isPresented: $isTakingPhoto) {
+            CameraCapture { data in
+                isTakingPhoto = false
+                if let data { onImage(data) }
+            }
+            .ignoresSafeArea()
         }
     }
 }

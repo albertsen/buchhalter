@@ -1,15 +1,14 @@
 import SwiftUI
 import BuchhalterCore
 
-/// The two parts of Add and Edit Book. The Mac shows them as tabs; iOS shows
-/// the synopsis on a page of its own behind a row.
+/// The three parts of Add and Edit Book, shown as tabs under the header.
 enum EditorTab: Hashable {
-    case details, synopsis
+    case book, reading, synopsis
 }
 
 /// The synopsis of the draft: a plain text area, where it came from, Remove
-/// Synopsis, and the lookup's offer when a source has a different text. The
-/// Mac's Synopsis tab and the iOS page are this view.
+/// Synopsis, and the lookup's offer when a source has a different text: the
+/// editor's Synopsis tab.
 struct SynopsisEditor: View {
     @Environment(\.locale) private var locale
     @Binding var draft: BookDraft
@@ -54,28 +53,11 @@ struct SynopsisEditor: View {
                         .foregroundStyle(.secondary)
                 }
                 Spacer()
-                #if os(macOS)
                 Button("Remove Synopsis") { remove() }
                     .controlSize(.small)
                     .disabled(draft.synopsis.isEmpty)
-                #endif
             }
         }
-        #if os(iOS)
-        .padding(16)
-        .navigationTitle("Synopsis")
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItem(placement: .primaryAction) {
-                Menu {
-                    Button("Remove Synopsis", systemImage: "trash", role: .destructive) { remove() }
-                        .disabled(draft.synopsis.isEmpty)
-                } label: {
-                    Label("More", systemImage: "ellipsis.circle")
-                }
-            }
-        }
-        #endif
     }
 
     private var editorFont: Font {
@@ -129,29 +111,46 @@ struct SynopsisEditor: View {
     }
 }
 
-/// The Mac's Details and Synopsis tabs, drawn like `StatusSegments` so the
-/// Synopsis tab can carry the green dot after Complete filled or offered it.
+/// The editor's Book, Reading and Synopsis tabs, drawn like `StatusSegments` so
+/// a tab can carry a dot: green on Synopsis after Complete filled or offered
+/// it, red on Reading while its dates are wrong.
 struct EditorTabs: View {
     @Binding var tab: EditorTab
     var marksSynopsis: Bool
+    var marksReadingError: Bool
 
     var body: some View {
         HStack(spacing: 0) {
-            segment(.details) { Text("Details") }
-            segment(.synopsis) {
-                HStack(spacing: 5) {
-                    Text("Synopsis")
-                    if marksSynopsis {
-                        Circle().fill(Theme.accent).frame(width: 6, height: 6)
-                            .accessibilityLabel("Filled by Complete")
+            segment(.book) { Text("Book") }
+            segment(.reading) {
+                Text("editorTab.reading")
+                    .overlay(alignment: .trailing) {
+                        if marksReadingError {
+                            dot(Theme.error).accessibilityLabel("The finish date can't be before the start date.")
+                        }
                     }
-                }
+            }
+            segment(.synopsis) {
+                Text("Synopsis")
+                    .overlay(alignment: .trailing) {
+                        if marksSynopsis {
+                            dot(Theme.accent).accessibilityLabel("Filled by Complete")
+                        }
+                    }
             }
         }
         .padding(2)
         .background(Color.secondary.opacity(0.15), in: RoundedRectangle(cornerRadius: 7))
+        #if os(macOS)
         .fixedSize()
+        #endif
         .accessibilityElement(children: .contain)
+    }
+
+    /// Drawn in the segment's padding, beside the label, so a dot appearing
+    /// moves neither the label nor the tabs.
+    private func dot(_ color: Color) -> some View {
+        Circle().fill(color).frame(width: 6, height: 6).offset(x: 11)
     }
 
     private func segment<Label: View>(_ value: EditorTab, @ViewBuilder label: () -> Label) -> some View {
@@ -160,9 +159,17 @@ struct EditorTabs: View {
             tab = value
         } label: {
             label()
+                #if os(iOS)
+                // Full width and a finger's height, like the status segments.
+                .font(.system(size: 15, weight: isSelected ? .semibold : .regular))
+                .padding(.horizontal, 16)
+                .frame(maxWidth: .infinity)
+                .frame(height: 32)
+                #else
                 .font(.system(size: 12, weight: isSelected ? .semibold : .regular))
                 .padding(.horizontal, 16)
                 .frame(height: 22)
+                #endif
                 .background {
                     if isSelected {
                         RoundedRectangle(cornerRadius: 5).fill(.background)

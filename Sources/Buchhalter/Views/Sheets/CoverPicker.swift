@@ -1,10 +1,15 @@
 import SwiftUI
 import UniformTypeIdentifiers
+#if os(macOS)
+import AppKit
+#else
+import UIKit
+#endif
 import BuchhalterCore
 
 /// The cover row of the editor: preview, a drop area (drop, paste or
-/// Choose File…) and Remove Image on the Mac; Choose Photo…, Take Photo… and
-/// Remove Image on iOS.
+/// Choose File…) and Remove Image on the Mac; on iOS the cover itself opens
+/// Choose Photo…, Take Photo… and Remove Image.
 struct CoverPicker: View {
     @Binding var coverData: Data?
     var title: String
@@ -20,21 +25,17 @@ struct CoverPicker: View {
     @FocusState private var focused: Bool
 
     var body: some View {
-        HStack(alignment: .top, spacing: 14) {
-            preview
-                .frame(width: 60, height: 90)
-                .clipShape(RoundedRectangle(cornerRadius: 3))
-                .overlay {
-                    // A 2 pt outline with a 2 pt gap, like the design.
-                    if highlighted {
-                        RoundedRectangle(cornerRadius: 5).strokeBorder(Theme.filledBorder, lineWidth: 2).padding(-4)
-                    }
-                }
-                .accessibilityHidden(true)
+        let baseline = Self.firstBaseline
+        return HStack(alignment: .top, spacing: 14) {
+            #if os(iOS)
+            PhoneCoverMenu(hasCover: coverData != nil, onImage: { handle($0) }, onRemove: { coverData = nil }) {
+                framedPreview
+            }
+            #else
+            framedPreview.accessibilityHidden(true)
+            #endif
             VStack(alignment: .leading, spacing: 8) {
-                #if os(iOS)
-                PhoneCoverButtons(hasCover: coverData != nil, onImage: { handle($0) }, onRemove: { coverData = nil })
-                #else
+                #if os(macOS)
                 VStack(spacing: 6) {
                     Text("Drop an image here or paste it")
                         .font(.system(size: 12))
@@ -82,6 +83,29 @@ struct CoverPicker: View {
             defer { if scoped { url.stopAccessingSecurityScopedResource() } }
             if let data = try? Data(contentsOf: url) { handle(data) } else { failed = true }
         }
+        // The row's label lines up with the top of the cover, which has no text baseline.
+        .alignmentGuide(.firstTextBaseline) { _ in baseline }
+    }
+
+    /// The body font's ascender: the baseline of a label whose top is the cover's top.
+    private static var firstBaseline: CGFloat {
+        #if os(macOS)
+        NSFont.preferredFont(forTextStyle: .body).ascender
+        #else
+        UIFont.preferredFont(forTextStyle: .body).ascender
+        #endif
+    }
+
+    private var framedPreview: some View {
+        preview
+            .frame(width: 60, height: 90)
+            .clipShape(RoundedRectangle(cornerRadius: 3))
+            .overlay {
+                // A 2 pt outline with a 2 pt gap, like the design.
+                if highlighted {
+                    RoundedRectangle(cornerRadius: 5).strokeBorder(Theme.filledBorder, lineWidth: 2).padding(-4)
+                }
+            }
     }
 
     @ViewBuilder

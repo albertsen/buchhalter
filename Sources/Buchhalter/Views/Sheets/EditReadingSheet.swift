@@ -60,11 +60,7 @@ struct EditReadingSheet: View {
                 }
                 GridRow(alignment: .firstTextBaseline) {
                     label("Notes")
-                    TextEditor(text: $notes)
-                        .font(.body)
-                        .frame(height: 90)
-                        .overlay { RoundedRectangle(cornerRadius: 5).strokeBorder(Color.secondary.opacity(0.3)) }
-                        .accessibilityLabel("Notes")
+                    NotesEditor(text: $notes, height: 90)
                 }
             }
             HStack {

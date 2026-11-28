@@ -120,7 +120,7 @@ struct LocalizationCatalogTests {
             "Add to Collection": "Zu Sammlung hinzufügen", "Sort": "Sortieren", "Search": "Suchen",
             "abandonSheet.confirm": "Lektüre abbrechen",
             // Book lookup
-            "Complete": "Vervollständigen", "Looking up…": "Wird gesucht…", "Stop": "Stopp",
+            "Complete": "Vervollständigen", "Stop": "Stopp",
             "Choose an edition": "Ausgabe wählen", "Use This Edition": "Diese Ausgabe übernehmen",
             "Use": "Übernehmen", "Use DNB cover": "DNB-Cover übernehmen", "Undo": "Widerrufen",
             "Try Again": "Erneut versuchen", "Use Open Library cover": "Open-Library-Cover übernehmen",

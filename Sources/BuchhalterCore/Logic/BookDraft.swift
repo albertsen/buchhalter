@@ -121,6 +121,7 @@ extension BookDraft {
             case .reading:
                 status = .reading
                 startedAt = reading.startedAt ?? Calendar.current.startOfDay(for: .now)
+                notes = reading.notes ?? ""
             case .finished:
                 status = .read
                 startedAt = reading.startedAt

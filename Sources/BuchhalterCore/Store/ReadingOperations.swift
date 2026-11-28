@@ -118,16 +118,21 @@ extension Library {
             }
         case .reading:
             let start = draft.startedAt ?? today
+            let notes = trimmedOrNil(draft.notes)
             guard let current else {
-                newReading(for: book, status: .reading, startedAt: start)
+                newReading(for: book, status: .reading, startedAt: start).notes = notes
                 return
             }
             switch current.status {
             case .wantToRead, .reading:
                 current.statusRaw = ReadingStatus.reading.rawValue
                 current.startedAt = start
+                current.notes = notes
             case .finished, .abandoned:
-                newReading(for: book, status: .reading, startedAt: start)
+                // The draft shows a finished reading's notes; they stay with
+                // it unless the user changed them for the new reading.
+                let reading = newReading(for: book, status: .reading, startedAt: start)
+                reading.notes = notes == trimmedOrNil(current.notes) ? nil : notes
             }
         case .read:
             let notes = trimmedOrNil(draft.notes)

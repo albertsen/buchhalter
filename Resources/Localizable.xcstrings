@@ -1857,6 +1857,22 @@
         }
       }
     },
+    "Dates, a rating and notes come with Reading and Read." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daten, Bewertung und Notizen gibt es bei „Lese ich“ und „Gelesen“."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dates, a rating and notes come with Reading and Read."
+          }
+        }
+      }
+    },
     "Delete" : {
       "localizations" : {
         "de" : {
@@ -2013,22 +2029,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Delete “%@”?"
-          }
-        }
-      }
-    },
-    "Details" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Details"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Details"
           }
         }
       }
@@ -3329,22 +3329,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Looking for a barcode…"
-          }
-        }
-      }
-    },
-    "Looking up…" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wird gesucht…"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Looking up…"
           }
         }
       }
@@ -6473,6 +6457,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abandon Reading"
+          }
+        }
+      }
+    },
+    "editorTab.reading" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lektüre"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reading"
           }
         }
       }

@@ -519,7 +519,7 @@ struct RootView: View {
                 BookEditorSheet(
                     model: model, editing: book, books: books, collections: collections,
                     onAdded: { _ in }, onShowBook: { id in reveal(id) },
-                    initialTab: sheet == .editSynopsis(id) ? .synopsis : .details
+                    initialTab: sheet == .editSynopsis(id) ? .synopsis : .book
                 )
                 .environment(\.library, library)
             }

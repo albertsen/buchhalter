@@ -1,8 +1,8 @@
 import SwiftUI
 import BuchhalterCore
 
-/// The sheet's title row and the strip under it: the Complete button (or
-/// "Looking up…" with Stop), and one line that is, in this order, the status
+/// The sheet's title row and the strip under it: the Complete button (Stop
+/// with a spinner while a lookup runs), and one line that is, in this order, the status
 /// of a running lookup, the amber no-match hint, the red unreachable hint,
 /// the green banner after filling, or the grey explanation.
 struct LookupHeader: View {
@@ -26,6 +26,11 @@ struct LookupHeader: View {
                 controls
             }
             strip
+                #if os(macOS)
+                // Room for a two-line hint, so the tabs under the header stay
+                // put while Complete's messages change.
+                .frame(minHeight: 46, alignment: .topLeading)
+                #endif
         }
         .padding(.horizontal, 24)
         .padding(.top, 20)
@@ -34,28 +39,27 @@ struct LookupHeader: View {
 
     // MARK: Controls
 
-    @ViewBuilder
+    /// One button for Complete and Stop. Both labels are always laid out, one
+    /// hidden, so the button keeps its width and nothing moves when a lookup
+    /// starts or ends.
     private var controls: some View {
-        if lookup.isRunning {
-            Button {} label: {
+        let running = lookup.isRunning
+        return Button(action: running ? stop : complete) {
+            ZStack {
+                Label("Complete", systemImage: "magnifyingglass")
+                    .opacity(running ? 0 : 1)
                 HStack(spacing: 6) {
                     ProgressView().controlSize(.small)
-                    Text("Looking up…")
+                    Text("Stop")
                 }
+                .opacity(running ? 1 : 0)
             }
-            .buttonStyle(CompleteButtonStyle())
-            .disabled(true)
-            Button("Stop", action: stop)
-                .accessibilityLabel("Stop Lookup")
-        } else {
-            Button(action: complete) {
-                Label("Complete", systemImage: "magnifyingglass")
-            }
-            .buttonStyle(CompleteButtonStyle())
-            .disabled(!hasSources || !canComplete)
-            // The tooltip says what is missing. It works on a disabled button.
-            .help(completeHelp)
         }
+        .buttonStyle(CompleteButtonStyle())
+        .disabled(!running && (!hasSources || !canComplete))
+        // The tooltip says what is missing. It works on a disabled button.
+        .help(running ? "" : completeHelp)
+        .accessibilityLabel(running ? Text("Stop Lookup") : Text("Complete"))
     }
 
     private var completeHelp: String {

@@ -4,8 +4,13 @@ import Foundation
 /// library come first, then all two-letter ISO 639 codes sorted by their name
 /// in the current locale. Nothing extra is stored.
 public enum LanguageOptions {
-    public static func codes(used: [String], locale: Locale = .current) -> (used: [String], others: [String]) {
+    /// `excluding` leaves out the book's own language from the Original
+    /// Language menus: the store drops an original that equals the language.
+    public static func codes(
+        used: [String], locale: Locale = .current, excluding: String? = nil
+    ) -> (used: [String], others: [String]) {
         var seen = Set<String>()
+        if let excluding { seen.insert(excluding) }
         let usedCodes = used.filter { !$0.isEmpty && seen.insert($0).inserted }
             .sorted { name($0, locale) < name($1, locale) }
         let all = Locale.LanguageCode.isoLanguageCodes.map(\.identifier).filter { $0.count == 2 }

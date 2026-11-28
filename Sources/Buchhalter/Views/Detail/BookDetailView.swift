@@ -19,15 +19,9 @@ struct BookDetailView: View {
     var usedLanguages: [String]
 
     #if os(iOS)
-    /// Touch has no hover: empty fields always show their placeholders, and a
-    /// tap on a missing cover shows Find Cover.
-    @State private var headerHovered = true
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @State private var photoItem: PhotosPickerItem?
     @State private var isTakingPhoto = false
-    #else
-    /// While the pointer is over the header, empty fields show their placeholders.
-    @State private var headerHovered = false
     #endif
     #if os(macOS)
     @FocusState private var focusSink: Bool
@@ -227,12 +221,12 @@ struct BookDetailView: View {
             ) { text in save { $0.title = text } }
             InlineTextField(
                 value: book.subtitle ?? "", placeholder: "Subtitle", font: .system(size: 15),
-                revealsEmpty: headerHovered, fillsWidth: true
+                revealsEmpty: true, fillsWidth: true
             ) { text in save { $0.subtitle = text } }
                 .foregroundStyle(.secondary)
             InlineTextField(
                 value: book.orderedAuthors.map(\.name).joined(separator: ", "),
-                placeholder: "Authors", font: .system(size: 15), revealsEmpty: headerHovered, fillsWidth: true
+                placeholder: "Authors", font: .system(size: 15), revealsEmpty: true, fillsWidth: true
             ) { text in saveAuthors(text) }
             VStack(alignment: .leading, spacing: 2) {
                 metaLine(formatting)
@@ -248,52 +242,43 @@ struct BookDetailView: View {
             }
             buttons.padding(.top, 6)
         }
-        .onHover { headerHovered = $0 }
     }
 
     /// "1901 · 759 pages · German · Original: Japanese · Reclam · ISBN 978-…",
-    /// each piece editable. Empty pieces appear while the header is hovered.
+    /// each piece editable. Empty pieces always show their placeholders, so
+    /// the line never shifts under the pointer; the original language shows
+    /// only when there is one.
     private func metaLine(_ formatting: BookFormatting) -> some View {
-        let reveal = headerHovered
         let original = book.originalLanguage.flatMap { $0 == book.language ? nil : $0 }
         var pieces: [AnyView] = []
-        if book.year != nil || reveal {
-            pieces.append(AnyView(InlineTextField(
-                value: book.year.map(formatting.year) ?? "", placeholder: "Year", font: .system(size: 12),
-                revealsEmpty: true
-            ) { text in save { $0.yearText = text } }))
-        }
-        if book.pageCount != nil || reveal {
-            pieces.append(AnyView(InlineTextField(
-                value: book.pageCount.map(String.init) ?? "", display: book.pageCount.map(formatting.pageCount),
-                placeholder: "Pages", font: .system(size: 12), revealsEmpty: true
-            ) { text in save { $0.pagesText = text } }))
-        }
-        if book.language != nil || reveal {
+        pieces.append(AnyView(InlineTextField(
+            value: book.year.map(formatting.year) ?? "", placeholder: "Year", font: .system(size: 12),
+            revealsEmpty: true
+        ) { text in save { $0.yearText = text } }))
+        pieces.append(AnyView(InlineTextField(
+            value: book.pageCount.map(String.init) ?? "", display: book.pageCount.map(formatting.pageCount),
+            placeholder: "Pages", font: .system(size: 12), revealsEmpty: true
+        ) { text in save { $0.pagesText = text } }))
+        pieces.append(AnyView(InlineLanguageMenu(
+            code: book.language, display: book.language.map(formatting.languageName) ?? "",
+            placeholder: "Language", usedLanguages: usedLanguages, revealsEmpty: true
+        ) { code in _ = save { $0.language = code } }))
+        // Only for a translation: most books have no original language, and a
+        // placeholder on each would crowd the line. Edit Book sets it.
+        if let original {
             pieces.append(AnyView(InlineLanguageMenu(
-                code: book.language, display: book.language.map(formatting.languageName) ?? "",
-                placeholder: "Language", usedLanguages: usedLanguages, revealsEmpty: true
-            ) { code in _ = save { $0.language = code } }))
-        }
-        if original != nil || reveal {
-            let name = original.map(formatting.languageName) ?? ""
-            pieces.append(AnyView(InlineLanguageMenu(
-                code: original, display: String(localized: "Original: \(name)"),
-                placeholder: "Original Language", usedLanguages: usedLanguages, revealsEmpty: true
+                code: original, display: String(localized: "Original: \(formatting.languageName(original))"),
+                placeholder: "Original Language", usedLanguages: usedLanguages, excluding: book.language, revealsEmpty: true
             ) { code in _ = save { $0.originalLanguage = code } }))
         }
-        if book.publisher != nil || reveal {
-            pieces.append(AnyView(InlineTextField(
-                value: book.publisher ?? "", placeholder: "Publisher", font: .system(size: 12), revealsEmpty: true
-            ) { text in save { $0.publisher = text } }))
-        }
+        pieces.append(AnyView(InlineTextField(
+            value: book.publisher ?? "", placeholder: "Publisher", font: .system(size: 12), revealsEmpty: true
+        ) { text in save { $0.publisher = text } }))
         let isbn = book.isbnText.map(ISBN.formatted) ?? ""
-        if !isbn.isEmpty || reveal {
-            pieces.append(AnyView(InlineTextField(
-                value: isbn, display: String(localized: "ISBN \(isbn)"), placeholder: "ISBN",
-                font: .system(size: 12), revealsEmpty: true
-            ) { text in save { $0.isbnText = text } }))
-        }
+        pieces.append(AnyView(InlineTextField(
+            value: isbn, display: String(localized: "ISBN \(isbn)"), placeholder: "ISBN",
+            font: .system(size: 12), revealsEmpty: true
+        ) { text in save { $0.isbnText = text } }))
         return FlowLayout(spacing: 0) {
             ForEach(pieces.indices, id: \.self) { index in
                 if index > 0 { Text(verbatim: " · ") }

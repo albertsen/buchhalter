@@ -95,4 +95,13 @@ struct BookDraftTests {
         try t.library.deleteReading(try #require(plain.currentReading))
         #expect(BookDraft(book: plain).status == nil)
     }
+
+    @MainActor
+    @Test func readingDraftCarriesItsNotes() throws {
+        let t = try TestLibrary()
+        let book = try t.add("A", status: .reading, started: date(2026, 10, 3))
+        let reading = try #require(book.currentReading)
+        try t.library.updateReading(reading, startedAt: reading.startedAt, endedAt: nil, rating: nil, notes: "So far good")
+        #expect(BookDraft(book: book).notes == "So far good")
+    }
 }

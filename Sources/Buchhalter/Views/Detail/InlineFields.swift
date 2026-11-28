@@ -113,6 +113,9 @@ struct InlineLanguageMenu: View {
     var display: String
     var placeholder: LocalizedStringKey
     var usedLanguages: [String]
+    /// The book's language, left out of the Original Language menu: the
+    /// store keeps an original only for a translation.
+    var excluding: String? = nil
     var revealsEmpty: Bool
     var select: (String?) -> Void
 
@@ -120,7 +123,7 @@ struct InlineLanguageMenu: View {
 
     var body: some View {
         if code != nil || revealsEmpty {
-            let options = LanguageOptions.codes(used: usedLanguages, locale: locale)
+            let options = LanguageOptions.codes(used: usedLanguages, locale: locale, excluding: excluding)
             Menu {
                 Picker(placeholder, selection: Binding(get: { code }, set: { select($0) })) {
                     Text("None").tag(String?.none)

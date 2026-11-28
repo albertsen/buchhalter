@@ -15,4 +15,13 @@ struct LanguageOptionsTests {
         #expect(!listed.isEmpty)
         #expect(listed.allSatisfy { LanguageOptions.isOffered($0, locale: en) })
     }
+
+    @Test func theBooksLanguageIsLeftOutOfTheOriginals() {
+        let en = Locale(identifier: "en")
+        let options = LanguageOptions.codes(used: ["de", "en"], locale: en, excluding: "de")
+        #expect(options.used == ["en"])
+        #expect(!options.others.contains("de"))
+        let other = LanguageOptions.codes(used: ["en"], locale: en, excluding: "de")
+        #expect(other.used == ["en"] && !other.others.contains("de"))
+    }
 }
