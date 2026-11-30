@@ -55,6 +55,7 @@ struct BookDetailView: View {
                         header
                     }
                 }
+                NoteSection(model: model, book: book)
                 SynopsisSection(model: model, book: book)
                 CollectionChips(model: model, book: book, collections: collections)
                 ReadingsSection(model: model, book: book)

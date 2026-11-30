@@ -53,6 +53,14 @@ extension Library {
         }
     }
 
+    /// Remove Note: clears or sets the note alone, in one undo step.
+    public func setNote(_ text: String?, for book: Book) throws {
+        let trimmed = trimmedOrNil(text ?? "")
+        try change(trimmed == nil ? "Remove Note" : "Edit Book") {
+            book.note = trimmed
+        }
+    }
+
     /// Complete Books: writes only `fields` from `source` (the lookup's
     /// proposed draft), in one save. Status, readings and collections are
     /// never touched, unlike `updateBook`. Through the run's undo-free
@@ -168,6 +176,7 @@ extension Library {
         if includingCover { book.coverImage = draft.coverData }
         book.synopsis = trimmedOrNil(draft.synopsis)
         book.synopsisSourceRaw = book.synopsis == nil ? nil : draft.synopsisSource?.rawValue
+        book.note = trimmedOrNil(draft.note)
         book.addedAt = draft.addedAt
         let isbn = trimmedOrNil(draft.isbnText)
         // A valid ISBN is always stored in its one hyphenated form.

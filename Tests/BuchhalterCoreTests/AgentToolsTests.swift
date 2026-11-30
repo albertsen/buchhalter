@@ -31,6 +31,16 @@ struct AgentToolsTests {
 
     private func id(_ book: Book) -> JSONValue { .string(book.id.uuidString) }
 
+    @Test func theNoteIsReadAndSet() async throws {
+        let book = try t.add("Buddenbrooks")
+        _ = await call("update_book", [("book_id", id(book)), ("note", .string("Anna recommended it."))])
+        #expect(book.note == "Anna recommended it.")
+        let read = await call("get_book", [("book_id", id(book))]).value
+        #expect(read?["note"]?.string == "Anna recommended it.")
+        _ = await call("update_book", [("book_id", id(book)), ("note", .string(""))])
+        #expect(book.note == nil)
+    }
+
     // MARK: Complete Books
 
     @Test func anAgentStartsReadsAndStopsARun() async throws {

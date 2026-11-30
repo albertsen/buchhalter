@@ -229,6 +229,11 @@ struct BookEditorSheet: View {
                     // make it taller than the sheet.
                     ScrollView { details }
                         .scrollDismissesKeyboard(.interactively)
+                case .note:
+                    NoteEditor(note: $draft.note)
+                        .padding(.horizontal, 24)
+                        .padding(.top, 4)
+                        .padding(.bottom, 12)
                 case .reading:
                     #if os(iOS)
                     ScrollView {
@@ -698,5 +703,22 @@ struct OptionalDatePicker: View {
             .padding(12)
         }
         .onChange(of: isEnabled) { _, enabled in if !enabled { isOpen = false } }
+    }
+}
+
+/// Edit Book's Note tab: the book's own note, plain text, filling the tab.
+/// Links are text here; the detail makes them clickable.
+struct NoteEditor: View {
+    @Binding var note: String
+
+    var body: some View {
+        TextEditor(text: $note)
+            .font(.body)
+            .lineSpacing(2)
+            .scrollContentBackground(.hidden)
+            .padding(6)
+            .background(Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 6))
+            .overlay { RoundedRectangle(cornerRadius: 6).strokeBorder(Color.secondary.opacity(0.3)) }
+            .accessibilityLabel("Note")
     }
 }

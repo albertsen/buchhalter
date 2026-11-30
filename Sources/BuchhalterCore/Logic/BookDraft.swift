@@ -57,6 +57,8 @@ public struct BookDraft: Equatable, Sendable {
     /// The source the synopsis came from. Nil when it was typed or edited:
     /// the editor clears it on every change to the text.
     public var synopsisSource: LookupSource?
+    /// The book's own note; empty for none.
+    public var note = ""
 
     public init() {}
 
@@ -115,6 +117,7 @@ extension BookDraft {
         collectionIDs = (book.collections ?? []).map(\.id)
         synopsis = book.synopsis ?? ""
         synopsisSource = book.synopsisSource
+        note = book.note ?? ""
         if let reading = book.currentReading {
             switch reading.status {
             case .wantToRead: status = .wantToRead

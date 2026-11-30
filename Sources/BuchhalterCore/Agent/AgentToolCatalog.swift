@@ -66,7 +66,7 @@ public struct AgentToolCatalog: Sendable {
                     param("list", string("The list: reading, wantToRead, read, all, or a collection’s id. Without it, all books.")),
                     param("query", string("Text to search for.")),
                  ]),
-            tool("get_book", "Get Book", "Gives one book with every field: authors in order, readings with dates, stars and notes, collections, synopsis and whether it has a cover.",
+            tool("get_book", "Get Book", "Gives one book with every field: authors in order, readings with dates, stars and notes, collections, synopsis, the book’s note and whether it has a cover.",
                  .read, [param("book_id", bookID, required: true)]),
             tool("get_cover", "Get Cover", "Gives a book’s cover as an image.",
                  .read, [param("book_id", bookID, required: true)]),
@@ -265,6 +265,7 @@ public struct AgentToolCatalog: Sendable {
             param("publisher", string("The publisher.")),
             param("isbn", string("An ISBN-10 or ISBN-13.")),
             param("synopsis", string("The synopsis, plain text.")),
+            param("note", string("The user’s own note on the book, plain text: why to read it, links to reviews. Empty removes it.")),
             param("added", date("The day the book came into the library.")),
         ]
     }

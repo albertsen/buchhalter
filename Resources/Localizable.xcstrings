@@ -1025,6 +1025,22 @@
         }
       }
     },
+    "Add Note…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notiz hinzufügen…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add Note…"
+          }
+        }
+      }
+    },
     "Add and Scan Next" : {
       "localizations" : {
         "de" : {
@@ -3113,6 +3129,22 @@
         }
       }
     },
+    "Edit Note…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notiz bearbeiten…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit Note…"
+          }
+        }
+      }
+    },
     "Edit Reading" : {
       "localizations" : {
         "de" : {
@@ -4109,18 +4141,18 @@
         }
       }
     },
-    "Gives one book with every field: authors in order, readings with dates, stars and notes, collections, synopsis and whether it has a cover." : {
+    "Gives one book with every field: authors in order, readings with dates, stars and notes, collections, synopsis, the book’s note and whether it has a cover." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gibt ein Buch mit allen Feldern: Autoren in ihrer Reihenfolge, Lektüren mit Daten, Sternen und Notizen, Sammlungen, Klappentext und ob es ein Cover hat."
+            "value" : "Gibt ein Buch mit allen Feldern: Autoren in ihrer Reihenfolge, Lektüren mit Daten, Sternen und Notizen, Sammlungen, Klappentext, die Notiz zum Buch und ob es ein Cover hat."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gives one book with every field: authors in order, readings with dates, stars and notes, collections, synopsis and whether it has a cover."
+            "value" : "Gives one book with every field: authors in order, readings with dates, stars and notes, collections, synopsis, the book’s note and whether it has a cover."
           }
         }
       }
@@ -6337,6 +6369,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Remove Image"
+          }
+        }
+      }
+    },
+    "Remove Note" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notiz entfernen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove Note"
           }
         }
       }
@@ -8626,6 +8674,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The title."
+          }
+        }
+      }
+    },
+    "The user’s own note on the book, plain text: why to read it, links to reviews. Empty removes it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die eigene Notiz zum Buch, reiner Text: warum man es lesen will, Links zu Rezensionen. Leer entfernt sie."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The user’s own note on the book, plain text: why to read it, links to reviews. Empty removes it."
           }
         }
       }

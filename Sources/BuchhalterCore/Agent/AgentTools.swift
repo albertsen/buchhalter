@@ -261,6 +261,7 @@ public final class AgentTools {
         }
         if let publisher = try arguments.optionalString("publisher") { draft.publisher = publisher ?? "" }
         if let isbn = try arguments.optionalString("isbn") { draft.isbnText = ISBN.formatted(isbn ?? "") }
+        if let note = try arguments.optionalString("note") { draft.note = note ?? "" }
         if let synopsis = try arguments.optionalString("synopsis") {
             draft.synopsis = synopsis ?? ""
             // A text the agent writes is nobody's source, like a typed one.

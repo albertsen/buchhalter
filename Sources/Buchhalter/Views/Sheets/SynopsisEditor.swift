@@ -1,9 +1,9 @@
 import SwiftUI
 import BuchhalterCore
 
-/// The three parts of Add and Edit Book, shown as tabs under the header.
+/// The four parts of Add and Edit Book, shown as tabs under the header.
 enum EditorTab: Hashable {
-    case book, reading, synopsis
+    case book, note, reading, synopsis
 }
 
 /// The synopsis of the draft: a plain text area, where it came from, Remove
@@ -111,7 +111,7 @@ struct SynopsisEditor: View {
     }
 }
 
-/// The editor's Book, Reading and Synopsis tabs, drawn like `StatusSegments` so
+/// The editor's Book, Note, Reading and Synopsis tabs, drawn like `StatusSegments` so
 /// a tab can carry a dot: green on Synopsis after Complete filled or offered
 /// it, red on Reading while its dates are wrong.
 struct EditorTabs: View {
@@ -122,6 +122,7 @@ struct EditorTabs: View {
     var body: some View {
         HStack(spacing: 0) {
             segment(.book) { Text("Book") }
+            segment(.note) { Text("Note") }
             segment(.reading) {
                 Text("editorTab.reading")
                     .overlay(alignment: .trailing) {
@@ -161,8 +162,8 @@ struct EditorTabs: View {
             label()
                 #if os(iOS)
                 // Full width and a finger's height, like the status segments.
-                .font(.system(size: 15, weight: isSelected ? .semibold : .regular))
-                .padding(.horizontal, 16)
+                .font(.system(size: 14, weight: isSelected ? .semibold : .regular))
+                .padding(.horizontal, 8)
                 .frame(maxWidth: .infinity)
                 .frame(height: 32)
                 #else

@@ -1,10 +1,10 @@
 import Foundation
 import SwiftData
 
-/// The current schema. It adds two optional attributes to `SchemaV2`'s
-/// `Book`: `synopsis` and `synopsisSourceRaw`. The migration from V2 is
-/// lightweight. A change to these types needs a `SchemaV4` and a migration
-/// stage, never an edit here.
+/// The schema before `SchemaV4`. It adds two optional attributes to
+/// `SchemaV2`'s `Book`: `synopsis` and `synopsisSourceRaw`. The migration from
+/// V2 is lightweight. Shipped: a change to these types needs a new schema and
+/// a migration stage, never an edit here.
 ///
 /// CloudKit rules hold from the start: every attribute is optional or has a
 /// default, no `.unique`, every relationship is optional with an inverse, and

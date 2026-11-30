@@ -12,6 +12,8 @@ enum ActiveSheet: Identifiable, Hashable {
     case editBook(UUID)
     /// Edit Book opened on the synopsis (Mac: the Synopsis tab; iOS: its page).
     case editSynopsis(UUID)
+    /// Edit Book opened on the Note tab (Add Note…, Edit Note…).
+    case editNote(UUID)
     case finish(UUID)
     case abandon(UUID)
     case editReading(book: UUID, reading: UUID)
@@ -34,6 +36,7 @@ enum ActiveSheet: Identifiable, Hashable {
         case .scanBarcode: "scanBarcode"
         case .editBook(let id): "editBook-\(id)"
         case .editSynopsis(let id): "editSynopsis-\(id)"
+        case .editNote(let id): "editNote-\(id)"
         case .finish(let id): "finish-\(id)"
         case .abandon(let id): "abandon-\(id)"
         case .editReading(_, let reading): "editReading-\(reading)"
@@ -117,8 +120,10 @@ final class WindowModel {
 struct BookMenuState {
     var bookID: UUID
     var status: ReadingStatus?
+    var hasNote: Bool
     var collections: [Item]
     var edit: () -> Void
+    var editNote: () -> Void
     var finish: () -> Void
     var abandon: () -> Void
     var startReading: () -> Void

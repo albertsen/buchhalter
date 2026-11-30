@@ -515,12 +515,12 @@ struct RootView: View {
                 onTypeISBN: { model.sheet = .addBookTypingISBN }
             )
             .environment(\.library, library)
-        case .editBook(let id), .editSynopsis(let id):
+        case .editBook(let id), .editSynopsis(let id), .editNote(let id):
             if let book = book(id) {
                 BookEditorSheet(
                     model: model, editing: book, books: books, collections: collections,
                     onAdded: { _ in }, onShowBook: { id in reveal(id) },
-                    initialTab: sheet == .editSynopsis(id) ? .synopsis : .book
+                    initialTab: sheet == .editSynopsis(id) ? .synopsis : sheet == .editNote(id) ? .note : .book
                 )
                 .environment(\.library, library)
             }
@@ -677,7 +677,7 @@ struct RootView: View {
         guard let book = selectedBook else { return nil }
         let id = book.id
         return BookMenuState(
-            bookID: id, status: book.status,
+            bookID: id, status: book.status, hasNote: book.note != nil,
             collections: collections.map { collection in
                 .init(
                     id: collection.id, name: collection.name,
@@ -685,6 +685,7 @@ struct RootView: View {
                 )
             },
             edit: { model.sheet = .editBook(id) },
+            editNote: { model.sheet = .editNote(id) },
             finish: { model.sheet = .finish(id) },
             abandon: { model.sheet = .abandon(id) },
             startReading: { model.attempt { try library.startReading(book) } },

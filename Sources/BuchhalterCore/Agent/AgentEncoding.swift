@@ -83,6 +83,7 @@ struct AgentEncoding {
             ("has_cover", .bool(book.coverImage != nil)),
             ("synopsis", .text(book.synopsis)),
             ("synopsis_source", .text(book.synopsisSource?.displayName)),
+            ("note", .text(book.note)),
             ("readings", .array(book.readingsByCreation.map(reading))),
             ("collections", .array((book.collections ?? []).sorted { $0.sortIndex < $1.sortIndex }.map(collectionReference))),
         ]

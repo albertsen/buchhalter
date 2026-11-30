@@ -56,11 +56,11 @@ specs/planned/, specs/done/
 
 ## Data model
 
-`SchemaV3`.
+`SchemaV4`.
 
 | Type | Holds | Relationships |
 |---|---|---|
-| `Book` | `id`, title, subtitle, `isbn13` (digits, for matching and search), `isbnText` (display; a valid ISBN is stored hyphenated as ISBN-13), publisher, year, page count, language and original language (ISO 639; the original only for a translation), cover image (external storage, JPEG, longest side 1200 px), added date, origin (`manual`, `lookup`, `scan`, `assistant`), origin note (the lookup record id, "dnb:991442512"), synopsis (plain text, paragraphs kept), synopsis source (`LookupSource` raw value; nil when typed or edited) | authorships (cascade), readings (cascade), collections (many-to-many, nullify) |
+| `Book` | `id`, title, subtitle, `isbn13` (digits, for matching and search), `isbnText` (display; a valid ISBN is stored hyphenated as ISBN-13), publisher, year, page count, language and original language (ISO 639; the original only for a translation), cover image (external storage, JPEG, longest side 1200 px), added date, origin (`manual`, `lookup`, `scan`, `assistant`), origin note (the lookup record id, "dnb:991442512"), synopsis (plain text, paragraphs kept), synopsis source (`LookupSource` raw value; nil when typed or edited), note (the user's own note on the book, plain text, not tied to a reading) | authorships (cascade), readings (cascade), collections (many-to-many, nullify) |
 | `Author` | `id`, name, sort name ("Mann, Thomas"). One per name, reused across books, kept when it has no books left | authorships (cascade) |
 | `Authorship` | `id`, position. The ordered join: SwiftData's to-many relationships are unordered, and the first author decides the sort order | book, author |
 | `Reading` | One read-through: `id`, status (`wantToRead`, `reading`, `finished`, `abandoned`), started, ended, `stars` (0.5–5.0 in halves, optional), notes, created. `rating` is SchemaV1's whole-star field, copied into `stars` by the migration and unused since. The current reading is the one created last | book |
@@ -75,7 +75,7 @@ A book read twice has two readings. Reading, Want to Read and Read are computed 
 - No `@Attribute(.unique)`. Duplicates are prevented in the operations and merged after a sync ([sync.md](sync.md)).
 - Every relationship is optional and has an inverse. No `.deny` delete rules.
 - Large data (covers) uses `@Attribute(.externalStorage)`.
-- Schema changes are additive only and go through a new `VersionedSchema` in the one `SchemaMigrationPlan`, then `make cloudkit-schema` and "Deploy Schema Changes…" ([sync.md](sync.md)) before a build with it reaches the library. The V1 → V2 stage adds `Reading.stars` and copies `rating` into it in `didMigrate`; V2 → V3 is lightweight and adds `Book.synopsis` and `Book.synopsisSourceRaw`. `MigrationTests` and `SynopsisStoreTests` run them on old stores.
+- Schema changes are additive only and go through a new `VersionedSchema` in the one `SchemaMigrationPlan`, then `make cloudkit-schema` and "Deploy Schema Changes…" ([sync.md](sync.md)) before a build with it reaches the library. The V1 → V2 stage adds `Reading.stars` and copies `rating` into it in `didMigrate`; V2 → V3 is lightweight and adds `Book.synopsis` and `Book.synopsisSourceRaw`; V3 → V4 is lightweight and adds `Book.note`. `MigrationTests`, `SynopsisTests` and `BookNoteTests` run them on old stores.
 
 ## Data flow
 

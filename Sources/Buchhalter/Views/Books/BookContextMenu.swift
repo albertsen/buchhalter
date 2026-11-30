@@ -17,6 +17,7 @@ struct BookContextMenu: View {
         Button("Open") { open() }
         statusActions
         Button("Edit") { model.sheet = .editBook(book.id) }
+        Button(book.note == nil ? "Add Note…" : "Edit Note…") { model.sheet = .editNote(book.id) }
         if book.synopsis == nil {
             Button("Find Synopsis") {
                 BookFinder.findSynopsis(for: book, lookup: bookLookup, sources: sources, library: library, model: model)
