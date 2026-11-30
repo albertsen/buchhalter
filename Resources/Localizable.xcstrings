@@ -6645,6 +6645,22 @@
         }
       }
     },
+    "Scan Next" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nächstes scannen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan Next"
+          }
+        }
+      }
+    },
     "Scan several books in a row" : {
       "localizations" : {
         "de" : {
@@ -7142,6 +7158,7 @@
       }
     },
     "Skip" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {

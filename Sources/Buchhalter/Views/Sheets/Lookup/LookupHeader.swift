@@ -26,16 +26,21 @@ struct LookupHeader: View {
                 controls
             }
             strip
-                #if os(macOS)
-                // Room for a two-line hint, so the tabs under the header stay
-                // put while Complete's messages change.
-                .frame(minHeight: 46, alignment: .topLeading)
-                #endif
+                // Room for the longest message, so the tabs under the header
+                // stay put while Complete's messages change: two lines on the
+                // Mac, three on a phone's narrower sheet.
+                .frame(minHeight: stripHeight, alignment: .topLeading)
         }
         .padding(.horizontal, 24)
         .padding(.top, 20)
         .padding(.bottom, 8)
     }
+
+    #if os(macOS)
+    private let stripHeight: CGFloat = 46
+    #else
+    private let stripHeight: CGFloat = 62
+    #endif
 
     // MARK: Controls
 

@@ -40,6 +40,10 @@ struct ScanScreen: View {
     @State private var editing: EditorRequest?
     @State private var showsEditions = false
     @State private var choosesCollections = false
+    /// Set when a book saved in the editor ends the round (Scan Next is off).
+    @State private var endsAfterEditor = false
+    /// "Scan Next": off until the user checks it, then on for every card.
+    @AppStorage("scanInARow") private var scansNext = false
 
     private struct EditorRequest: Identifiable {
         let id = UUID()
@@ -112,7 +116,7 @@ struct ScanScreen: View {
             }
         }
         .onGeometryChange(for: CGSize.self) { $0.size } action: { _ in camera.setRotation(currentAngle) }
-        .sheet(item: $editing, onDismiss: resume) { request in editor(for: request) }
+        .sheet(item: $editing, onDismiss: editorClosed) { request in editor(for: request) }
         .sheet(isPresented: $showsEditions) { editionPicker }
         .sheet(isPresented: $choosesCollections) { collectionPicker }
     }
@@ -163,6 +167,7 @@ struct ScanScreen: View {
         HStack {
             Button("Cancel", action: finish)
                 .buttonStyle(.bordered)
+                .tint(.white)
             Spacer()
             if camera.state == .running {
                 Button {
@@ -172,6 +177,7 @@ struct ScanScreen: View {
                     Image(systemName: torchOn ? "flashlight.on.fill" : "flashlight.off.fill")
                 }
                 .buttonStyle(.bordered)
+                .tint(.white)
                 .accessibilityLabel("Torch")
             }
         }
@@ -183,10 +189,10 @@ struct ScanScreen: View {
     private var bottom: some View {
         if let card {
             ScanCardView(
-                card: card, collections: collections,
+                card: card, collections: collections, scansNext: $scansNext,
                 onAdd: { add(card) },
                 onEdit: { edit(card) },
-                onSkip: { closeCard() },
+                onCancel: { closeCard() },
                 onRetry: { if let library { card.start(using: bookLookup, library: library) } },
                 onEditions: { showsEditions = true },
                 onCollections: { choosesCollections = true }
@@ -227,19 +233,21 @@ struct ScanScreen: View {
                 Spacer(minLength: 0)
             }
             .accessibilityElement(children: .combine)
+            // Both buttons as tall as the taller one: "Add Anyway" wraps in German.
             HStack(spacing: 10) {
                 Button {
                     stopCamera()
                     onShowBook(entry.bookID)
                 } label: {
-                    Text("Show Book").frame(maxWidth: .infinity)
+                    Text("Show Book").multilineTextAlignment(.center).frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
                 Button {
                     apply(.addAnyway)
                 } label: {
-                    Text("Add Anyway").frame(maxWidth: .infinity)
+                    Text("Add Anyway").multilineTextAlignment(.center).frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
             }
+            .fixedSize(horizontal: false, vertical: true)
             .buttonStyle(.bordered)
             Button {
                 apply(.dismissDuplicate)
@@ -300,7 +308,7 @@ struct ScanScreen: View {
         model.attempt {
             let book = try card.add(using: library)
             round.recordAdded(card.draft, id: book.id)
-            closeCard()
+            if scansNext { closeCard() } else { finish() }
         }
     }
 
@@ -314,6 +322,17 @@ struct ScanScreen: View {
         card?.stop()
         card = nil
         resume()
+    }
+
+    /// The editor closed: a saved book ends the round when Scan Next is off,
+    /// otherwise the camera goes on.
+    private func editorClosed() {
+        if endsAfterEditor {
+            endsAfterEditor = false
+            finish()
+        } else {
+            resume()
+        }
     }
 
     private func resume() {
@@ -330,9 +349,10 @@ struct ScanScreen: View {
                 onShowBook(id)
             },
             scan: ScanEditorConfig(
-                isbn: request.isbn, round: round, inARow: true,
+                isbn: request.isbn, round: round, inARow: scansNext,
                 onSaved: { draft, id in
                     round.recordAdded(draft, id: id)
+                    endsAfterEditor = !scansNext
                     card?.stop()
                     card = nil
                 },
@@ -369,12 +389,22 @@ struct ScanScreen: View {
                             card.draft.collectionIDs.append(collection.id)
                         }
                     } label: {
-                        HStack {
-                            Text(verbatim: collection.name).foregroundStyle(.primary)
-                            Spacer()
-                            if isOn { Image(systemName: "checkmark").foregroundStyle(Theme.accent) }
+                        HStack(spacing: 12) {
+                            Text(verbatim: collection.name)
+                                .font(.body)
+                                .foregroundStyle(.primary)
+                            Spacer(minLength: 8)
+                            if isOn {
+                                Image(systemName: "checkmark")
+                                    .fontWeight(.semibold)
+                                    .foregroundStyle(Theme.accent)
+                            }
                         }
+                        .frame(minHeight: 36)
+                        .contentShape(Rectangle())
                     }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(isOn ? .isSelected : [])
                 }
                 .navigationTitle("Collections")
                 .navigationBarTitleDisplayMode(.inline)
@@ -384,6 +414,8 @@ struct ScanScreen: View {
                     }
                 }
             }
+            // Opaque: the camera must not show through.
+            .presentationBackground(.background)
             .presentationDetents([.medium, .large])
         }
     }
@@ -409,7 +441,11 @@ extension View {
         padding(20)
             .padding(.bottom, 12)
             .frame(maxWidth: 600)
-            .background(.regularMaterial, in: UnevenRoundedRectangle(topLeadingRadius: 20, topTrailingRadius: 20))
+            .background {
+                UnevenRoundedRectangle(topLeadingRadius: 20, topTrailingRadius: 20)
+                    .fill(.regularMaterial)
+                    .ignoresSafeArea(edges: .bottom)
+            }
             .environment(\.colorScheme, .light)
     }
 }

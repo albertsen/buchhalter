@@ -10,9 +10,11 @@ struct ScanCardView: View {
     @Environment(\.locale) private var locale
     @Bindable var card: ScanCardModel
     var collections: [Collection]
+    /// Whether the scanner goes on to the next barcode after this book.
+    @Binding var scansNext: Bool
     var onAdd: () -> Void
     var onEdit: () -> Void
-    var onSkip: () -> Void
+    var onCancel: () -> Void
     var onRetry: () -> Void
     var onEditions: () -> Void
     var onCollections: () -> Void
@@ -33,7 +35,7 @@ struct ScanCardView: View {
                             .foregroundStyle(.secondary)
                     }
                 }
-                buttons(primary: nil)
+                buttons(add: nil)
             case .found:
                 found
             case .notFound:
@@ -42,7 +44,7 @@ struct ScanCardView: View {
                     .font(.subheadline)
                     .foregroundStyle(Theme.warningText)
                 HStack(spacing: 10) {
-                    Button(action: onSkip) { Text("Skip").frame(maxWidth: .infinity) }
+                    Button(action: onCancel) { Text("Cancel").frame(maxWidth: .infinity) }
                         .buttonStyle(.bordered)
                     Button(action: onEdit) { Text("Edit…").frame(maxWidth: .infinity) }
                         .buttonStyle(.borderedProminent)
@@ -108,20 +110,24 @@ struct ScanCardView: View {
         }
         .buttonStyle(.plain)
         .disabled(collections.isEmpty)
-        buttons(primary: onAdd)
+        buttons(add: onAdd)
     }
 
-    private func buttons(primary: (() -> Void)?) -> some View {
-        HStack(spacing: 10) {
-            Button(action: onEdit) { Text("Edit…").frame(maxWidth: .infinity) }
-                .buttonStyle(.bordered)
-                .layoutPriority(1)
-            Button(action: primary ?? {}) {
-                Text("Add and Scan Next").frame(maxWidth: .infinity).lineLimit(1).minimumScaleFactor(0.8)
+    /// Add with the checkbox under it, then Edit… and Cancel side by side.
+    private func buttons(add: (() -> Void)?) -> some View {
+        VStack(spacing: 12) {
+            Button(action: add ?? {}) {
+                Text("Add").frame(maxWidth: .infinity)
             }
             .buttonStyle(.borderedProminent)
-            .layoutPriority(2)
-            .disabled(primary == nil || !card.canAdd)
+            .disabled(add == nil || !card.canAdd)
+            Toggle("Scan Next", isOn: $scansNext)
+                .checkboxToggleStyle()
+            HStack(spacing: 10) {
+                Button(action: onEdit) { Text("Edit…").frame(maxWidth: .infinity) }
+                Button(action: onCancel) { Text("Cancel").frame(maxWidth: .infinity) }
+            }
+            .buttonStyle(.bordered)
         }
     }
 
