@@ -1,0 +1,38 @@
+schema: spec-driven
+
+context: |
+  AGENTS.md at the repository root holds the project conventions; follow it.
+  Write all artifacts in English. Quote every user-visible text in English and German.
+  Ask the user about open product and architecture decisions, one question at a
+  time, before writing them down; never pick a default silently.
+  The user tests UI changes by hand on the real library. Never start the app.
+
+rules:
+  proposal:
+    - For a change to the GUI, design first. Add or update the feature's section in
+      the design canvas linked in AGENTS.md, with every state, and get the user's
+      explicit OK before writing the proposal. Name the section and link the canvas.
+  specs:
+    - Describe behaviour only, what the user sees, does and gets. No type names and
+      no source paths.
+  design:
+    - Before writing, audit the code the design rests on and read the docs and known
+      issues of each API for the installed version. Keep the source of each finding.
+      Build and try nothing.
+    - Mark every irreversible step, such as a CloudKit schema deploy.
+    - Stay under 10 KB and restate neither the docs nor the specs.
+  tasks:
+    - Core logic and its unit tests come first. Build and test after each group.
+    - A change that touches the UI ends with one task for the user's hand test, with
+      no test steps.
+
+operations:
+  apply:
+    guidance:
+      - At the hand-test task, say only "The app is ready for testing." (or "The apps
+        are ready for testing."), wait, and tick it only after the user confirms.
+      - When feedback changes the behaviour, update the change's specs.
+  archive:
+    guidance:
+      - Bring docs/dev and AGENTS.md up to the current state of the code, without
+        history or references to the change.

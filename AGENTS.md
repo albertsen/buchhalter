@@ -6,9 +6,9 @@ Read this before changing anything:
 
 - [docs/dev/architecture.md](docs/dev/architecture.md): apps and signing, targets, layout, data model, data flow, localization, build and test, decisions.
 
-Then read the area doc for what you change: [ui.md](docs/dev/ui.md), [sync.md](docs/dev/sync.md), [lookup.md](docs/dev/lookup.md), [scanning.md](docs/dev/scanning.md).
+Then read the area doc for what you change: [ui.md](docs/dev/ui.md), [sync.md](docs/dev/sync.md), [lookup.md](docs/dev/lookup.md), [scanning.md](docs/dev/scanning.md), [agents.md](docs/dev/agents.md) (MCP server).
 
-The docs describe the current code only, never planned work. Specs under `specs/done/` are history: they describe each feature as planned and may be partly outdated. When you change behavior, update the doc in the same change.
+The docs describe the current code only, never planned work. `openspec/specs/` says what the app does, but only for what changes have covered since the move to OpenSpec. When you change behavior, update the doc in the same change.
 
 ## Quick facts
 
@@ -36,7 +36,7 @@ The docs describe the current code only, never planned work. Specs under `specs/
 
 ## How the user works
 
-- **Spec-driven workflow, design first.** A new feature goes through `/dev-spec <name>`, `/dev-plan <name>`, `/dev-implement <name>` and `/dev-archive <name>`, in order (skills in `~/dev/agent-skills/skills/`). `specs/planned/` holds open work. Small fixes are often asked for in chat, without a design or spec.
+- **Spec-driven with [OpenSpec](https://openspec.dev), design first.** A new feature is a change: `openspec-propose` (after `openspec-explore` if the idea is open), `openspec-apply-change`, `openspec-archive-change`. `openspec/specs/` is current behaviour, `openspec/changes/` what is proposed or being built, `openspec/config.yaml` the rules for each artifact. It needs the `openspec` CLI; its skills are installed per machine, not in this repository. Small fixes are often asked for in chat, without a design or change.
   - All designs live in one canvas, [Buchhalter design](https://claude.ai/artifact/KWjhfRAqkfyM8d4sYB3ggT), with one titled section per feature ("Library window", "Book Lookup"). A new feature adds a section there, never a new artifact, in the visual language of the existing screens.
   - Designs and specs use the English texts. The spec gives the German text next to each English one where the wording matters (menu items, buttons, status names); the design leaves room for German, which runs about a third longer.
 - **Testing at the screen.** The user tests every UI change by hand, on their real library, so the data they enter while testing stays. Build and stop with one line: "The app is ready for testing." (or "The apps are ready for testing."). No test steps, no commands. Never start the app for testing, and never with a scratch `BUCHHALTER_HOME` for them. Feedback comes back terse ("fix").

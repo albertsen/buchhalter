@@ -18,6 +18,6 @@ Status: the library feature is built (books, readings, collections, sort, search
 
 ## Documentation
 
-- [AGENTS.md](AGENTS.md): project summary, rules and the spec (design first) → plan → implement workflow
+- [AGENTS.md](AGENTS.md): project summary, rules and the design-first OpenSpec workflow
 - [docs/dev/architecture.md](docs/dev/architecture.md): architecture
-- `specs/planned/`, `specs/done/`: feature specs (with design links) and plans
+- `openspec/`: specs and changes in [OpenSpec](https://openspec.dev) form

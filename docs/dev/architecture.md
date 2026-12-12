@@ -26,6 +26,7 @@ This doc is the overview every change starts from. Each area has its own doc; re
 | `Buchhalter` | executable `buchhalter` | SwiftUI, AVFoundation, Vision, CloudKit, Core Data, AppKit (Mac-only files), both libraries | The Mac app: `Mac/` plus the shared `App/` and `Views/`. `@MainActor` by default (`defaultIsolation`) |
 | `Buchhalter` (Xcode) | iOS app, iPhone and iPad | SwiftUI, UIKit, PhotosUI, AVFoundation, Vision, CloudKit, both libraries through a local package reference | `iOS/Buchhalter/` plus `Sources/Buchhalter/App` and `Sources/Buchhalter/Views` as synchronized folders, never `Mac/`. `SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor`, device family 1,2 |
 | `BuchhalterCLI` | executable `buchhalter-cli` | Foundation, AppKit, SwiftData, both libraries | Maintenance on the library, English only, Mac only. `find-covers` runs Find Cover for every book without one (`--report`, `--limit`, `--dry-run`). It works on `~/Library/Application Support/Buchhalter/` (the library from before sync; `$BUCHHALTER_HOME` overrides it) and refuses to run while the app is open |
+| `BuchhalterMCP` | executable `buchhalter-mcp` | Foundation, Network, BuchhalterCore | The MCP server agents start; it passes their calls to the running Mac app ([agents.md](agents.md)) |
 | `BuchhalterCoreTests` | Swift Testing | BuchhalterCore | One file per core area, against in-memory containers; `Fixtures/` holds recorded source answers, read through `#filePath` |
 
 `Package.swift`: tools version 6.2, Swift 6 language mode, platforms `.macOS("27.0")` and `.iOS("27.0")` (so nothing Mac-only creeps into the core), no package resources.
@@ -42,6 +43,7 @@ Sources/
   BuchhalterCore/ Model/, Store/, Sync/, Logic/, Scan/, Lookup/, Completion/, Agent/
   BuchhalterKeychain/
   BuchhalterCLI/
+  BuchhalterMCP/
   Buchhalter/
     App/          shared: WindowModel, BookSources, BarcodeCamera, FrameReader, CloudSyncMonitor, SyncActions
     Views/        shared: Sidebar, Toolbar, Books, Detail, Sheets (Lookup/, Scan/), Settings, Common
@@ -51,7 +53,7 @@ iOS/
   Buchhalter/     iOS-only: BuchhalterPhoneApp (@main), PhoneUI, PhoneRootChrome, PhoneSettingsView, PlatformShims, PhotoCapture, DebugLaunch, Scan/
 Tests/BuchhalterCoreTests/
 docs/dev/         this doc and the area docs
-specs/planned/, specs/done/
+openspec/         config.yaml, specs/, changes/
 ```
 
 ## Data model
