@@ -2,7 +2,7 @@ import SwiftUI
 import BuchhalterCore
 
 /// One book in the list: small cover, serif title, author, then the year
-/// published and the status line.
+/// published, the status line and the rating when the book has one.
 struct BookRow: View {
     @Environment(\.locale) private var locale
     var book: Book
@@ -26,17 +26,39 @@ struct BookRow: View {
                         .foregroundStyle(isSelected ? AnyShapeStyle(.white.opacity(0.9)) : AnyShapeStyle(.secondary))
                         .lineLimit(1)
                 }
-                if let line = formatting.rowDetailLine(
-                    year: book.year, reading: book.currentReading, withYear: lineInsteadOfAuthors == nil
-                ) {
-                    Text(line)
-                        .font(.system(size: 12))
-                        .foregroundStyle(isSelected ? AnyShapeStyle(.white.opacity(0.9)) : AnyShapeStyle(.secondary))
-                }
+                detail(formatting)
             }
             Spacer(minLength: 0)
         }
         .padding(.vertical, 4)
         .contentShape(Rectangle())
+    }
+
+    /// "1924 · Finished 14 Aug 2021" with the stars after it, or under it
+    /// when the line is too long for both (German dates, a narrow phone).
+    @ViewBuilder
+    private func detail(_ formatting: BookFormatting) -> some View {
+        let line = formatting.rowDetailLine(
+            year: book.year, reading: book.currentReading, withYear: lineInsteadOfAuthors == nil
+        )
+        let stars = book.displayRating.map { StarRatingView(rating: $0, onAccent: isSelected) }
+        if let line, let stars {
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 8) { detailText(line); stars }
+                VStack(alignment: .leading, spacing: 2) { detailText(line); stars }
+            }
+        } else if let line {
+            detailText(line)
+        } else if let stars {
+            stars
+        }
+    }
+
+    private func detailText(_ line: String) -> some View {
+        Text(line)
+            .font(.system(size: 12))
+            .foregroundStyle(isSelected ? AnyShapeStyle(.white.opacity(0.9)) : AnyShapeStyle(.secondary))
+            .lineLimit(1)
+            .fixedSize()
     }
 }

@@ -25,7 +25,7 @@ The visual language: a deep green accent (#1F6F5C), serif (New York) titles, a f
 
 ## Book list
 
-- A row (`BookRow`) shows the cover, the title, the authors, then the year published and the status line ("1924 · Finished 14 Aug 2021", `BookFormatting.rowDetailLine`). Among an author's books the year is on the second line already, so the third shows the status alone.
+- A row (`BookRow`) shows the cover, the title, the authors, then the year published and the status line ("1924 · Finished 14 Aug 2021", `BookFormatting.rowDetailLine`). Among an author's books the year is on the second line already, so the third shows the status alone. The rating (`Book.displayRating`, the newest reading that has one) follows as read-only stars (`StarRatingView`, white on a selected row), under the line when both do not fit; a book without one shows none.
 
 ## Book detail
 

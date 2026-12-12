@@ -6,17 +6,25 @@ struct StarRatingView: View {
     @Environment(\.locale) private var locale
     /// 0.5 to 5.0.
     var rating: Double
+    /// On a selected list row, whose background is the accent colour: white stars.
+    var onAccent = false
 
     var body: some View {
         HStack(spacing: 2) {
             ForEach(1...5, id: \.self) { star in
                 Image(systemName: StarSymbol.name(for: star, rating: rating))
-                    .foregroundStyle(Double(star) - 0.5 <= rating ? Theme.accent : Color.secondary.opacity(0.35))
+                    .foregroundStyle(color(star))
             }
         }
         .font(.system(size: 12))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(BookFormatting(locale: locale).rated(rating))
+    }
+
+    private func color(_ star: Int) -> Color {
+        let filled = Double(star) - 0.5 <= rating
+        if onAccent { return filled ? .white : .white.opacity(0.4) }
+        return filled ? Theme.accent : Color.secondary.opacity(0.35)
     }
 }
 
