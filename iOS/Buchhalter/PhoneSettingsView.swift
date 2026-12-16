@@ -20,6 +20,7 @@ struct PhoneSettingsView: View {
                         sectionTitle("iCloud")
                             .id(SettingsSection.iCloud)
                         ICloudSettingsPane()
+                        versionLine
                     }
                 }
                 // Book Lookup is at the top already; iCloud is scrolled to (the sync line).
@@ -33,6 +34,19 @@ struct PhoneSettingsView: View {
                 }
             }
         }
+    }
+
+    /// Which build is on this device. The Mac shows it in its About window.
+    private var versionLine: some View {
+        let info = Bundle.main.infoDictionary
+        let version = info?["CFBundleShortVersionString"] as? String ?? ""
+        let build = info?["CFBundleVersion"] as? String ?? ""
+        return Text("Version \(version) (\(build))")
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+            .textSelection(.enabled)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 24)
     }
 
     private func sectionTitle(_ title: LocalizedStringKey) -> some View {

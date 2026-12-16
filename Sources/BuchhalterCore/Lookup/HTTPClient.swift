@@ -60,7 +60,15 @@ extension HTTPClient {
 /// app, as Open Library asks, without a name or an email address. It never
 /// logs a request or its headers.
 public struct URLSessionHTTPClient: HTTPClient {
-    public static let userAgent = "Buchhalter/0.1 (personal book app)"
+    public static let userAgent = userAgent(
+        version: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
+    )
+
+    /// Without a version for `buchhalter-cli`, which has no Info.plist.
+    static func userAgent(version: String?) -> String {
+        let product = version.map { "Buchhalter/\($0)" } ?? "Buchhalter"
+        return "\(product) (personal book app)"
+    }
 
     private let session: URLSession
 

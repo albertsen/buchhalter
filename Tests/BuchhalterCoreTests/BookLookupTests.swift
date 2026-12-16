@@ -74,7 +74,8 @@ struct BookLookupTests {
     }
 
     @Test func userAgentNamesTheApp() {
-        #expect(URLSessionHTTPClient.userAgent == "Buchhalter/0.1 (personal book app)")
+        #expect(URLSessionHTTPClient.userAgent(version: "0.1") == "Buchhalter/0.1 (personal book app)")
+        #expect(URLSessionHTTPClient.userAgent(version: nil) == "Buchhalter (personal book app)")
         #expect(!URLSessionHTTPClient.userAgent.contains("@"))
     }
 

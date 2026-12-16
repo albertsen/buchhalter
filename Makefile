@@ -8,6 +8,11 @@ LSREGISTER := /System/Library/Frameworks/CoreServices.framework/Frameworks/Launc
 XCSTRINGSTOOL := xcrun xcstringstool
 SOURCES    := $(shell find Sources -name '*.swift') Package.swift
 
+# The version of both apps is set here. The build number is the commit count,
+# with ".1" added while the working tree has uncommitted changes.
+VERSION := 0.1
+BUILD    = $(shell git rev-list --count HEAD)$(shell test -z "$$(git status --porcelain)" || echo .1)
+
 # Signing. The app is sandboxed and signed with the Apple Development
 # certificate and a macOS App Development provisioning profile that allows the
 # iCloud container, saved outside the repo (it names this Mac).
@@ -43,6 +48,8 @@ define bundle
 	cp $(BIN) $(1)/Contents/MacOS/Buchhalter
 	cp $(MCP_BIN) $(1)/Contents/MacOS/buchhalter-mcp
 	cp Resources/Info.plist $(1)/Contents/Info.plist
+	plutil -replace CFBundleShortVersionString -string $(VERSION) $(1)/Contents/Info.plist
+	plutil -replace CFBundleVersion -string $(BUILD) $(1)/Contents/Info.plist
 	cp Resources/AppIcon.icns $(1)/Contents/Resources/AppIcon.icns
 	cp Resources/PoweredByGoogle.png $(1)/Contents/Resources/PoweredByGoogle.png
 	$(XCSTRINGSTOOL) compile $(CATALOG) --output-directory $(1)/Contents/Resources
@@ -96,11 +103,12 @@ IOS_PROJECT := iOS/Buchhalter.xcodeproj
 IOS_DERIVED := build/ios-derived
 IOS_APP     := build/ios/Buchhalter.app
 XCODEBUILD  := xcodebuild -project $(IOS_PROJECT) -scheme Buchhalter -derivedDataPath $(IOS_DERIVED)
+IOS_VERSION  = MARKETING_VERSION=$(VERSION) CURRENT_PROJECT_VERSION=$(BUILD)
 DEVICE      ?= jaPhone
 
 ios:
 	$(XCODEBUILD) -configuration Release -destination 'platform=iOS,name=$(DEVICE)' \
-		-allowProvisioningUpdates -allowProvisioningDeviceRegistration build
+		-allowProvisioningUpdates -allowProvisioningDeviceRegistration $(IOS_VERSION) build
 	rm -rf $(IOS_APP)
 	mkdir -p build/ios
 	cp -R $(IOS_DERIVED)/Build/Products/Release-iphoneos/Buchhalter.app $(IOS_APP)
@@ -108,7 +116,7 @@ ios:
 # A simulator build without signing, for agents: it compiles everything the
 # device build does.
 ios-sim:
-	$(XCODEBUILD) -configuration Debug -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+	$(XCODEBUILD) -configuration Debug -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO $(IOS_VERSION) build
 
 # Installs build/ios/Buchhalter.app on DEVICE. The user runs it:
 # `make ios-install`, or `make ios-install DEVICE=<iPad name>`.
