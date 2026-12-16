@@ -58,7 +58,7 @@ openspec/         config.yaml, specs/, changes/
 
 ## Data model
 
-`SchemaV4`.
+`SchemaV5`.
 
 | Type | Holds | Relationships |
 |---|---|---|
@@ -66,10 +66,12 @@ openspec/         config.yaml, specs/, changes/
 | `Author` | `id`, name, sort name ("Mann, Thomas"). One per name, reused across books, kept when it has no books left | authorships (cascade) |
 | `Authorship` | `id`, position. The ordered join: SwiftData's to-many relationships are unordered, and the first author decides the sort order | book, author |
 | `Reading` | One read-through: `id`, status (`wantToRead`, `reading`, `finished`, `abandoned`), started, ended, `stars` (0.5–5.0 in halves, optional), notes, created. `rating` is SchemaV1's whole-star field, copied into `stars` by the migration and unused since. The current reading is the one created last | book |
-| `Collection` | A user-made list: `id`, name, note, sort index, created | books, settings (cascade) |
+| `Collection` | A user-made list: `id`, name, note, sort index (its place among its siblings), created | books, settings (cascade), parent and children (nullify) |
 | `ListSettings` | Sort levels ("author:asc,year:asc", empty for the default) and view mode (`list`, `grid`) of one list, by `key` (`reading`, `wantToRead`, `read`, `all`) or hanging off a collection. The row `sidebarOrder` holds the order of the Library rows. The row `sort` is one sort for every list, which an older app version writes: while it exists every list shows its sort, and `Library.adoptGlobalSort` (at launch, after each iCloud import, before a sort change) copies it into every list and deletes it, so older per-list values never come back. No unique constraint, so readers take the newest `updatedAt` | collection |
 
 A book read twice has two readings. Reading, Want to Read and Read are computed from each book's current reading, not stored. A book without a reading is valid and shows in All Books and its collections. Authors (`LibraryListID.authors`) is a fifth Library row that lists authors, not books; it is not in `LibraryListID.builtIn` and has no `ListSettings`. Clearing the status in Edit Book deletes the current reading; earlier readings stay, and an abandoned current reading is left alone. Edit Book saves notes for Reading and Read; when its status starts a new reading after a finished one, the new reading gets the notes only if the user changed them, so the old notes stay with the old reading. Collections hold any books in any status; a book can be in several.
+
+Collections nest to any depth (`CollectionTree`). A collection's list and count are its own books and those of everything inside it, each once; a book is stored only in the collections the user put it in. Names are unique among siblings. `Library.deleteCollection` can take the books too (`CollectionBooks`), and deletes the subtree itself: the relationship only nullifies, so a child another device just added survives at the top level. The tree shows a cycle, which two devices' moves can leave until the next merge, with its oldest collection at the top.
 
 **CloudKit rules:**
 
@@ -77,12 +79,12 @@ A book read twice has two readings. Reading, Want to Read and Read are computed 
 - No `@Attribute(.unique)`. Duplicates are prevented in the operations and merged after a sync ([sync.md](sync.md)).
 - Every relationship is optional and has an inverse. No `.deny` delete rules.
 - Large data (covers) uses `@Attribute(.externalStorage)`.
-- Schema changes are additive only and go through a new `VersionedSchema` in the one `SchemaMigrationPlan`, then `make cloudkit-schema` and "Deploy Schema Changes…" ([sync.md](sync.md)) before a build with it reaches the library. The V1 → V2 stage adds `Reading.stars` and copies `rating` into it in `didMigrate`; V2 → V3 is lightweight and adds `Book.synopsis` and `Book.synopsisSourceRaw`; V3 → V4 is lightweight and adds `Book.note`. `MigrationTests`, `SynopsisTests` and `BookNoteTests` run them on old stores.
+- Schema changes are additive only and go through a new `VersionedSchema` in the one `SchemaMigrationPlan`, then `make cloudkit-schema` and "Deploy Schema Changes…" ([sync.md](sync.md)) before a build with it reaches the library. The V1 → V2 stage adds `Reading.stars` and copies `rating` into it in `didMigrate`; V2 → V3 is lightweight and adds `Book.synopsis` and `Book.synopsisSourceRaw`; V3 → V4 is lightweight and adds `Book.note`; V4 → V5 is lightweight and adds `Collection.parent` and `children`. `MigrationTests`, `SynopsisTests` and `BookNoteTests` run them on old stores.
 
 ## Data flow
 
 - **Reading:** views use `@Query`. `BuchhalterCore` filters, searches and sorts the fetched arrays in memory (`LibraryLists`, `BookSearch`, `BookSorter`, and `AuthorIndex` for Authors, whose authors come from the books' authorships, so an author without books is not listed): `#Predicate` and `SortDescriptor` cannot do German collation with diacritic folding, sort by the first author, skip leading articles or express "the latest reading is finished". Lists update by themselves, including after a sync.
-- **Writing:** views call operations on `Library` on the main `ModelContext`. The operations hold the rules (a finished reading has a finished date and an optional half-star rating, collection names are unique, one reading is current) and are what the tests cover. Views never set model properties.
+- **Writing:** views call operations on `Library` on the main `ModelContext`. The operations hold the rules (a finished reading has a finished date and an optional half-star rating, collection names are unique among siblings, one reading is current) and are what the tests cover. Views never set model properties.
 - **Undo:** SwiftData's undo is not used: on macOS 27.2 it reverts an attribute change in memory without marking the context dirty, so the undone value is never saved. `Library.change` snapshots the library before and after each operation, saves, and registers undo and redo closures with the window's `UndoManager`; a closure writes only the fields that differ, so a field another device changed meanwhile survives (`UndoSyncTests`). One user action is one undo step with an action name. Sort and view changes are saved without an undo step. A new model field must be added to its record in `LibrarySnapshot.swift` and to `apply`; `UndoTests` and `UndoPersistenceTests` check the fields.
 - **Threading:** the main context and the UI are `@MainActor`. Network work, parsing and cover normalizing run `@concurrent` and hand back value types only; model objects never cross actors.
 

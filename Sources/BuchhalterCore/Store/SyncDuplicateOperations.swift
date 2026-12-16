@@ -11,9 +11,12 @@ extension Library {
     /// - Authors with one `AuthorName.matchKey`: the smallest `id.uuidString`
     ///   survives and takes over the others' authorships. A sort name the user
     ///   corrected (one that differs from the guess for its name) is kept.
-    /// - Collections with one folded name: the earliest `createdAt`, then the
-    ///   smallest id, survives with the union of the books and its own note
-    ///   and place. A note it lacks comes from the next one that has one.
+    /// - Collections moved into each other on two devices: the oldest of the
+    ///   cycle goes to the top level.
+    /// - Sibling collections with one folded name: the earliest `createdAt`,
+    ///   then the smallest id, survives with the union of the books and of the
+    ///   collections inside, and its own note and place. A note it lacks comes
+    ///   from the next one that has one.
     /// - `ListSettings` rows with one key: the newest survives.
     ///
     /// Books are never merged: two books with one ISBN stay two (the user
@@ -53,22 +56,34 @@ extension Library {
 
     private func mergeCollections() -> Int {
         let all = (try? context.fetch(FetchDescriptor<Collection>())) ?? []
-        let groups = Dictionary(grouping: all.filter { !AuthorName.normalize($0.name).isEmpty }) {
-            TextFolding.fold(AuthorName.normalize($0.name))
-        }
+        let breakers = CollectionTree.cycleBreakers(in: all)
+        for collection in all where breakers.contains(collection.id) { collection.parent = nil }
+        // From the top down, so merged parents merge what is inside them.
         var removed = 0
-        for group in groups.values where group.count > 1 {
-            let ordered = group.sorted {
-                $0.createdAt != $1.createdAt ? $0.createdAt < $1.createdAt : $0.id.uuidString < $1.id.uuidString
-            }
-            let survivor = ordered[0]
-            for loser in ordered.dropFirst() {
-                for book in loser.books ?? [] where !(survivor.books ?? []).contains(where: { $0 === book }) {
-                    survivor.books?.append(book)
+        var levels = [CollectionTree(all).roots]
+        while let siblings = levels.popLast() {
+            let named = siblings.filter { !AuthorName.normalize($0.name).isEmpty }
+            let groups = Dictionary(grouping: named) { TextFolding.fold(AuthorName.normalize($0.name)) }
+            var survivors = siblings.filter { AuthorName.normalize($0.name).isEmpty }
+            var inside: [UUID: [Collection]] = [:]
+            for group in groups.values {
+                let ordered = group.sorted(by: CollectionTree.isOlder)
+                let survivor = ordered[0]
+                survivors.append(survivor)
+                inside[survivor.id] = ordered.flatMap { $0.children ?? [] }
+                for loser in ordered.dropFirst() {
+                    for book in loser.books ?? [] where !(survivor.books ?? []).contains(where: { $0 === book }) {
+                        survivor.books?.append(book)
+                    }
+                    if (survivor.note ?? "").isEmpty, let note = loser.note, !note.isEmpty { survivor.note = note }
+                    for child in loser.children ?? [] { child.parent = survivor }
+                    context.delete(loser)
+                    removed += 1
                 }
-                if (survivor.note ?? "").isEmpty, let note = loser.note, !note.isEmpty { survivor.note = note }
-                context.delete(loser)
-                removed += 1
+            }
+            for survivor in survivors {
+                let children = inside[survivor.id] ?? survivor.children ?? []
+                if !children.isEmpty { levels.append(children) }
             }
         }
         return removed

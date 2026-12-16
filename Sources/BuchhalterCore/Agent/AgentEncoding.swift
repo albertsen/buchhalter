@@ -125,7 +125,22 @@ struct AgentEncoding {
     }
 
     func collectionReference(_ collection: Collection) -> JSONValue {
-        .fields([("id", .string(collection.id.uuidString)), ("name", .string(collection.name))])
+        .fields([
+            ("id", .string(collection.id.uuidString)), ("name", .string(collection.name)),
+            ("path", .string(pathName(collection))),
+        ])
+    }
+
+    /// "Classics › Russian". One collection at a time, without loading them all.
+    private func pathName(_ collection: Collection) -> String {
+        var names = [collection.name]
+        var seen: Set<UUID> = [collection.id]
+        var current = collection.parent
+        while let parent = current, seen.insert(parent.id).inserted {
+            names.insert(parent.name, at: 0)
+            current = parent.parent
+        }
+        return names.joined(separator: CollectionTree.pathSeparator)
     }
 
     // MARK: Lookup

@@ -9,7 +9,7 @@ import BuchhalterCore
 // what `make ios` installs, have none of this.
 //
 //   -debugSeed YES          fills an empty scratch library with sample books
-//   -debugScreen <screen>   list | book | addBook | editBook | editReading | settings | authors | author
+//   -debugScreen <screen>   list | book | addBook | editBook | editReading | settings | authors | author | collection
 
 enum DebugLaunch {
     static let bookID = UUID(uuidString: "00000000-0000-0000-0000-00000000B00C") ?? UUID()
@@ -26,7 +26,7 @@ enum DebugLaunch {
     }
 
     /// Whether the iPhone starts with a list pushed over the Library screen.
-    static var showsList: Bool { ["list", "book", "authors", "author"].contains(screen) }
+    static var showsList: Bool { ["list", "book", "authors", "author", "collection"].contains(screen) }
 
     /// A handful of books in every status, with German titles that test the widths.
     @MainActor
@@ -59,12 +59,28 @@ enum DebugLaunch {
                 readingID = book.currentReading?.id
             }
         }
-        for name in ["Gelesen 2025", "Gelesen 2026", "Klassiker"] {
+        for name in ["Gelesen 2025", "Gelesen 2026"] {
             _ = try? library.createCollection(named: name)
+        }
+        // Three levels, with a book at the bottom and one in the middle.
+        if let classics = try? library.createCollection(named: "Klassiker"),
+           let russian = try? library.createCollection(named: "Russische Literatur", in: classics),
+           let stories = try? library.createCollection(named: "Kurzgeschichten und Erzählungen", in: russian),
+           let german = try? library.createCollection(named: "Deutsche Literatur", in: classics) {
+            for book in (try? container.mainContext.fetch(FetchDescriptor<Book>())) ?? [] {
+                if book.title == "Effi Briest" { try? library.add(book, to: german) }
+                if book.title == "Buddenbrooks" { try? library.add(book, to: classics) }
+                if book.title == "Stoner" { try? library.add(book, to: stories) }
+            }
+            if screen == "collection" {
+                UserDefaults.standard.set(LibraryListID.collection(classics.id).rawValue, forKey: "selectedList")
+            }
         }
         try? container.mainContext.save()
         let authors = screen == "authors" || screen == "author"
-        UserDefaults.standard.set((authors ? LibraryListID.authors : .reading).rawValue, forKey: "selectedList")
+        if screen != "collection" {
+            UserDefaults.standard.set((authors ? LibraryListID.authors : .reading).rawValue, forKey: "selectedList")
+        }
         if screen == "author", let mann = AuthorIndex.authors(in: (try? container.mainContext.fetch(FetchDescriptor<Book>())) ?? []).first(where: { $0.name == "Thomas Mann" }) {
             UserDefaults.standard.set(mann.id.uuidString, forKey: "openAuthor")
         }

@@ -72,6 +72,15 @@ struct RootView: View {
         return nil
     }
 
+    private var collectionTree: CollectionTree { CollectionTree(collections) }
+
+    /// The count under the list's title; a nested collection adds the one it is inside.
+    private func listSubtitle(_ count: Int) -> String {
+        let books = BookFormatting(locale: locale).bookCount(count)
+        guard let collection = currentCollection, let parent = collectionTree.parent(of: collection) else { return books }
+        return String(localized: "\(books) · \(parent.name)")
+    }
+
     private var listName: String {
         if let collection = currentCollection { return collection.name }
         return listID.builtInName.map { String(localized: $0) } ?? ""
@@ -124,6 +133,43 @@ struct RootView: View {
         !model.searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
+    // MARK: Collections on iOS
+
+    /// The collection to drill into; the Mac folds out in the sidebar instead.
+    private var stackCollection: Collection? {
+        #if os(iOS)
+        currentCollection
+        #else
+        nil
+        #endif
+    }
+
+    private var isCompact: Bool {
+        #if os(iOS)
+        horizontalSizeClass == .compact
+        #else
+        false
+        #endif
+    }
+
+    /// The row the sidebar highlights: on iOS a nested collection's top-level one.
+    private var sidebarList: LibraryListID {
+        guard let collection = stackCollection else { return listID }
+        return .collection(collectionTree.path(to: collection)[0].id)
+    }
+
+    @ViewBuilder
+    private func collectionStack(_ collection: Collection) -> some View {
+        #if os(iOS)
+        CollectionStack(
+            model: model, collection: collection, books: books, collections: collections, settings: settings,
+            library: library, pushesBooks: isCompact || preferences.viewMode == .grid,
+            select: { selectedListRaw = LibraryListID.collection($0).rawValue },
+            detail: { id in detail(for: books.first { $0.id == id }) }
+        )
+        #endif
+    }
+
     // MARK: Body
 
     var body: some View {
@@ -132,19 +178,30 @@ struct RootView: View {
         Group {
             if listID == .authors {
                 authors(counts)
+            } else if let collection = stackCollection, isCompact || preferences.viewMode == .grid {
+                NavigationSplitView(columnVisibility: $columnVisibility) {
+                    sidebar(counts)
+                } detail: {
+                    collectionStack(collection)
+                }
             } else {
             switch preferences.viewMode {
             case .list:
                 NavigationSplitView(columnVisibility: $columnVisibility) {
                     sidebar(counts)
                 } content: {
-                    content(visible, total: counts[listID] ?? 0)
-                        .navigationSplitViewColumnWidth(min: 280, ideal: 360, max: 520)
-                        .navigationTitle(listName)
-                        .librarySubtitle(BookFormatting(locale: locale).bookCount(visible.count))
-                        #if os(iOS)
-                        .phoneListChrome(preferences: preferences, library: library, model: model, listID: listID, listName: listName)
-                        #endif
+                    if let collection = stackCollection {
+                        collectionStack(collection)
+                            .navigationSplitViewColumnWidth(min: 280, ideal: 360, max: 520)
+                    } else {
+                        content(visible, total: counts[listID] ?? 0)
+                            .navigationSplitViewColumnWidth(min: 280, ideal: 360, max: 520)
+                            .navigationTitle(listName)
+                            .librarySubtitle(listSubtitle(visible.count))
+                            #if os(iOS)
+                            .phoneListChrome(preferences: preferences, library: library, model: model, listID: listID, listName: listName)
+                            #endif
+                    }
                 } detail: {
                     detail(for: selectedBook)
                 }
@@ -155,7 +212,7 @@ struct RootView: View {
                     NavigationStack(path: $model.gridPath) {
                         content(visible, total: counts[listID] ?? 0)
                             .navigationTitle(listName)
-                            .librarySubtitle(BookFormatting(locale: locale).bookCount(visible.count))
+                            .librarySubtitle(listSubtitle(visible.count))
                             #if os(iOS)
                             .phoneListChrome(preferences: preferences, library: library, model: model, listID: listID, listName: listName)
                             #endif
@@ -212,10 +269,36 @@ struct RootView: View {
             #endif
         }
         .confirmationDialog(deleteCollectionTitle, isPresented: deleteCollectionBinding, titleVisibility: .visible) {
-            Button("Delete Collection", role: .destructive) { deletePendingCollection() }
+            let books = pendingDeleteBooks
+            if books.all == 0 {
+                Button(pendingDeleteInside > 0 ? "Delete Collections" : "Delete Collection", role: .destructive) {
+                    deletePendingCollection(.keep)
+                }
+            } else {
+                Button("Keep the Books", role: .destructive) { deletePendingCollection(.keep) }
+                if books.onlyHere == books.all {
+                    Button("Delete \(books.all) Books Too", role: .destructive) { deletePendingCollection(.deleteAll) }
+                } else {
+                    if books.onlyHere > 0 {
+                        Button("Delete \(books.onlyHere) Books Only in Here", role: .destructive) {
+                            deletePendingCollection(.deleteOnlyHere)
+                        }
+                    }
+                    Button("Delete All \(books.all) Books", role: .destructive) { deletePendingCollection(.deleteAll) }
+                }
+            }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("The books in it stay in your library.")
+            let books = pendingDeleteBooks
+            if books.all > books.onlyHere {
+                Text("\(books.all - books.onlyHere) of the books are also in other collections. Deleted books go from all your devices, with their readings. You can undo it.")
+            } else if books.all > 0 {
+                Text("Deleted books go from all your devices, with their readings. You can undo it.")
+            } else if pendingDeleteInside > 0 {
+                Text("The books stay in your library.")
+            } else {
+                Text("The books in it stay in your library.")
+            }
         }
         .alert("Something went wrong", isPresented: errorBinding) {
             Button("OK") { model.errorMessage = nil }
@@ -300,15 +383,16 @@ struct RootView: View {
         #if os(iOS)
         if horizontalSizeClass == .compact {
             return Binding(
-                get: { sidebarListShown ? listID : nil },
+                get: { sidebarListShown ? sidebarList : nil },
                 set: { list in
-                    if let list { selectedListRaw = list.rawValue }
+                    // The highlighted row again keeps the collection drilled into.
+                    if let list, !sidebarListShown || list != sidebarList { selectedListRaw = list.rawValue }
                     sidebarListShown = list != nil
                 }
             )
         }
         return Binding(
-            get: { listID },
+            get: { sidebarList },
             set: { list in
                 guard let list else { return }
                 selectedListRaw = list.rawValue
@@ -535,6 +619,9 @@ struct RootView: View {
         case .newCollection(let bookID):
             NewCollectionSheet(model: model, book: bookID.flatMap(book))
                 .environment(\.library, library)
+        case .newCollectionInside(let parentID):
+            NewCollectionSheet(model: model, book: nil, parent: collections.first { $0.id == parentID })
+                .environment(\.library, library)
         case .syncNotice:
             SyncNoticeSheet(bookCount: books.count)
         case .completeBooks(let target):
@@ -654,16 +741,39 @@ struct RootView: View {
         Binding(get: { model.pendingDeleteCollectionID != nil }, set: { if !$0 { model.pendingDeleteCollectionID = nil } })
     }
 
+    /// How many collections are inside the one about to be deleted.
+    private var pendingDeleteInside: Int {
+        guard let id = model.pendingDeleteCollectionID, let collection = collections.first(where: { $0.id == id }) else { return 0 }
+        return CollectionTree(collections).descendants(of: collection).count
+    }
+
+    /// How many books the collection about to be deleted shows, and how many
+    /// of them are in no other collection.
+    private var pendingDeleteBooks: (all: Int, onlyHere: Int) {
+        guard let id = model.pendingDeleteCollectionID, let collection = collections.first(where: { $0.id == id })
+        else { return (0, 0) }
+        let held = library.booksInCollection(collection)
+        return (held.all.count, held.onlyHere.count)
+    }
+
     private var deleteCollectionTitle: LocalizedStringKey {
         if let id = model.pendingDeleteCollectionID, let name = collections.first(where: { $0.id == id })?.name {
+            let inside = pendingDeleteInside
+            if inside > 0 { return "Delete \u{201C}\(name)\u{201D} and the \(inside) collections in it?" }
             return "Delete the collection \u{201C}\(name)\u{201D}?"
         }
         return "Delete Collection?"
     }
 
-    private func deletePendingCollection() {
+    private func deletePendingCollection(_ choice: CollectionBooks) {
         guard let id = model.pendingDeleteCollectionID, let collection = collections.first(where: { $0.id == id }) else { return }
-        model.attempt { try library.deleteCollection(collection) }
+        // Let go of an open book before it is deleted.
+        if choice != .keep {
+            model.selectedBookID = nil
+            model.gridPath = []
+            model.authorPath = []
+        }
+        model.attempt { try library.deleteCollection(collection, books: choice) }
         model.pendingDeleteCollectionID = nil
     }
 
@@ -678,9 +788,9 @@ struct RootView: View {
         let id = book.id
         return BookMenuState(
             bookID: id, status: book.status, hasNote: book.note != nil,
-            collections: collections.map { collection in
+            collections: collectionTree.flattened.map { collection in
                 .init(
-                    id: collection.id, name: collection.name,
+                    id: collection.id, name: collectionTree.pathName(of: collection),
                     isMember: (book.collections ?? []).contains { $0 === collection }
                 )
             },

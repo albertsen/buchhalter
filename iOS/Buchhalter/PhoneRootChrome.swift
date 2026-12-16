@@ -15,9 +15,13 @@ extension View {
     /// A list: its search field, the Sort and View menu with `+`, and the
     /// sheet that sorts this list.
     func phoneListChrome(
-        preferences: ListPreferences, library: Library, model: WindowModel, listID: LibraryListID, listName: String
+        preferences: ListPreferences, library: Library, model: WindowModel, listID: LibraryListID, listName: String,
+        isCurrent: Bool = true
     ) -> some View {
-        modifier(PhoneListChrome(preferences: preferences, library: library, model: model, listID: listID, listName: listName))
+        modifier(PhoneListChrome(
+            preferences: preferences, library: library, model: model, listID: listID, listName: listName,
+            isCurrent: isCurrent
+        ))
     }
 
     /// A column of Authors: `+` (and Scan on the iPad), and on the author list
@@ -167,6 +171,8 @@ private struct PhoneListChrome: ViewModifier {
     var model: WindowModel
     var listID: LibraryListID
     var listName: String
+    /// False for a collection lower in the stack, which must not open the sort sheet too.
+    var isCurrent: Bool
 
     func body(content: Content) -> some View {
         @Bindable var model = model
@@ -214,7 +220,7 @@ private struct PhoneListChrome: ViewModifier {
                     }
                 }
             }
-            .sheet(isPresented: $phone.isSorting) {
+            .sheet(isPresented: Binding(get: { isCurrent && phone.isSorting }, set: { phone.isSorting = $0 })) {
                 NavigationStack {
                     ScrollView {
                         SortPopover(

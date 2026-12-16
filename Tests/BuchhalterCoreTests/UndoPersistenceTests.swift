@@ -32,6 +32,29 @@ struct UndoPersistenceTests {
         check(before, "after a second undo")
     }
 
+    private func paths(_ context: ModelContext) -> [String] {
+        let tree = CollectionTree((try? context.fetch(FetchDescriptor<Collection>())) ?? [])
+        return tree.flattened.map { tree.pathName(of: $0) }
+    }
+
+    @Test func deleteASubtree() throws {
+        let t = try TestLibrary(undo: true)
+        let top = try t.library.createCollection(named: "A")
+        try t.library.createCollection(named: "B", in: top)
+        try values(t, paths, {
+            try t.library.deleteCollection(top)
+        }, before: ["A", "A \u{203A} B"], after: [])
+    }
+
+    @Test func moveACollection() throws {
+        let t = try TestLibrary(undo: true)
+        try t.library.createCollection(named: "A")
+        let b = try t.library.createCollection(named: "B")
+        try values(t, paths, {
+            try t.library.moveCollection(b, into: t.library.collectionTree().roots[0])
+        }, before: ["A", "B"], after: ["A", "A \u{203A} B"])
+    }
+
     @Test func renameCollection() throws {
         let t = try TestLibrary(undo: true)
         let collection = try t.library.createCollection(named: "Two")

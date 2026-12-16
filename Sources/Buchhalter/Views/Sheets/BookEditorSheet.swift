@@ -588,26 +588,28 @@ struct BookEditorSheet: View {
     // MARK: Collections
 
     private var collectionChips: some View {
-        FlowLayout(spacing: 6) {
-            ForEach(collections.filter { draft.collectionIDs.contains($0.id) }) { collection in
+        let tree = CollectionTree(collections)
+        let ordered = tree.flattened
+        return FlowLayout(spacing: 6) {
+            ForEach(ordered.filter { draft.collectionIDs.contains($0.id) }) { collection in
                 Chip {
                     HStack(spacing: 4) {
-                        Text(collection.name)
+                        Text(verbatim: tree.pathName(of: collection))
                         Button {
                             draft.collectionIDs.removeAll { $0 == collection.id }
                         } label: {
                             Image(systemName: "xmark").font(.system(size: 9, weight: .bold))
                         }
                         .buttonStyle(.plain)
-                        .accessibilityLabel("Remove \(collection.name)")
+                        .accessibilityLabel("Remove \(tree.pathName(of: collection))")
                     }
                 }
             }
-            let remaining = collections.filter { !draft.collectionIDs.contains($0.id) }
+            let remaining = ordered.filter { !draft.collectionIDs.contains($0.id) }
             if !remaining.isEmpty {
                 Menu {
                     ForEach(remaining) { collection in
-                        Button(collection.name) { draft.collectionIDs.append(collection.id) }
+                        Button(tree.pathName(of: collection)) { draft.collectionIDs.append(collection.id) }
                     }
                 } label: {
                     Chip(dashed: true) { Text("+ Add") }

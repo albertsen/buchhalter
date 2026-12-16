@@ -79,6 +79,7 @@ struct CollectionRecord: LibraryRecord {
     var sortIndex: Double
     var createdAt: Date
     var settings: SettingsRecord?
+    var parentID: UUID?
 }
 
 // MARK: Snapshot
@@ -136,7 +137,8 @@ struct LibrarySnapshot: Equatable, Sendable {
                         key: $0.key, sortLevelsRaw: $0.sortLevelsRaw,
                         viewModeRaw: $0.viewModeRaw, updatedAt: $0.updatedAt
                     )
-                }
+                },
+                parentID: collection.parent?.id
             )
         }
         return snapshot
@@ -222,6 +224,10 @@ extension Library {
             if let settings = record.settings { collection.settings = makeSettings(settings) }
             collections[record.id] = collection
         }
+        // Parents once every collection exists.
+        for record in diff.collections.inserted {
+            collections[record.id]?.parent = record.parentID.flatMap { collections[$0] }
+        }
         for record in diff.books.inserted {
             let book = Book()
             book.id = record.id
@@ -280,6 +286,7 @@ extension Library {
             if old.note != new.note { collection.note = new.note }
             if old.sortIndex != new.sortIndex { collection.sortIndex = new.sortIndex }
             if old.createdAt != new.createdAt { collection.createdAt = new.createdAt }
+            if old.parentID != new.parentID { collection.parent = new.parentID.flatMap { collections[$0] } }
             if old.settings != new.settings {
                 if let existing = collection.settings { context.delete(existing) }
                 collection.settings = new.settings.map(makeSettings)

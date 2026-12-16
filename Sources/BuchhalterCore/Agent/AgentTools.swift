@@ -172,9 +172,11 @@ public final class AgentTools {
                 ("count", .integer(counts[list] ?? 0)),
             ])
         }
-        let collectionRows: [JSONValue] = collections.map { collection in
+        let tree = CollectionTree(collections)
+        let collectionRows: [JSONValue] = tree.flattened.map { collection in
             .fields([
                 ("id", .string(collection.id.uuidString)), ("name", .string(collection.name)),
+                ("parent_id", .text(tree.parent(of: collection)?.id.uuidString)), ("path", .string(tree.pathName(of: collection))),
                 ("note", .text(collection.note)), ("count", .integer(counts[.collection(collection.id)] ?? 0)),
             ])
         }
@@ -369,7 +371,8 @@ public final class AgentTools {
     private func createCollection(_ arguments: Arguments) throws -> Outcome {
         guard let name = try arguments.string("name") else { throw Failure(message: messages.missing("name")) }
         let books = try self.books(arguments, "book_ids")
-        let collection = try library.createCollection(named: name)
+        let parent = try parentCollection(arguments)
+        let collection = try library.createCollection(named: name, in: parent ?? nil)
         for book in books { try library.add(book, to: collection) }
         return .changed(collectionResult(collection), subject: collection.name)
     }
@@ -385,28 +388,49 @@ public final class AgentTools {
         let collection = try self.collection(arguments)
         let name = collection.name
         let id = collection.id
-        try library.deleteCollection(collection)
-        return .changed(.fields([("deleted", .string(id.uuidString)), ("name", .string(name))]), subject: name)
+        let inside = library.collectionTree().descendants(of: collection).count
+        let value = try arguments.string("books") ?? CollectionBooks.keep.rawValue
+        guard let choice = CollectionBooks(rawValue: value) else { throw Failure(message: messages.invalid("books")) }
+        let held = library.booksInCollection(collection)
+        let deletedBooks = switch choice {
+        case .keep: 0
+        case .deleteOnlyHere: held.onlyHere.count
+        case .deleteAll: held.all.count
+        }
+        try library.deleteCollection(collection, books: choice)
+        return .changed(.fields([
+            ("deleted", .string(id.uuidString)), ("name", .string(name)), ("deleted_inside", .integer(inside)), ("deleted_books", .integer(deletedBooks)),
+        ]), subject: name)
     }
 
     private func moveCollection(_ arguments: Arguments) throws -> Outcome {
         let collection = try self.collection(arguments)
-        guard let position = try arguments.int("position") else { throw Failure(message: messages.missing("position")) }
-        let all = library.fetchCollections()
-        guard let index = all.firstIndex(where: { $0 === collection }) else {
-            throw Failure(message: messages.unknownCollection(collection.id.uuidString))
-        }
-        let target = max(0, min(position, all.count - 1))
-        if target != index {
-            try library.moveCollections(fromOffsets: IndexSet(integer: index), toOffset: target > index ? target + 1 : target)
-        }
+        let position = try arguments.int("position")
+        let parent = try parentCollection(arguments)
+        guard parent != nil || position != nil else { throw Failure(message: messages.missing("parent_id")) }
+        let target = parent ?? library.collectionTree().parent(of: collection)
+        try library.moveCollection(collection, into: target, at: position)
         return .changed(listsJSON(), subject: collection.name)
+    }
+
+    /// Absent: nil. Empty: the top level. Otherwise the collection with the id.
+    private func parentCollection(_ arguments: Arguments) throws -> Collection?? {
+        guard let value = try arguments.optionalString("parent_id") else { return nil }
+        guard let id = value else { return .some(nil) }
+        return .some(try collection(id: id))
     }
 
     private func changeMembership(_ arguments: Arguments, adding: Bool) throws -> Outcome {
         let collection = try self.collection(arguments)
         let books = try self.books(arguments, "book_ids")
         guard !books.isEmpty else { throw Failure(message: messages.missing("book_ids")) }
+        // Checked before anything changes, so a refusal takes no book out.
+        if !adding {
+            for book in books where !(book.collections ?? []).contains(where: { $0 === collection })
+                && LibraryLists.contains(book, in: .collection(collection.id)) {
+                throw Failure(message: messages.notInCollectionItself(book.title, collection.name))
+            }
+        }
         for book in books {
             if adding { try library.add(book, to: collection) } else { try library.remove(book, from: collection) }
         }
@@ -415,8 +439,10 @@ public final class AgentTools {
 
     private func collectionResult(_ collection: Collection) -> JSONValue {
         let books = LibraryLists.books(in: .collection(collection.id), from: library.fetchBooks())
+        let tree = library.collectionTree()
         return .fields([
             ("id", .string(collection.id.uuidString)), ("name", .string(collection.name)),
+            ("parent_id", .text(tree.parent(of: collection)?.id.uuidString)), ("path", .string(tree.pathName(of: collection))),
             ("count", .integer(books.count)),
         ])
     }

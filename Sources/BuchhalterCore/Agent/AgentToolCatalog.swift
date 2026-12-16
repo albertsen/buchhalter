@@ -130,9 +130,10 @@ public struct AgentToolCatalog: Sendable {
                  .delete, [param("reading_id", readingID, required: true)]),
 
             // Collections
-            tool("create_collection", "New Collection", "Creates a collection, optionally with books in it. Names are unique, ignoring case and accents.",
+            tool("create_collection", "New Collection", "Creates a collection, optionally inside another one and with books in it. Names are unique among the collections with the same parent, ignoring case and accents.",
                  .change, [
                     param("name", string("The collection’s name."), required: true),
+                    param("parent_id", string("The id of the collection it goes inside. Without it, the top level.")),
                     param("book_ids", bookIDs),
                  ]),
             tool("rename_collection", "Rename Collection", "Renames a collection.",
@@ -140,19 +141,23 @@ public struct AgentToolCatalog: Sendable {
                     param("collection_id", collectionID, required: true),
                     param("name", string("The collection’s name."), required: true),
                  ]),
-            tool("delete_collection", "Delete Collection", "Deletes a collection. Its books stay in the library. Buchhalter can’t undo this.",
-                 .delete, [param("collection_id", collectionID, required: true)]),
-            tool("move_collection", "Move Collection", "Moves a collection to a place in the sidebar.",
+            tool("delete_collection", "Delete Collection", "Deletes a collection and every collection inside it. The books stay in the library unless books says otherwise. Ask the user what should happen to the books. Buchhalter can’t undo this.",
+                 .delete, [
+                    param("collection_id", collectionID, required: true),
+                    param("books", enumeration(["keep", "only_here", "all"], "keep leaves the books (the default); only_here deletes those in no other collection; all deletes every book the collection shows.")),
+                 ]),
+            tool("move_collection", "Move Collection", "Moves a collection, with what is inside it, into another collection or to the top level, or to another place among its siblings. Give parent_id, position or both.",
                  .change, [
                     param("collection_id", collectionID, required: true),
-                    param("position", integer("The new place, from 0 for the top."), required: true),
+                    param("parent_id", string("The id of the collection it goes inside; empty for the top level.")),
+                    param("position", integer("The place among its siblings, from 0 for the first. Without it, a move to a new parent goes to the end.")),
                  ]),
             tool("add_to_collection", "Add to Collection", "Adds books to a collection.",
                  .change, [
                     param("collection_id", collectionID, required: true),
                     param("book_ids", bookIDs, required: true),
                  ]),
-            tool("remove_from_collection", "Remove from Collection", "Takes books out of a collection. They stay in the library.",
+            tool("remove_from_collection", "Remove from Collection", "Takes books out of a collection. They stay in the library. Only books added to this collection itself can be taken out, not books of a collection inside it.",
                  .change, [
                     param("collection_id", collectionID, required: true),
                     param("book_ids", bookIDs, required: true),

@@ -7,8 +7,12 @@ extension UTType {
     nonisolated static let buchhalterBook = UTType(exportedAs: "local.buchhalter.book", conformingTo: .data)
 }
 
-/// What a dragged book carries: its id.
-nonisolated struct BookDragItem: Codable, Transferable {
+/// What a dragged book or collection carries: its id. One type for both, so a
+/// sidebar row needs only one drop destination.
+nonisolated struct LibraryDragItem: Codable, Transferable {
+    enum Kind: String, Codable { case book, collection }
+
+    var kind: Kind
     var id: UUID
 
     nonisolated static var transferRepresentation: some TransferRepresentation {

@@ -1,10 +1,8 @@
 import Foundation
 import SwiftData
 
-/// The current schema. It adds one optional attribute to `SchemaV3`'s
-/// `Book`: `note`, the book's own note, not tied to a reading. The migration
-/// from V3 is lightweight. A change to these types needs a `SchemaV5` and a
-/// migration stage, never an edit here.
+/// The schema before `SchemaV5`. It adds one optional attribute to
+/// `SchemaV3`'s `Book`: `note`, the book's own note, not tied to a reading.
 ///
 /// CloudKit rules hold from the start: every attribute is optional or has a
 /// default, no `.unique`, every relationship is optional with an inverse, and

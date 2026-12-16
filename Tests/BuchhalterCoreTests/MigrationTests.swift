@@ -43,4 +43,38 @@ struct MigrationTests {
         #expect((book.readings ?? []).compactMap(\.rating).sorted() == [1, 4])
         #expect(book.displayRating == 1.0)
     }
+
+    @Test func aV4StoreOpensWithEveryCollectionAtTheTopLevel() throws {
+        let folder = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString, directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let url = folder.appending(path: LibraryLocation.storeFileName)
+        do {
+            let schema = Schema(versionedSchema: SchemaV4.self)
+            let container = try ModelContainer(for: schema, configurations: [ModelConfiguration(schema: schema, url: url)])
+            let context = container.mainContext
+            let book = SchemaV4.Book()
+            book.title = "Buddenbrooks"
+            context.insert(book)
+            for (index, name) in ["Second", "First"].enumerated() {
+                let collection = SchemaV4.Collection()
+                collection.name = name
+                collection.sortIndex = Double(1 - index)
+                context.insert(collection)
+                book.collections?.append(collection)
+                let settings = SchemaV4.ListSettings()
+                settings.viewModeRaw = "grid"
+                context.insert(settings)
+                collection.settings = settings
+            }
+            try context.save()
+        }
+
+        let container = try LibraryContainer.make(at: url)
+        let library = Library(context: container.mainContext)
+        let collections = library.fetchCollections()
+        #expect(collections.map(\.name) == ["First", "Second"])
+        #expect(collections.allSatisfy { $0.parent == nil && $0.settings?.viewModeRaw == "grid" })
+        #expect(collections.allSatisfy { $0.books?.count == 1 })
+    }
 }

@@ -8,6 +8,9 @@ public enum LibraryError: LocalizedError {
     case invalidPages
     case emptyCollectionName
     case duplicateCollectionName
+    case collectionNameTaken(String, in: String)
+    case collectionNameTakenAtTopLevel(String)
+    case collectionInsideItself
     case finishBeforeStart
     case noOpenReading
     case readingAlreadyOpen
@@ -23,6 +26,11 @@ public enum LibraryError: LocalizedError {
         case .invalidRating: String(localized: "A rating is half a star to 5 stars.")
         case .emptyCollectionName: String(localized: "A collection needs a name.")
         case .duplicateCollectionName: String(localized: "A collection with this name already exists.")
+        case .collectionNameTaken(let name, let parent):
+            String(localized: "“\(parent)” already has a collection named “\(name)”.")
+        case .collectionNameTakenAtTopLevel(let name):
+            String(localized: "There is already a collection named “\(name)” at the top level.")
+        case .collectionInsideItself: String(localized: "A collection can’t go inside itself.")
         case .finishBeforeStart: String(localized: "The finish date can't be before the start date.")
         case .noOpenReading: String(localized: "This book is not being read.")
         case .readingAlreadyOpen: String(localized: "This book already has an open reading.")

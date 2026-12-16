@@ -8,6 +8,8 @@ struct NewCollectionSheet: View {
     @Environment(\.dismiss) private var dismiss
     var model: WindowModel
     var book: Book?
+    /// "New Collection Inside…": where it goes.
+    var parent: Collection? = nil
     @State private var name = ""
     @State private var error: String?
     @FocusState private var focused: Bool
@@ -44,7 +46,7 @@ struct NewCollectionSheet: View {
             if let book {
                 try library.createCollection(named: name, adding: book)
             } else {
-                try library.createCollection(named: name)
+                try library.createCollection(named: name, in: parent)
             }
             dismiss()
         } catch {

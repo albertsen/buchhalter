@@ -77,6 +77,10 @@ public struct AgentMessages: Sendable {
         String(localized: "There is no collection with the id “\(id)”.", locale: locale)
     }
 
+    public func notInCollectionItself(_ book: String, _ collection: String) -> String {
+        String(localized: "“\(book)” is in a collection inside “\(collection)”, not in “\(collection)” itself.", locale: locale)
+    }
+
     public func unknownAuthor(_ id: String) -> String {
         String(localized: "There is no author with the id “\(id)”.", locale: locale)
     }

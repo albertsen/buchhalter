@@ -208,6 +208,38 @@ struct AgentToolsTests {
         #expect(t.library.fetchCollections().map(\.name) == ["Lent out"])
     }
 
+    @Test func nestedCollections() async throws {
+        let book = try t.add("Dead Souls")
+        let top = try #require(await call("create_collection", [("name", .string("Classics"))]).value?["id"])
+        let inner = try #require(await call("create_collection", [
+            ("name", .string("Russian")), ("parent_id", top), ("book_ids", .array([id(book)])),
+        ]).value)
+        #expect(inner["path"]?.string == "Classics \u{203A} Russian")
+        let innerID = try #require(inner["id"])
+        let lists = await call("list_lists").value
+        let rows = try #require(lists?["collections"]?.array)
+        #expect(rows.map { $0["count"]?.int } == [1, 1])
+        #expect(rows.last?["parent_id"] == top)
+        let refused = await call("remove_from_collection", [("collection_id", top), ("book_ids", .array([id(book)]))])
+        #expect(refused.error == AgentMessages().notInCollectionItself("Dead Souls", "Classics"))
+        #expect(book.collections?.count == 1)
+        #expect(await call("move_collection", [("collection_id", top), ("parent_id", innerID)]).error
+            == LibraryError.collectionInsideItself.errorDescription)
+        #expect(await call("move_collection", [("collection_id", innerID)]).error != nil)
+        _ = await call("move_collection", [("collection_id", innerID), ("parent_id", .string(""))])
+        #expect(t.library.collectionTree().roots.map(\.name) == ["Classics", "Russian"])
+        _ = await call("move_collection", [("collection_id", innerID), ("parent_id", top)])
+        let deleted = await call("delete_collection", [("collection_id", top)]).value
+        #expect(deleted?["deleted_inside"]?.int == 1)
+        #expect(t.library.fetchCollections().isEmpty)
+        #expect(t.library.fetchBooks().count == 1)
+        let again = try #require(await call("create_collection", [("name", .string("Gone")), ("book_ids", .array([id(book)]))]).value?["id"])
+        #expect(await call("delete_collection", [("collection_id", again), ("books", .string("some"))]).error != nil)
+        let taken = await call("delete_collection", [("collection_id", again), ("books", .string("only_here"))]).value
+        #expect(taken?["deleted_books"]?.int == 1)
+        #expect(t.library.fetchBooks().isEmpty)
+    }
+
     @Test func sortNameSortAndOrder() async throws {
         let book = try t.add("Hundert Jahre Einsamkeit", by: ["Gabriel García Márquez"])
         let author = try #require(book.orderedAuthors.first)

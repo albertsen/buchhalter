@@ -26,9 +26,10 @@ struct BookContextMenu: View {
         }
         Divider()
         Menu("Add to Collection") {
-            ForEach(collections) { collection in
+            let tree = CollectionTree(collections)
+            ForEach(tree.flattened) { collection in
                 let isMember = (book.collections ?? []).contains { $0 === collection }
-                Toggle(collection.name, isOn: Binding(
+                Toggle(tree.pathName(of: collection), isOn: Binding(
                     get: { isMember },
                     set: { _ in model.attempt { try library?.toggle(book, in: collection) } }
                 ))
@@ -36,7 +37,8 @@ struct BookContextMenu: View {
             if !collections.isEmpty { Divider() }
             Button("New Collection…") { model.sheet = .newCollection(addingBook: book.id) }
         }
-        if let currentCollection {
+        // Not for a book that is only in a collection inside this one.
+        if let currentCollection, (book.collections ?? []).contains(where: { $0 === currentCollection }) {
             Button("Remove from \u{201C}\(currentCollection.name)\u{201D}") {
                 model.attempt { try library?.remove(book, from: currentCollection) }
             }

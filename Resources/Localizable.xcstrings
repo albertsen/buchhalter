@@ -1,66 +1,82 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "%@ (original: %@)" : {
+    "“%@” already has a collection named “%@”." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ (Original: %2$@)"
+            "value" : "„%1$@“ enthält schon eine Sammlung namens „%2$@“."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ (original: %2$@)"
+            "value" : "“%1$@” already has a collection named “%2$@”."
           }
         }
       }
     },
-    "%@ asked to slow down. Continuing in %@." : {
+    "“%@” has a value Buchhalter can’t use." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ bittet um eine Pause. Weiter in %@."
+            "value" : "„%@“ hat einen Wert, den Buchhalter nicht verwenden kann."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ asked to slow down. Continuing in %@."
+            "value" : "“%@” has a value Buchhalter can’t use."
           }
         }
       }
     },
-    "%@ couldn’t be reached." : {
+    "“%@” is in a collection inside “%@”, not in “%@” itself." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ war nicht erreichbar."
+            "value" : "„%1$@“ ist in einer Sammlung innerhalb von „%2$@“, nicht in „%3$@“ selbst."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ couldn’t be reached."
+            "value" : "“%1$@” is in a collection inside “%2$@”, not in “%3$@” itself."
           }
         }
       }
     },
-    "%@ stars" : {
+    "“%@” is missing." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ Sterne"
+            "value" : "„%@“ fehlt."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ stars"
+            "value" : "“%@” is missing."
+          }
+        }
+      }
+    },
+    "“%@” must be a date like 2026-11-23." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ muss ein Datum wie 2026-11-23 sein."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” must be a date like 2026-11-23."
           }
         }
       }
@@ -133,6 +149,70 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "%@ (original: %@)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ (Original: %2$@)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ (original: %2$@)"
+          }
+        }
+      }
+    },
+    "%@ asked to slow down. Continuing in %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ bittet um eine Pause. Weiter in %@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ asked to slow down. Continuing in %@."
+          }
+        }
+      }
+    },
+    "%@ couldn’t be reached." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ war nicht erreichbar."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ couldn’t be reached."
+          }
+        }
+      }
+    },
+    "%@ stars" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Sterne"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ stars"
           }
         }
       }
@@ -233,59 +313,39 @@
         }
       }
     },
-    "%lld books match ISBN %@. Newest first." : {
+    "%lld books · %@" : {
       "localizations" : {
         "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%#@books@ zu ISBN %2$@. Neueste zuerst."
-          },
-          "substitutions" : {
-            "books" : {
-              "argNum" : 1,
-              "formatSpecifier" : "lld",
-              "variations" : {
-                "plural" : {
-                  "one" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg Buch passt"
-                    }
-                  },
-                  "other" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg Bücher passen"
-                    }
-                  }
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Buch · %@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Bücher · %@"
                 }
               }
             }
           }
         },
         "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%#@books@ ISBN %2$@. Newest first."
-          },
-          "substitutions" : {
-            "books" : {
-              "argNum" : 1,
-              "formatSpecifier" : "lld",
-              "variations" : {
-                "plural" : {
-                  "one" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg book matches"
-                    }
-                  },
-                  "other" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg books match"
-                    }
-                  }
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld book · %@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld books · %@"
                 }
               }
             }
@@ -413,39 +473,59 @@
         }
       }
     },
-    "%lld books · %@" : {
+    "%lld books match ISBN %@. Newest first." : {
       "localizations" : {
         "de" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld Buch · %@"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld Bücher · %@"
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@books@ zu ISBN %2$@. Neueste zuerst."
+          },
+          "substitutions" : {
+            "books" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg Buch passt"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg Bücher passen"
+                    }
+                  }
                 }
               }
             }
           }
         },
         "en" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld book · %@"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld books · %@"
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@books@ ISBN %2$@. Newest first."
+          },
+          "substitutions" : {
+            "books" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg book matches"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg books match"
+                    }
+                  }
                 }
               }
             }
@@ -561,6 +641,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld of %lld · Now: %@"
+          }
+        }
+      }
+    },
+    "%lld of the books are also in other collections. Deleted books go from all your devices, with their readings. You can undo it." : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld der Bücher ist auch in anderen Sammlungen. Gelöschte Bücher verschwinden mit ihren Lektüren von allen deinen Geräten. Du kannst das widerrufen."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld der Bücher sind auch in anderen Sammlungen. Gelöschte Bücher verschwinden mit ihren Lektüren von allen deinen Geräten. Du kannst das widerrufen."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld of the books is also in other collections. Deleted books go from all your devices, with their readings. You can undo it."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld of the books are also in other collections. Deleted books go from all your devices, with their readings. You can undo it."
+                }
+              }
+            }
           }
         }
       }
@@ -733,22 +853,6 @@
         }
       }
     },
-    "A Library row." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eine Zeile der Bibliothek."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A Library row."
-          }
-        }
-      }
-    },
     "A book needs a title." : {
       "localizations" : {
         "de" : {
@@ -761,6 +865,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A book needs a title."
+          }
+        }
+      }
+    },
+    "A collection can’t go inside itself." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Sammlung kann nicht in sich selbst liegen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A collection can’t go inside itself."
           }
         }
       }
@@ -813,6 +933,22 @@
         }
       }
     },
+    "A Library row." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Zeile der Bibliothek."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Library row."
+          }
+        }
+      }
+    },
     "A new book’s status. Without it, want_to_read." : {
       "localizations" : {
         "de" : {
@@ -861,22 +997,6 @@
         }
       }
     },
-    "API Key" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "API-Schlüssel"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "API Key"
-          }
-        }
-      }
-    },
     "Abandon" : {
       "localizations" : {
         "de" : {
@@ -905,6 +1025,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abandon Reading"
+          }
+        }
+      }
+    },
+    "Abandon…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lektüre abbrechen…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abandon…"
           }
         }
       }
@@ -973,18 +1109,34 @@
         }
       }
     },
-    "Abandon…" : {
+    "abandonSheet.confirm" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lektüre abbrechen…"
+            "value" : "Lektüre abbrechen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abandon…"
+            "value" : "Abandon"
+          }
+        }
+      }
+    },
+    "abandonSheet.title" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lektüre abbrechen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abandon Reading"
           }
         }
       }
@@ -1021,6 +1173,38 @@
         }
       }
     },
+    "add a key in Settings" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schlüssel in den Einstellungen eintragen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "add a key in Settings"
+          }
+        }
+      }
+    },
+    "Add and Scan Next" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hinzufügen und nächstes scannen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add and Scan Next"
+          }
+        }
+      }
+    },
     "Add Anyway" : {
       "localizations" : {
         "de" : {
@@ -1033,6 +1217,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Add Anyway"
+          }
+        }
+      }
+    },
+    "Add author" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autor hinzufügen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add author"
           }
         }
       }
@@ -1117,38 +1317,6 @@
         }
       }
     },
-    "Add and Scan Next" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hinzufügen und nächstes scannen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add and Scan Next"
-          }
-        }
-      }
-    },
-    "Add author" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Autor hinzufügen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add author"
-          }
-        }
-      }
-    },
     "Add the book even when the library already has its ISBN." : {
       "localizations" : {
         "de" : {
@@ -1193,6 +1361,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Add to Collection"
+          }
+        }
+      }
+    },
+    "Add…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hinzufügen…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add…"
           }
         }
       }
@@ -1297,22 +1481,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Adds books to a collection."
-          }
-        }
-      }
-    },
-    "Add…" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hinzufügen…"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add…"
           }
         }
       }
@@ -1501,6 +1669,22 @@
         }
       }
     },
+    "API Key" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API-Schlüssel"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API Key"
+          }
+        }
+      }
+    },
     "Applies to “%@” only." : {
       "localizations" : {
         "de" : {
@@ -1529,6 +1713,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Arguments"
+          }
+        }
+      }
+    },
+    "asc or desc. Without it, asc." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "asc oder desc. Ohne Angabe asc."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "asc or desc. Without it, asc."
           }
         }
       }
@@ -1645,22 +1845,6 @@
         }
       }
     },
-    "Book Lookup" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Buchsuche"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Book Lookup"
-          }
-        }
-      }
-    },
     "Book data" : {
       "localizations" : {
         "de" : {
@@ -1673,6 +1857,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Book data"
+          }
+        }
+      }
+    },
+    "Book Lookup" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buchsuche"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Book Lookup"
           }
         }
       }
@@ -1805,22 +2005,6 @@
         }
       }
     },
-    "Buchhalter can't use the camera" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Buchhalter kann die Kamera nicht verwenden"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Buchhalter can't use the camera"
-          }
-        }
-      }
-    },
     "Buchhalter can’t read the file “%@”." : {
       "localizations" : {
         "de" : {
@@ -1833,6 +2017,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Buchhalter can’t read the file “%@”."
+          }
+        }
+      }
+    },
+    "Buchhalter can't use the camera" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buchhalter kann die Kamera nicht verwenden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buchhalter can't use the camera"
           }
         }
       }
@@ -1981,6 +2181,38 @@
         }
       }
     },
+    "Can't reach any book source" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Buchquelle erreichbar"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can't reach any book source"
+          }
+        }
+      }
+    },
+    "Can't reach any book source. Check the internet connection. You can still add the book by hand." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Buchquelle ist erreichbar. Prüfe die Internetverbindung. Du kannst das Buch trotzdem von Hand eintragen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can't reach any book source. Check the internet connection. You can still add the book by hand."
+          }
+        }
+      }
+    },
     "Can't reach Google Books to check the key. Check the internet connection." : {
       "localizations" : {
         "de" : {
@@ -2029,38 +2261,6 @@
         }
       }
     },
-    "Can't reach any book source" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keine Buchquelle erreichbar"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Can't reach any book source"
-          }
-        }
-      }
-    },
-    "Can't reach any book source. Check the internet connection. You can still add the book by hand." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keine Buchquelle ist erreichbar. Prüfe die Internetverbindung. Du kannst das Buch trotzdem von Hand eintragen."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Can't reach any book source. Check the internet connection. You can still add the book by hand."
-          }
-        }
-      }
-    },
     "Can't reach the Deutsche Nationalbibliothek. Check the internet connection. You can still add the book by hand." : {
       "localizations" : {
         "de" : {
@@ -2073,22 +2273,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Can't reach the Deutsche Nationalbibliothek. Check the internet connection. You can still add the book by hand."
-          }
-        }
-      }
-    },
-    "Cancel" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abbrechen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cancel"
           }
         }
       }
@@ -2109,6 +2293,22 @@
         }
       }
     },
+    "Cancel" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbrechen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        }
+      }
+    },
     "Change Cover" : {
       "localizations" : {
         "de" : {
@@ -2121,6 +2321,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Change Cover"
+          }
+        }
+      }
+    },
+    "Change…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ändern…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change…"
           }
         }
       }
@@ -2173,22 +2389,6 @@
         }
       }
     },
-    "Change…" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ändern…"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Change…"
-          }
-        }
-      }
-    },
     "Check the internet connection." : {
       "localizations" : {
         "de" : {
@@ -2217,38 +2417,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Checking…"
-          }
-        }
-      }
-    },
-    "Choose File…" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Datei auswählen…"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choose File…"
-          }
-        }
-      }
-    },
-    "Choose Photo…" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Foto auswählen…"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choose Photo…"
           }
         }
       }
@@ -2297,6 +2465,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Choose an edition"
+          }
+        }
+      }
+    },
+    "Choose File…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datei auswählen…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose File…"
+          }
+        }
+      }
+    },
+    "Choose Photo…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foto auswählen…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose Photo…"
           }
         }
       }
@@ -2429,6 +2629,22 @@
         }
       }
     },
+    "Complete and Find Cover ask the sources that are on, from top to bottom. Drag a source to change the order." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vervollständigen und Coverbild suchen fragen die eingeschalteten Quellen von oben nach unten. Zieh eine Quelle, um die Reihenfolge zu ändern."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Complete and Find Cover ask the sources that are on, from top to bottom. Drag a source to change the order."
+          }
+        }
+      }
+    },
     "Complete Books" : {
       "localizations" : {
         "de" : {
@@ -2493,18 +2709,18 @@
         }
       }
     },
-    "Complete and Find Cover ask the sources that are on, from top to bottom. Drag a source to change the order." : {
+    "Completed “%@”" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vervollständigen und Coverbild suchen fragen die eingeschalteten Quellen von oben nach unten. Zieh eine Quelle, um die Reihenfolge zu ändern."
+            "value" : "„%@“ vervollständigt"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Complete and Find Cover ask the sources that are on, from top to bottom. Drag a source to change the order."
+            "value" : "Completed “%@”"
           }
         }
       }
@@ -2549,18 +2765,18 @@
         }
       }
     },
-    "Completed “%@”" : {
+    "Completing “%@”" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "„%@“ vervollständigt"
+            "value" : "„%@“ wird vervollständigt"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Completed “%@”"
+            "value" : "Completing “%@”"
           }
         }
       }
@@ -2613,38 +2829,6 @@
         }
       }
     },
-    "Completing “%@”" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "„%@“ wird vervollständigt"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Completing “%@”"
-          }
-        }
-      }
-    },
-    "Connect Other Agents" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Andere Agenten verbinden"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connect Other Agents"
-          }
-        }
-      }
-    },
     "Connect a camera or put an iPhone near this Mac. You can also type the ISBN." : {
       "localizations" : {
         "de" : {
@@ -2673,6 +2857,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Connect an agent"
+          }
+        }
+      }
+    },
+    "Connect Other Agents" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andere Agenten verbinden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connect Other Agents"
           }
         }
       }
@@ -2837,34 +3037,18 @@
         }
       }
     },
-    "Creates a collection, optionally with books in it. Names are unique, ignoring case and accents." : {
+    "Creates a collection, optionally inside another one and with books in it. Names are unique among the collections with the same parent, ignoring case and accents." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Legt eine Sammlung an, auf Wunsch gleich mit Büchern. Namen sind eindeutig, ohne Rücksicht auf Groß- und Kleinschreibung und Akzente."
+            "value" : "Legt eine Sammlung an, auf Wunsch in einer anderen und gleich mit Büchern. Namen sind unter den Sammlungen mit derselben übergeordneten Sammlung eindeutig, ohne Rücksicht auf Groß- und Kleinschreibung und Akzente."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Creates a collection, optionally with books in it. Names are unique, ignoring case and accents."
-          }
-        }
-      }
-    },
-    "DNB: %@" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DNB: %@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DNB: %@"
+            "value" : "Creates a collection, optionally inside another one and with books in it. Names are unique among the collections with the same parent, ignoring case and accents."
           }
         }
       }
@@ -2965,6 +3149,182 @@
         }
       }
     },
+    "Delete “%@” and the %lld collections in it?" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "„%1$@“ und die %2$lld Sammlung darin löschen?"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "„%1$@“ und die %2$lld Sammlungen darin löschen?"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Delete “%1$@” and the %2$lld collection in it?"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Delete “%1$@” and the %2$lld collections in it?"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Delete “%@”?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ löschen?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete “%@”?"
+          }
+        }
+      }
+    },
+    "Delete %lld Books Only in Here" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld nur hier liegendes Buch löschen"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld nur hier liegende Bücher löschen"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Delete %lld Book Only in Here"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Delete %lld Books Only in Here"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Delete %lld Books Too" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Auch %lld Buch löschen"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Auch %lld Bücher löschen"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Delete %lld Book Too"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Delete %lld Books Too"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Delete All %lld Books" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Alle %lld Bücher löschen"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Alle %lld Bücher löschen"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Delete All %lld Books"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Delete All %lld Books"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "Delete Book" : {
       "localizations" : {
         "de" : {
@@ -3061,6 +3421,22 @@
         }
       }
     },
+    "Delete Collections" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sammlungen löschen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete Collections"
+          }
+        }
+      }
+    },
     "Delete Reading" : {
       "localizations" : {
         "de" : {
@@ -3093,18 +3469,18 @@
         }
       }
     },
-    "Delete “%@”?" : {
+    "Deleted books go from all your devices, with their readings. You can undo it." : {
       "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "„%@“ löschen?"
-          }
-        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Delete “%@”?"
+            "value" : "Deleted books go from all your devices, with their readings. You can undo it."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gelöschte Bücher verschwinden mit ihren Lektüren von allen deinen Geräten. Du kannst das widerrufen."
           }
         }
       }
@@ -3125,18 +3501,18 @@
         }
       }
     },
-    "Deletes a collection. Its books stay in the library. Buchhalter can’t undo this." : {
+    "Deletes a collection and every collection inside it. The books stay in the library unless books says otherwise. Ask the user what should happen to the books. Buchhalter can’t undo this." : {
       "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Löscht eine Sammlung. Ihre Bücher bleiben in der Bibliothek. Buchhalter kann das nicht widerrufen."
-          }
-        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deletes a collection. Its books stay in the library. Buchhalter can’t undo this."
+            "value" : "Deletes a collection and every collection inside it. The books stay in the library unless books says otherwise. Ask the user what should happen to the books. Buchhalter can’t undo this."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Löscht eine Sammlung und alle Sammlungen darin. Die Bücher bleiben in der Bibliothek, wenn books nichts anderes sagt. Frag den Nutzer, was mit den Büchern geschehen soll. Buchhalter kann das nicht widerrufen."
           }
         }
       }
@@ -3153,6 +3529,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deletes one reading of a book. Buchhalter can’t undo this."
+          }
+        }
+      }
+    },
+    "DNB: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DNB: %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DNB: %@"
           }
         }
       }
@@ -3365,18 +3757,18 @@
         }
       }
     },
-    "Enter Manually" : {
+    "editorTab.reading" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Manuell eingeben"
+            "value" : "Lektüre"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enter Manually"
+            "value" : "Reading"
           }
         }
       }
@@ -3393,6 +3785,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enter a title and author, or an ISBN"
+          }
+        }
+      }
+    },
+    "Enter Manually" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manuell eingeben"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter Manually"
           }
         }
       }
@@ -4137,6 +4545,22 @@
         }
       }
     },
+    "from %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "von %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "from %@"
+          }
+        }
+      }
+    },
     "From Google Books" : {
       "localizations" : {
         "de" : {
@@ -4185,6 +4609,22 @@
         }
       }
     },
+    "Get a Google Books Key" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Google-Books-Schlüssel bekommen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get a Google Books Key"
+          }
+        }
+      }
+    },
     "Get Book" : {
       "localizations" : {
         "de" : {
@@ -4229,22 +4669,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Get Cover"
-          }
-        }
-      }
-    },
-    "Get a Google Books Key" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Google-Books-Schlüssel bekommen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Get a Google Books Key"
           }
         }
       }
@@ -4553,6 +4977,22 @@
         }
       }
     },
+    "Hide Collections Inside" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sammlungen darin ausblenden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hide Collections Inside"
+          }
+        }
+      }
+    },
     "Hide Keyboard" : {
       "localizations" : {
         "de" : {
@@ -4633,34 +5073,82 @@
         }
       }
     },
-    "ISBN" : {
+    "iCloud" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ISBN"
+            "value" : "iCloud"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ISBN"
+            "value" : "iCloud"
           }
         }
       }
     },
-    "ISBN %@" : {
+    "iCloud is turned off for Buchhalter. The library stays on this Mac only and is not protected if the Mac is lost." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ISBN %@"
+            "value" : "iCloud ist für Buchhalter ausgeschaltet. Die Bibliothek bleibt nur auf diesem Mac und ist nicht geschützt, wenn der Mac verloren geht."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ISBN %@"
+            "value" : "iCloud is turned off for Buchhalter. The library stays on this Mac only and is not protected if the Mac is lost."
+          }
+        }
+      }
+    },
+    "iCloud Sync" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud-Synchronisierung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud Sync"
+          }
+        }
+      }
+    },
+    "iCloud sync isn't working" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud-Synchronisierung funktioniert nicht"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud sync isn't working"
+          }
+        }
+      }
+    },
+    "iCloud sync stopped: %@. Your changes are kept on this Mac. Buchhalter tries again at the next launch." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die iCloud-Synchronisierung wurde angehalten: %@. Deine Änderungen bleiben auf diesem Mac. Buchhalter versucht es beim nächsten Start erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud sync stopped: %@. Your changes are kept on this Mac. Buchhalter tries again at the next launch."
           }
         }
       }
@@ -4693,6 +5181,86 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Invalid value"
+          }
+        }
+      }
+    },
+    "ISBN" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ISBN"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ISBN"
+          }
+        }
+      }
+    },
+    "ISBN %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ISBN %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ISBN %@"
+          }
+        }
+      }
+    },
+    "keep fills only empty fields; replace takes the source’s values (never title and authors). Without it, keep." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "keep füllt nur leere Felder; replace übernimmt die Werte der Quelle (nie Titel und Autoren). Ohne Angabe keep."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "keep fills only empty fields; replace takes the source’s values (never title and authors). Without it, keep."
+          }
+        }
+      }
+    },
+    "keep leaves the books (the default); only_here deletes those in no other collection; all deletes every book the collection shows." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "keep leaves the books (the default); only_here deletes those in no other collection; all deletes every book the collection shows."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "keep lässt die Bücher (Standard); only_here löscht die, die in keiner anderen Sammlung sind; all löscht alle Bücher, die die Sammlung zeigt."
+          }
+        }
+      }
+    },
+    "Keep the Books" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep the Books"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bücher behalten"
           }
         }
       }
@@ -4825,22 +5393,6 @@
         }
       }
     },
-    "List Authors" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Autoren auflisten"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "List Authors"
-          }
-        }
-      }
-    },
     "List Author’s Books" : {
       "localizations" : {
         "de" : {
@@ -4853,6 +5405,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "List Author’s Books"
+          }
+        }
+      }
+    },
+    "List Authors" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autoren auflisten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "List Authors"
           }
         }
       }
@@ -4889,6 +5457,22 @@
         }
       }
     },
+    "list or grid." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "list oder grid."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "list or grid."
+          }
+        }
+      }
+    },
     "Lists an author’s books, oldest first." : {
       "localizations" : {
         "de" : {
@@ -4901,22 +5485,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lists an author’s books, oldest first."
-          }
-        }
-      }
-    },
-    "Lists the Library rows (Reading, Want to Read, Read, All Books, Authors) and the collections, in the sidebar’s order, with their ids and book counts." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Listet die Zeilen der Bibliothek (Lese ich, Will ich lesen, Gelesen, Alle Bücher, Autoren) und die Sammlungen in der Reihenfolge der Seitenleiste auf, mit ihren Ids und der Zahl der Bücher."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lists the Library rows (Reading, Want to Read, Read, All Books, Authors) and the collections, in the sidebar’s order, with their ids and book counts."
           }
         }
       }
@@ -4953,18 +5521,18 @@
         }
       }
     },
-    "Look Up Book" : {
+    "Lists the Library rows (Reading, Want to Read, Read, All Books, Authors) and the collections, in the sidebar’s order, with their ids and book counts." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Buch suchen"
+            "value" : "Listet die Zeilen der Bibliothek (Lese ich, Will ich lesen, Gelesen, Alle Bücher, Autoren) und die Sammlungen in der Reihenfolge der Seitenleiste auf, mit ihren Ids und der Zahl der Bücher."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Look Up Book"
+            "value" : "Lists the Library rows (Reading, Want to Read, Read, All Books, Authors) and the collections, in the sidebar’s order, with their ids and book counts."
           }
         }
       }
@@ -4981,6 +5549,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Look up"
+          }
+        }
+      }
+    },
+    "Look Up Book" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buch suchen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Look Up Book"
           }
         }
       }
@@ -5013,6 +5597,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lowest first"
+          }
+        }
+      }
+    },
+    "Manage Storage…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speicher verwalten…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manage Storage…"
+          }
+        }
+      }
+    },
+    "Matches" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Treffer"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Matches"
           }
         }
       }
@@ -5061,38 +5677,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "MCP Server enabled (%lld)"
-          }
-        }
-      }
-    },
-    "Manage Storage…" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Speicher verwalten…"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Manage Storage…"
-          }
-        }
-      }
-    },
-    "Matches" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Treffer"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Matches"
           }
         }
       }
@@ -5161,6 +5745,22 @@
         }
       }
     },
+    "Move To" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verschieben nach"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move To"
+          }
+        }
+      }
+    },
     "Move Up" : {
       "localizations" : {
         "de" : {
@@ -5177,18 +5777,18 @@
         }
       }
     },
-    "Moves a collection to a place in the sidebar." : {
+    "Moves a collection, with what is inside it, into another collection or to the top level, or to another place among its siblings. Give parent_id, position or both." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verschiebt eine Sammlung an eine Stelle in der Seitenleiste."
+            "value" : "Verschiebt eine Sammlung mitsamt Inhalt in eine andere Sammlung, auf die oberste Ebene oder an eine andere Stelle unter ihren Nachbarn. parent_id, position oder beides angeben."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Moves a collection to a place in the sidebar."
+            "value" : "Moves a collection, with what is inside it, into another collection or to the top level, or to another place among its siblings. Give parent_id, position or both."
           }
         }
       }
@@ -5253,6 +5853,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "New Collection"
+          }
+        }
+      }
+    },
+    "New Collection Inside…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neue Sammlung darin…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Collection Inside…"
           }
         }
       }
@@ -5353,22 +5969,6 @@
         }
       }
     },
-    "No book found for ISBN %@. Check the number, or enter the title and author instead." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kein Buch gefunden für ISBN %@. Prüfe die Nummer oder gib stattdessen Titel und Autor ein."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No book found for ISBN %@. Check the number, or enter the title and author instead."
-          }
-        }
-      }
-    },
     "No book found for “%@” by %@. Check the spelling, or enter the ISBN and try again." : {
       "localizations" : {
         "de" : {
@@ -5397,6 +5997,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No book found for “%@”. Try fewer words."
+          }
+        }
+      }
+    },
+    "No book found for ISBN %@. Check the number, or enter the title and author instead." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Buch gefunden für ISBN %@. Prüfe die Nummer oder gib stattdessen Titel und Autor ein."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No book found for ISBN %@. Check the number, or enter the title and author instead."
           }
         }
       }
@@ -5937,18 +6553,18 @@
         }
       }
     },
-    "OK" : {
+    "nothing was missing" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OK"
+            "value" : "nichts fehlte"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OK"
+            "value" : "nothing was missing"
           }
         }
       }
@@ -5965,6 +6581,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Off"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
           }
         }
       }
@@ -6145,22 +6777,6 @@
         }
       }
     },
-    "Opens the MCP Server settings" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Öffnet die MCP-Server-Einstellungen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Opens the MCP Server settings"
-          }
-        }
-      }
-    },
     "Opens the iCloud settings" : {
       "localizations" : {
         "de" : {
@@ -6177,6 +6793,22 @@
         }
       }
     },
+    "Opens the MCP Server settings" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnet die MCP-Server-Einstellungen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens the MCP Server settings"
+          }
+        }
+      }
+    },
     "Optional" : {
       "localizations" : {
         "de" : {
@@ -6189,6 +6821,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Optional"
+          }
+        }
+      }
+    },
+    "or drop an image here" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "oder ein Bild hierher ziehen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "or drop an image here"
+          }
+        }
+      }
+    },
+    "or press ⌘N" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "oder drücke ⌘N"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "or press ⌘N"
           }
         }
       }
@@ -6577,6 +7241,38 @@
         }
       }
     },
+    "Remove from “%@”" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus „%@“ entfernen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove from “%@”"
+          }
+        }
+      }
+    },
+    "Remove from Collection" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus Sammlung entfernen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove from Collection"
+          }
+        }
+      }
+    },
     "Remove Image" : {
       "localizations" : {
         "de" : {
@@ -6589,6 +7285,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Remove Image"
+          }
+        }
+      }
+    },
+    "Remove level" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ebene entfernen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove level"
           }
         }
       }
@@ -6621,54 +7333,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Remove Synopsis"
-          }
-        }
-      }
-    },
-    "Remove from Collection" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aus Sammlung entfernen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remove from Collection"
-          }
-        }
-      }
-    },
-    "Remove from “%@”" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aus „%@“ entfernen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remove from “%@”"
-          }
-        }
-      }
-    },
-    "Remove level" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ebene entfernen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remove level"
           }
         }
       }
@@ -6977,6 +7641,22 @@
         }
       }
     },
+    "Search again to include %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suche erneut, um %@ einzubeziehen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search again to include %@."
+          }
+        }
+      }
+    },
     "Search All Books" : {
       "localizations" : {
         "de" : {
@@ -7009,22 +7689,6 @@
         }
       }
     },
-    "Search again to include %@." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suche erneut, um %@ einzubeziehen."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Search again to include %@."
-          }
-        }
-      }
-    },
     "Search in" : {
       "localizations" : {
         "de" : {
@@ -7041,18 +7705,18 @@
         }
       }
     },
-    "Searching Google Books for ISBN %@…" : {
+    "Searches the book sources that are on. With query, all of them are asked for those words or that ISBN, and their editions come grouped by source, in the user’s order, each with matching titles first, then newest first. Otherwise they are asked in the user’s order by ISBN or by title and authors, and the first that has the book answers. Each edition has a record_id for fill_from_lookup." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Suche in Google Books nach ISBN %@…"
+            "value" : "Sucht in den eingeschalteten Buchquellen. Mit query werden alle nach diesen Wörtern oder dieser ISBN gefragt, und ihre Ausgaben kommen nach Quellen gruppiert, in der Reihenfolge des Nutzers, jeweils passende Titel zuerst, dann neueste. Sonst werden sie in der Reihenfolge des Nutzers nach ISBN oder nach Titel und Autoren gefragt, und die erste Quelle, die das Buch hat, antwortet. Jede Ausgabe hat eine record_id für fill_from_lookup."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Searching Google Books for ISBN %@…"
+            "value" : "Searches the book sources that are on. With query, all of them are asked for those words or that ISBN, and their editions come grouped by source, in the user’s order, each with matching titles first, then newest first. Otherwise they are asked in the user’s order by ISBN or by title and authors, and the first that has the book answers. Each edition has a record_id for fill_from_lookup."
           }
         }
       }
@@ -7089,18 +7753,18 @@
         }
       }
     },
-    "Searching Open Library for ISBN %@…" : {
+    "Searching Google Books for ISBN %@…" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Suche in Open Library nach ISBN %@…"
+            "value" : "Suche in Google Books nach ISBN %@…"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Searching Open Library for ISBN %@…"
+            "value" : "Searching Google Books for ISBN %@…"
           }
         }
       }
@@ -7137,18 +7801,18 @@
         }
       }
     },
-    "Searching the Deutsche Nationalbibliothek for ISBN %@…" : {
+    "Searching Open Library for ISBN %@…" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Suche in der Deutschen Nationalbibliothek nach ISBN %@…"
+            "value" : "Suche in Open Library nach ISBN %@…"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Searching the Deutsche Nationalbibliothek for ISBN %@…"
+            "value" : "Searching Open Library for ISBN %@…"
           }
         }
       }
@@ -7181,6 +7845,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Searching the Deutsche Nationalbibliothek for “%@”…"
+          }
+        }
+      }
+    },
+    "Searching the Deutsche Nationalbibliothek for ISBN %@…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suche in der Deutschen Nationalbibliothek nach ISBN %@…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Searching the Deutsche Nationalbibliothek for ISBN %@…"
           }
         }
       }
@@ -7249,22 +7929,6 @@
         }
       }
     },
-    "Set View" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ansicht festlegen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Set View"
-          }
-        }
-      }
-    },
     "Set up" : {
       "localizations" : {
         "de" : {
@@ -7277,6 +7941,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Set up"
+          }
+        }
+      }
+    },
+    "Set View" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ansicht festlegen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set View"
           }
         }
       }
@@ -7389,6 +8069,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Show Book"
+          }
+        }
+      }
+    },
+    "Show Collections Inside" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sammlungen darin einblenden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show Collections Inside"
           }
         }
       }
@@ -7570,6 +8266,22 @@
         }
       }
     },
+    "Sort and View" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sortieren und Ansicht"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sort and View"
+          }
+        }
+      }
+    },
     "Sort Books" : {
       "localizations" : {
         "de" : {
@@ -7598,22 +8310,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sort Books…"
-          }
-        }
-      }
-    },
-    "Sort and View" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sortieren und Ansicht"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sort and View"
           }
         }
       }
@@ -7698,6 +8394,22 @@
         }
       }
     },
+    "sortField.finished" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beendet"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finished"
+          }
+        }
+      }
+    },
     "Sources" : {
       "localizations" : {
         "de" : {
@@ -7778,22 +8490,6 @@
         }
       }
     },
-    "Starts Complete Books in the background: completes every book of a list, a collection or an author from the book sources that are on, one at a time, at a pace the sources allow. Only one run at a time; read its progress with get_completion." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Startet „Bücher vervollständigen“ im Hintergrund: vervollständigt jedes Buch einer Liste, einer Sammlung oder eines Autors aus den eingeschalteten Buchquellen, eins nach dem anderen, in einem Tempo, das die Quellen erlauben. Immer nur ein Lauf; den Fortschritt liest get_completion."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Starts Complete Books in the background: completes every book of a list, a collection or an author from the book sources that are on, one at a time, at a pace the sources allow. Only one run at a time; read its progress with get_completion."
-          }
-        }
-      }
-    },
     "Starts a new reading of a finished or abandoned book, from today. Earlier readings stay." : {
       "localizations" : {
         "de" : {
@@ -7806,6 +8502,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Starts a new reading of a finished or abandoned book, from today. Earlier readings stay."
+          }
+        }
+      }
+    },
+    "Starts Complete Books in the background: completes every book of a list, a collection or an author from the book sources that are on, one at a time, at a pace the sources allow. Only one run at a time; read its progress with get_completion." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Startet „Bücher vervollständigen“ im Hintergrund: vervollständigt jedes Buch einer Liste, einer Sammlung oder eines Autors aus den eingeschalteten Buchquellen, eins nach dem anderen, in einem Tempo, das die Quellen erlauben. Immer nur ein Lauf; den Fortschritt liest get_completion."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starts Complete Books in the background: completes every book of a list, a collection or an author from the book sources that are on, one at a time, at a pace the sources allow. Only one run at a time; read its progress with get_completion."
           }
         }
       }
@@ -7986,18 +8698,18 @@
         }
       }
     },
-    "Takes books out of a collection. They stay in the library." : {
+    "Takes books out of a collection. They stay in the library. Only books added to this collection itself can be taken out, not books of a collection inside it." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nimmt Bücher aus einer Sammlung. Sie bleiben in der Bibliothek."
+            "value" : "Nimmt Bücher aus einer Sammlung. Sie bleiben in der Bibliothek. Nur Bücher, die in diese Sammlung selbst gelegt wurden, lassen sich herausnehmen, nicht die einer Sammlung darin."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Takes books out of a collection. They stay in the library."
+            "value" : "Takes books out of a collection. They stay in the library. Only books added to this collection itself can be taken out, not books of a collection inside it."
           }
         }
       }
@@ -8014,22 +8726,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Text to search for."
-          }
-        }
-      }
-    },
-    "The Deutsche Nationalbibliothek has a different synopsis" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Deutsche Nationalbibliothek hat einen anderen Inhalt"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The Deutsche Nationalbibliothek has a different synopsis"
           }
         }
       }
@@ -8066,38 +8762,6 @@
         }
       }
     },
-    "The authors’ names, in order." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Namen der Autoren, in ihrer Reihenfolge."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The authors’ names, in order."
-          }
-        }
-      }
-    },
-    "The authors’ names." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Namen der Autoren."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The authors’ names."
-          }
-        }
-      }
-    },
     "The author’s id, for the author’s books." : {
       "localizations" : {
         "de" : {
@@ -8126,6 +8790,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The author’s id."
+          }
+        }
+      }
+    },
+    "The authors’ names, in order." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Namen der Autoren, in ihrer Reihenfolge."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The authors’ names, in order."
+          }
+        }
+      }
+    },
+    "The authors’ names." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Namen der Autoren."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The authors’ names."
           }
         }
       }
@@ -8162,38 +8858,6 @@
         }
       }
     },
-    "The books in it stay in your library." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Bücher darin bleiben in deiner Bibliothek."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The books in it stay in your library."
-          }
-        }
-      }
-    },
-    "The books’ ids." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Ids der Bücher."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The books’ ids."
-          }
-        }
-      }
-    },
     "The book’s id." : {
       "localizations" : {
         "de" : {
@@ -8222,6 +8886,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The book’s status. Without it, want_to_read."
+          }
+        }
+      }
+    },
+    "The books in it stay in your library." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Bücher darin bleiben in deiner Bibliothek."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The books in it stay in your library."
+          }
+        }
+      }
+    },
+    "The books stay in your library." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Bücher bleiben in deiner Bibliothek."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The books stay in your library."
+          }
+        }
+      }
+    },
+    "The books’ ids." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Ids der Bücher."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The books’ ids."
           }
         }
       }
@@ -8370,6 +9082,22 @@
         }
       }
     },
+    "The Deutsche Nationalbibliothek has a different synopsis" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Deutsche Nationalbibliothek hat einen anderen Inhalt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Deutsche Nationalbibliothek has a different synopsis"
+          }
+        }
+      }
+    },
     "The edition’s record_id." : {
       "localizations" : {
         "de" : {
@@ -8414,6 +9142,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The first upload of a large library can take a while. You can keep working, and you can quit Buchhalter: it goes on at the next launch."
+          }
+        }
+      }
+    },
+    "The id of the collection it goes inside; empty for the top level." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Id der Sammlung, in die sie kommt; leer für die oberste Ebene."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The id of the collection it goes inside; empty for the top level."
+          }
+        }
+      }
+    },
+    "The id of the collection it goes inside. Without it, the top level." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Id der Sammlung, in die sie kommt. Ohne Angabe die oberste Ebene."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The id of the collection it goes inside. Without it, the top level."
           }
         }
       }
@@ -8754,22 +9514,6 @@
         }
       }
     },
-    "The new place, from 0 for the top." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die neue Stelle, ab 0 für ganz oben."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The new place, from 0 for the top."
-          }
-        }
-      }
-    },
     "The new status." : {
       "localizations" : {
         "de" : {
@@ -8830,6 +9574,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The path of an image file on this Mac."
+          }
+        }
+      }
+    },
+    "The place among its siblings, from 0 for the first. Without it, a move to a new parent goes to the end." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Platz unter den Nachbarn, ab 0 für den ersten. Ohne Angabe kommt sie beim Wechsel der übergeordneten Sammlung ans Ende."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The place among its siblings, from 0 for the first. Without it, a move to a new parent goes to the end."
           }
         }
       }
@@ -9042,6 +9802,38 @@
         }
       }
     },
+    "then by" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "dann nach"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "then by"
+          }
+        }
+      }
+    },
+    "There is already a collection named “%@” at the top level." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf der obersten Ebene gibt es schon eine Sammlung namens „%@“."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There is already a collection named “%@” at the top level."
+          }
+        }
+      }
+    },
     "There is no author with the id “%@”." : {
       "localizations" : {
         "de" : {
@@ -9150,22 +9942,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "There is no tool “%@”."
-          }
-        }
-      }
-    },
-    "This ISBN is not valid. Check the last digit." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Diese ISBN ist ungültig. Prüfe die letzte Ziffer."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This ISBN is not valid. Check the last digit."
           }
         }
       }
@@ -9294,6 +10070,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This image can't be used."
+          }
+        }
+      }
+    },
+    "This ISBN is not valid. Check the last digit." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese ISBN ist ungültig. Prüfe die letzte Ziffer."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This ISBN is not valid. Check the last digit."
           }
         }
       }
@@ -9442,6 +10234,22 @@
         }
       }
     },
+    "Top Level" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oberste Ebene"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Top Level"
+          }
+        }
+      }
+    },
     "Torch" : {
       "localizations" : {
         "de" : {
@@ -9538,22 +10346,6 @@
         }
       }
     },
-    "Type ISBN Instead" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ISBN eingeben"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Type ISBN Instead"
-          }
-        }
-      }
-    },
     "Type a title and author, or an ISBN. Complete looks up the rest in your book sources, including the cover." : {
       "localizations" : {
         "de" : {
@@ -9598,6 +10390,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Type a title, an author, a publisher or an ISBN."
+          }
+        }
+      }
+    },
+    "Type ISBN Instead" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ISBN eingeben"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type ISBN Instead"
           }
         }
       }
@@ -9890,6 +10698,22 @@
         }
       }
     },
+    "with %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mit %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "with %@"
+          }
+        }
+      }
+    },
     "Year" : {
       "localizations" : {
         "de" : {
@@ -9934,22 +10758,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yesterday, %@"
-          }
-        }
-      }
-    },
-    "Your Library Now Syncs with iCloud" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deine Bibliothek wird jetzt mit iCloud synchronisiert"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your Library Now Syncs with iCloud"
           }
         }
       }
@@ -10002,6 +10810,22 @@
         }
       }
     },
+    "Your Library Now Syncs with iCloud" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Bibliothek wird jetzt mit iCloud synchronisiert"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your Library Now Syncs with iCloud"
+          }
+        }
+      }
+    },
     "Z to A" : {
       "localizations" : {
         "de" : {
@@ -10014,374 +10838,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Z to A"
-          }
-        }
-      }
-    },
-    "abandonSheet.confirm" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lektüre abbrechen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abandon"
-          }
-        }
-      }
-    },
-    "abandonSheet.title" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lektüre abbrechen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abandon Reading"
-          }
-        }
-      }
-    },
-    "add a key in Settings" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Schlüssel in den Einstellungen eintragen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "add a key in Settings"
-          }
-        }
-      }
-    },
-    "asc or desc. Without it, asc." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "asc oder desc. Ohne Angabe asc."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "asc or desc. Without it, asc."
-          }
-        }
-      }
-    },
-    "editorTab.reading" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lektüre"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reading"
-          }
-        }
-      }
-    },
-    "from %@" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "von %@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "from %@"
-          }
-        }
-      }
-    },
-    "iCloud" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iCloud"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iCloud"
-          }
-        }
-      }
-    },
-    "iCloud Sync" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iCloud-Synchronisierung"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iCloud Sync"
-          }
-        }
-      }
-    },
-    "iCloud is turned off for Buchhalter. The library stays on this Mac only and is not protected if the Mac is lost." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iCloud ist für Buchhalter ausgeschaltet. Die Bibliothek bleibt nur auf diesem Mac und ist nicht geschützt, wenn der Mac verloren geht."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iCloud is turned off for Buchhalter. The library stays on this Mac only and is not protected if the Mac is lost."
-          }
-        }
-      }
-    },
-    "iCloud sync isn't working" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iCloud-Synchronisierung funktioniert nicht"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iCloud sync isn't working"
-          }
-        }
-      }
-    },
-    "iCloud sync stopped: %@. Your changes are kept on this Mac. Buchhalter tries again at the next launch." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die iCloud-Synchronisierung wurde angehalten: %@. Deine Änderungen bleiben auf diesem Mac. Buchhalter versucht es beim nächsten Start erneut."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iCloud sync stopped: %@. Your changes are kept on this Mac. Buchhalter tries again at the next launch."
-          }
-        }
-      }
-    },
-    "keep fills only empty fields; replace takes the source’s values (never title and authors). Without it, keep." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "keep füllt nur leere Felder; replace übernimmt die Werte der Quelle (nie Titel und Autoren). Ohne Angabe keep."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "keep fills only empty fields; replace takes the source’s values (never title and authors). Without it, keep."
-          }
-        }
-      }
-    },
-    "list or grid." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "list oder grid."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "list or grid."
-          }
-        }
-      }
-    },
-    "nothing was missing" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "nichts fehlte"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "nothing was missing"
-          }
-        }
-      }
-    },
-    "or drop an image here" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "oder ein Bild hierher ziehen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "or drop an image here"
-          }
-        }
-      }
-    },
-    "or press ⌘N" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "oder drücke ⌘N"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "or press ⌘N"
-          }
-        }
-      }
-    },
-    "sortField.finished" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Beendet"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Finished"
-          }
-        }
-      }
-    },
-    "then by" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "dann nach"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "then by"
-          }
-        }
-      }
-    },
-    "with %@" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "mit %@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "with %@"
-          }
-        }
-      }
-    },
-    "“%@” has a value Buchhalter can’t use." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "„%@“ hat einen Wert, den Buchhalter nicht verwenden kann."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“%@” has a value Buchhalter can’t use."
-          }
-        }
-      }
-    },
-    "“%@” is missing." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "„%@“ fehlt."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“%@” is missing."
-          }
-        }
-      }
-    },
-    "“%@” must be a date like 2026-11-23." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "„%@“ muss ein Datum wie 2026-11-23 sein."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“%@” must be a date like 2026-11-23."
-          }
-        }
-      }
-    },
-    "Searches the book sources that are on. With query, all of them are asked for those words or that ISBN, and their editions come grouped by source, in the user’s order, each with matching titles first, then newest first. Otherwise they are asked in the user’s order by ISBN or by title and authors, and the first that has the book answers. Each edition has a record_id for fill_from_lookup." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sucht in den eingeschalteten Buchquellen. Mit query werden alle nach diesen Wörtern oder dieser ISBN gefragt, und ihre Ausgaben kommen nach Quellen gruppiert, in der Reihenfolge des Nutzers, jeweils passende Titel zuerst, dann neueste. Sonst werden sie in der Reihenfolge des Nutzers nach ISBN oder nach Titel und Autoren gefragt, und die erste Quelle, die das Buch hat, antwortet. Jede Ausgabe hat eine record_id für fill_from_lookup."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Searches the book sources that are on. With query, all of them are asked for those words or that ISBN, and their editions come grouped by source, in the user’s order, each with matching titles first, then newest first. Otherwise they are asked in the user’s order by ISBN or by title and authors, and the first that has the book answers. Each edition has a record_id for fill_from_lookup."
           }
         }
       }

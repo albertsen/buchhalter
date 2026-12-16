@@ -14,13 +14,14 @@ struct CollectionChips: View {
                 .font(.system(size: 13, weight: .semibold))
                 .foregroundStyle(.secondary)
             FlowLayout(spacing: 6) {
-                ForEach((book.collections ?? []).sorted { $0.sortIndex < $1.sortIndex }) { collection in
-                    Chip { Text(collection.name) }
+                let tree = CollectionTree(collections)
+                ForEach(tree.flattened.filter { item in (book.collections ?? []).contains { $0 === item } }) { collection in
+                    Chip { Text(verbatim: tree.pathName(of: collection)) }
                 }
                 Menu {
-                    ForEach(collections) { collection in
+                    ForEach(tree.flattened) { collection in
                         let isMember = (book.collections ?? []).contains { $0 === collection }
-                        Toggle(collection.name, isOn: Binding(
+                        Toggle(tree.pathName(of: collection), isOn: Binding(
                             get: { isMember },
                             set: { _ in model.attempt { try library?.toggle(book, in: collection) } }
                         ))

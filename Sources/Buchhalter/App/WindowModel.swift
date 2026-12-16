@@ -18,6 +18,8 @@ enum ActiveSheet: Identifiable, Hashable {
     case abandon(UUID)
     case editReading(book: UUID, reading: UUID)
     case newCollection(addingBook: UUID?)
+    /// "New Collection Inside…" on iPhone and iPad; the Mac names it in the sidebar.
+    case newCollectionInside(UUID)
     /// "Edit Sorted As…" on an author in Authors.
     case editSortName(UUID)
     /// The one-time sheet after the first launch of the synced version.
@@ -41,6 +43,7 @@ enum ActiveSheet: Identifiable, Hashable {
         case .abandon(let id): "abandon-\(id)"
         case .editReading(_, let reading): "editReading-\(reading)"
         case .newCollection(let id): "newCollection-\(id?.uuidString ?? "none")"
+        case .newCollectionInside(let id): "newCollectionInside-\(id)"
         case .editSortName(let id): "editSortName-\(id)"
         case .syncNotice: "syncNotice"
         case .completeBooks(let target): "completeBooks-\(target)"
@@ -77,6 +80,13 @@ enum AuthorRoute: Hashable {
     case book(UUID)
 }
 
+/// A page of a collection's navigation stack on iPhone and iPad.
+enum ListRoute: Hashable {
+    /// A collection inside the one below it in the stack.
+    case collection(UUID)
+    case book(UUID)
+}
+
 /// UI state of the one main window. It holds ids and flags only, so nothing
 /// outlives the model objects it points at.
 @Observable
@@ -89,6 +99,8 @@ final class WindowModel {
     var pendingDeleteCollectionID: UUID?
     var renamingCollectionID: UUID?
     var isCreatingCollection = false
+    /// The Mac: the collection a new one is being named inside.
+    var creatingCollectionIn: UUID?
     /// The NavigationStack path of the detail column in grid mode.
     var gridPath: [UUID] = []
     /// The NavigationStack path of Authors. Never set while `gridPath` is.

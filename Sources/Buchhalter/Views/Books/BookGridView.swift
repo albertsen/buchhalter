@@ -8,6 +8,8 @@ struct BookGridView: View {
     var books: [Book]
     var collections: [Collection]
     var currentCollection: Collection?
+    /// The rows of the collections inside this one, over its books (iOS).
+    var collectionsInside: AnyView? = nil
 
     #if os(iOS)
     /// Three covers in a row on an iPhone.
@@ -20,6 +22,14 @@ struct BookGridView: View {
 
     var body: some View {
         ScrollView {
+            if let collectionsInside {
+                VStack(alignment: .leading, spacing: 8) {
+                    heading("Collections")
+                    collectionsInside
+                    heading("Books").padding(.top, 12)
+                }
+                .padding([.horizontal, .top], margin)
+            }
             LazyVGrid(columns: columns, alignment: .leading, spacing: 24) {
                 ForEach(books, id: \.id) { book in
                     BookGridCell(book: book, isSelected: model.selectedBookID == book.id)
@@ -30,7 +40,7 @@ struct BookGridView: View {
                         .onTapGesture(count: 2) { open(book) }
                         .onTapGesture { model.selectedBookID = book.id }
                         #endif
-                        .draggable(BookDragItem(id: book.id))
+                        .draggable(LibraryDragItem(kind: .book, id: book.id))
                         .contextMenu {
                             BookContextMenu(
                                 model: model, book: book, collections: collections,
@@ -47,6 +57,13 @@ struct BookGridView: View {
         .deleteCommand {
             if let id = model.selectedBookID { model.pendingDeleteBookID = id }
         }
+    }
+
+    private func heading(_ title: LocalizedStringKey) -> some View {
+        Text(title)
+            .font(.footnote.weight(.semibold))
+            .foregroundStyle(.secondary)
+            .accessibilityAddTraits(.isHeader)
     }
 
     private func open(_ book: Book) {

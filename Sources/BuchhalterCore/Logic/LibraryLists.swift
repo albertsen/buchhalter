@@ -66,7 +66,8 @@ public enum LibraryLists {
         case .wantToRead: book.status == .wantToRead
         case .read: book.status == .finished
         case .authors: false
-        case .collection(let id): (book.collections ?? []).contains { $0.id == id }
+        // A collection holds its own books and those of everything inside it.
+        case .collection(let id): (book.collections ?? []).contains { $0.selfAndAncestorIDs.contains(id) }
         }
     }
 
@@ -92,8 +93,10 @@ public enum LibraryLists {
             case .finished: result[.read, default: 0] += 1
             case .abandoned, nil: break
             }
-            for collection in book.collections ?? [] {
-                result[.collection(collection.id), default: 0] += 1
+            // Once per collection, however many of its collections hold the book.
+            let holding = (book.collections ?? []).reduce(into: Set<UUID>()) { $0.formUnion($1.selfAndAncestorIDs) }
+            for id in holding {
+                result[.collection(id), default: 0] += 1
             }
         }
         result[.authors] = authors.count
