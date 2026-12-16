@@ -149,7 +149,10 @@ struct AgentsSettingsPane: View {
                 .fixedSize(horizontal: false, vertical: true)
             Grid(alignment: .leading, horizontalSpacing: 10, verticalSpacing: 8) {
                 setupRow("Claude Code", lines.claudeCode)
-                setupRow("Claude Desktop", lines.claudeDesktop)
+                GridRow(alignment: .firstTextBaseline) {
+                    agentName("Claude Desktop")
+                    ClaudeDesktopButton(helperPath: lines.helperPath)
+                }
                 setupRow("Codex", lines.codex)
             }
             Button("How to connect other agents…") { showsHelp = true }
@@ -161,12 +164,89 @@ struct AgentsSettingsPane: View {
 
     private func setupRow(_ name: String, _ line: String) -> some View {
         GridRow {
-            Text(verbatim: name)
-                .font(.system(size: 13))
-                .frame(width: 110, alignment: .trailing)
-                .gridColumnAlignment(.trailing)
+            agentName(name)
             AgentSetupLine(line: line)
         }
+    }
+
+    private func agentName(_ name: String) -> some View {
+        Text(verbatim: name)
+            .font(.system(size: 13))
+            .frame(width: 110, alignment: .trailing)
+            .gridColumnAlignment(.trailing)
+    }
+}
+
+/// Writes the desktop extension and opens it with Claude Desktop, which asks
+/// the user to install it.
+private struct ClaudeDesktopButton: View {
+    var helperPath: String
+    @Environment(\.locale) private var locale
+    @State private var claude = Self.findClaude()
+    @State private var failed = false
+
+    private static func findClaude() -> URL? {
+        NSWorkspace.shared.urlForApplication(withBundleIdentifier: "com.anthropic.claudefordesktop")
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Button("Add to Claude Desktop…") { add() }
+                .disabled(claude == nil)
+            // Always one of the three, so nothing moves when it changes.
+            note
+                .font(.system(size: 11))
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        // Claude Desktop may have been installed while the window was open.
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            claude = Self.findClaude()
+        }
+    }
+
+    @ViewBuilder
+    private var note: some View {
+        if claude == nil {
+            Text("Claude Desktop isn’t installed.").foregroundStyle(.secondary)
+        } else if failed {
+            Text("Claude Desktop couldn’t be opened.").foregroundStyle(Theme.errorText)
+        } else {
+            Text("Claude Desktop then asks you to install it.").foregroundStyle(.secondary)
+        }
+    }
+
+    private func add() {
+        guard let claude else { return }
+        failed = false
+        do {
+            let folder = FileManager.default.temporaryDirectory.appending(path: "ClaudeDesktop", directoryHint: .isDirectory)
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            let file = folder.appending(path: DesktopExtension.fileName)
+            let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
+            let bundle = DesktopExtension(helperPath: helperPath, appVersion: version, icon: Self.icon(), locale: locale)
+            try bundle.data.write(to: file, options: .atomic)
+            NSWorkspace.shared.open([file], withApplicationAt: claude, configuration: NSWorkspace.OpenConfiguration()) { @Sendable _, error in
+                if error != nil {
+                    Task { @MainActor in failed = true }
+                }
+            }
+        } catch {
+            failed = true
+        }
+    }
+
+    /// The app's icon as a PNG.
+    private static func icon() -> Data? {
+        let size = 256
+        guard let image = NSBitmapImageRep(
+            bitmapDataPlanes: nil, pixelsWide: size, pixelsHigh: size, bitsPerSample: 8, samplesPerPixel: 4,
+            hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0
+        ), let context = NSGraphicsContext(bitmapImageRep: image) else { return nil }
+        NSGraphicsContext.saveGraphicsState()
+        defer { NSGraphicsContext.restoreGraphicsState() }
+        NSGraphicsContext.current = context
+        NSApplication.shared.applicationIconImage.draw(in: NSRect(x: 0, y: 0, width: size, height: size))
+        return image.representation(using: .png, properties: [:])
     }
 }
 

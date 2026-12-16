@@ -26,6 +26,11 @@ public struct AgentMessages: Sendable {
         String(localized: "Buchhalter is the user’s book library on this Mac. Ids come from the list and get tools. Dates are written like 2026-11-23. Buchhalter can’t undo an agent’s changes: ask the user before you delete anything.", locale: locale)
     }
 
+    /// What Claude Desktop shows next to the extension it installs.
+    public var extensionDescription: String {
+        String(localized: "Your books in Buchhalter: find and add them, track what you read and keep your collections.", locale: locale)
+    }
+
     public func unknownTool(_ name: String) -> String {
         String(localized: "There is no tool “\(name)”.", locale: locale)
     }

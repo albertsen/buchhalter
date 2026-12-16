@@ -210,7 +210,6 @@ struct AgentSetupLinesTests {
         #expect(lines.helperPath == "/Applications/Buchhalter.app/Contents/MacOS/buchhalter-mcp")
         #expect(lines.claudeCode == "claude mcp add --scope user buchhalter -- /Applications/Buchhalter.app/Contents/MacOS/buchhalter-mcp")
         #expect(lines.codex == "codex mcp add buchhalter -- /Applications/Buchhalter.app/Contents/MacOS/buchhalter-mcp")
-        #expect(lines.claudeDesktop == #""buchhalter": { "command": "/Applications/Buchhalter.app/Contents/MacOS/buchhalter-mcp" }"#)
     }
 
     @Test func aPathWithSpacesIsQuoted() {
@@ -224,5 +223,33 @@ struct AgentSetupLinesTests {
         let now = Date.now
         let line = messages.lastChange(AgentChange(action: "Add Book", subject: "Der Zauberberg"), at: now, now: now)
         #expect(line.hasSuffix("· Add Book: “Der Zauberberg”"))
+    }
+}
+
+struct DesktopExtensionTests {
+    private let helper = "/Applications/Buchhalter.app/Contents/MacOS/buchhalter-mcp"
+
+    @Test func theManifestStartsTheRunningCopysHelper() {
+        let manifest = DesktopExtension(helperPath: helper, appVersion: "0.1").manifest
+        #expect(manifest["name"]?.string == "buchhalter")
+        #expect(manifest["version"]?.string == "0.1.0")
+        #expect(manifest["server"]?["mcp_config"]?["command"]?.string == helper)
+        #expect(manifest["icon"] == nil)
+    }
+
+    @Test func theFileIsAZipThatUnzipReads() throws {
+        let folder = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString, directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let file = folder.appending(path: DesktopExtension.fileName)
+        try DesktopExtension(helperPath: helper, appVersion: "1.2.3", icon: Data([1, 2, 3])).data.write(to: file)
+
+        let unzip = Process()
+        unzip.executableURL = URL(fileURLWithPath: "/usr/bin/unzip")
+        unzip.arguments = ["-tq", file.path]
+        unzip.standardOutput = Pipe()
+        try unzip.run()
+        unzip.waitUntilExit()
+        #expect(unzip.terminationStatus == 0)
     }
 }

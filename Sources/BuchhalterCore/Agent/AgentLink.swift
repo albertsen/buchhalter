@@ -42,12 +42,6 @@ public struct AgentSetupLines: Sendable, Equatable {
     /// For the Terminal. User scope, so every project has it, not only the current folder.
     public var claudeCode: String { "claude mcp add --scope user buchhalter -- \(shellQuoted)" }
 
-    /// The entry for `mcpServers` in Claude Desktop's `claude_desktop_config.json`.
-    public var claudeDesktop: String {
-        let command = JSONValue.string(helperPath).encodedString()
-        return "\"buchhalter\": { \"command\": \(command) }"
-    }
-
     public var codex: String { "codex mcp add buchhalter -- \(shellQuoted)" }
 
     /// The path as one shell word: plain when it is safe, else in single quotes.

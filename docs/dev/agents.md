@@ -7,7 +7,7 @@ While Buchhalter is open on the Mac, an agent (Claude Code, Claude Desktop, Code
 | Part | Where | Job |
 |---|---|---|
 | `buchhalter-mcp` | `Sources/BuchhalterMCP/`, in the bundle at `Contents/MacOS/` | The stdio MCP server the agent starts. Not sandboxed, so it can read a cover file. Signed before the bundle, whose seal covers it |
-| Core | `Sources/BuchhalterCore/Agent/` | `MCPSession` (the helper's protocol state), `AgentToolCatalog` (the tools), `AgentTools` (runs them), `AgentLink` (helper ↔ app), `AgentMessages`, `AgentEncoding` |
+| Core | `Sources/BuchhalterCore/Agent/` | `MCPSession` (the helper's protocol state), `AgentToolCatalog` (the tools), `AgentTools` (runs them), `AgentLink` (helper ↔ app), `AgentMessages`, `AgentEncoding`, `DesktopExtension` |
 | App | `Sources/Buchhalter/Mac/Agent*.swift` | `AgentServer` (listener, connections, status), `AgentConnection`, Settings → MCP Server |
 
 The app needs the `com.apple.security.network.server` entitlement to listen.
@@ -31,7 +31,7 @@ The app needs the `com.apple.security.network.server` entitlement to listen.
 
 ## Interface
 
-- Settings → MCP Server: the checkbox, the status, the number of connected agents, the last change since launch, and the lines that add the running copy's helper to Claude Code, Claude Desktop and Codex. Another copy holding the port shows as a problem with Try Again.
+- Settings → MCP Server: the checkbox, the status, the number of connected agents, the last change since launch, the lines that add the running copy's helper to Claude Code and Codex, and Add to Claude Desktop…, which writes `Buchhalter.mcpb` (`DesktopExtension`: a manifest naming that helper, and the app's icon) to the temporary folder and opens it with Claude Desktop, which asks to install it. The extension holds no copy of the helper, so it needs no update with the app; moving the app means adding it again. Another copy holding the port shows as a problem with Try Again.
 - While the server is on, the sidebar's bottom shows "MCP Server enabled (n)", which opens that tab.
 - Results and the tool list follow the app's language. The helper's own messages follow the system language, because a per-app language is stored in the sandbox container.
 

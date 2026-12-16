@@ -1349,6 +1349,22 @@
         }
       }
     },
+    "Add to Claude Desktop…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zu Claude Desktop hinzufügen…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add to Claude Desktop…"
+          }
+        }
+      }
+    },
     "Add to Collection" : {
       "localizations" : {
         "de" : {
@@ -2533,6 +2549,54 @@
         }
       }
     },
+    "Claude Desktop couldn’t be opened." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Desktop konnte nicht geöffnet werden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Desktop couldn’t be opened."
+          }
+        }
+      }
+    },
+    "Claude Desktop isn’t installed." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Desktop ist nicht installiert."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Desktop isn’t installed."
+          }
+        }
+      }
+    },
+    "Claude Desktop then asks you to install it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Desktop fragt dich dann, ob es installiert werden soll."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Desktop then asks you to install it."
+          }
+        }
+      }
+    },
     "Clear" : {
       "localizations" : {
         "de" : {
@@ -3471,16 +3535,16 @@
     },
     "Deleted books go from all your devices, with their readings. You can undo it." : {
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deleted books go from all your devices, with their readings. You can undo it."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gelöschte Bücher verschwinden mit ihren Lektüren von allen deinen Geräten. Du kannst das widerrufen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deleted books go from all your devices, with their readings. You can undo it."
           }
         }
       }
@@ -3503,16 +3567,16 @@
     },
     "Deletes a collection and every collection inside it. The books stay in the library unless books says otherwise. Ask the user what should happen to the books. Buchhalter can’t undo this." : {
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deletes a collection and every collection inside it. The books stay in the library unless books says otherwise. Ask the user what should happen to the books. Buchhalter can’t undo this."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Löscht eine Sammlung und alle Sammlungen darin. Die Bücher bleiben in der Bibliothek, wenn books nichts anderes sagt. Frag den Nutzer, was mit den Büchern geschehen soll. Buchhalter kann das nicht widerrufen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deletes a collection and every collection inside it. The books stay in the library unless books says otherwise. Ask the user what should happen to the books. Buchhalter can’t undo this."
           }
         }
       }
@@ -5219,32 +5283,32 @@
     },
     "keep leaves the books (the default); only_here deletes those in no other collection; all deletes every book the collection shows." : {
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "keep leaves the books (the default); only_here deletes those in no other collection; all deletes every book the collection shows."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "keep lässt die Bücher (Standard); only_here löscht die, die in keiner anderen Sammlung sind; all löscht alle Bücher, die die Sammlung zeigt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "keep leaves the books (the default); only_here deletes those in no other collection; all deletes every book the collection shows."
           }
         }
       }
     },
     "Keep the Books" : {
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keep the Books"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bücher behalten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep the Books"
           }
         }
       }
@@ -10726,6 +10790,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yesterday, %@"
+          }
+        }
+      }
+    },
+    "Your books in Buchhalter: find and add them, track what you read and keep your collections." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Bücher in Buchhalter: finden und anlegen, Lektüren festhalten und Sammlungen pflegen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your books in Buchhalter: find and add them, track what you read and keep your collections."
           }
         }
       }
