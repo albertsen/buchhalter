@@ -92,7 +92,7 @@ struct ScanSheet: View {
                 .padding(.horizontal, 24)
             if case .duplicate(let entry, _) = session.state { duplicateBanner(entry) }
             if !isFilling {
-                Text("Tip: an iPhone near this Mac can be the camera (Continuity Camera). A USB barcode scanner works too: scan into the ISBN field of Add Book.")
+                Text("Tip: an iPhone near this Mac can be the camera (Continuity Camera). A USB barcode scanner works too: scan into the search field of Add Book.")
                     .font(.system(size: 11))
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)

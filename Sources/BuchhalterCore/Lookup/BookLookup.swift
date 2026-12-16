@@ -103,6 +103,42 @@ public struct BookLookup: Sendable {
         return .none
     }
 
+    /// The book search: asks every service at once and gives all their
+    /// editions, grouped by source in the services' order, each group with the
+    /// titles that match the words first, then newest first. Nothing is merged, so an edition that two sources have is listed
+    /// once for each.
+    ///
+    /// - Throws: `LookupError.noSourceReached` when every service failed, and
+    ///   `CancellationError`.
+    @concurrent
+    public func search(_ query: LookupQuery) async throws -> BookSearchResults {
+        let answers = await withTaskGroup(of: (Int, [LookupRecord]?).self) { group in
+            for (index, service) in services.enumerated() {
+                group.addTask {
+                    await emit(.asking(service.source), { _ in })
+                    do {
+                        let response = try await service.search(query)
+                        await emit(.answered(service.source), { _ in })
+                        return (index, LookupMatching.matches(response.records, for: query))
+                    } catch let error as LookupError {
+                        await emit(.failed(service.source, error), { _ in })
+                        return (index, nil)
+                    } catch {
+                        return (index, nil)
+                    }
+                }
+            }
+            var answers = [[LookupRecord]?](repeating: nil, count: services.count)
+            for await (index, records) in group { answers[index] = records }
+            return answers
+        }
+        try Task.checkCancellation()
+        let failed = zip(sources, answers).compactMap { source, records in records == nil ? source : nil }
+        if !services.isEmpty, failed.count == services.count { throw LookupError.noSourceReached(sources) }
+        let records = answers.compactMap { $0 }.flatMap { LookupMatching.ordered($0, searching: query) }
+        return BookSearchResults(records: records, failed: failed, asked: sources, query: query)
+    }
+
     /// The large cover of a record, downscaled like any stored cover. Nil on
     /// any failure; a missing cover is normal.
     @concurrent
@@ -237,6 +273,70 @@ public struct BookLookup: Sendable {
     private func coverData(for record: LookupRecord, _ reference: CoverReference, _ size: CoverSize) async -> Data? {
         guard let service = services.first(where: { $0.source == record.source }) else { return nil }
         return await service.coverData(for: reference, size: size)
+    }
+}
+
+/// How the book search lists what it found.
+public enum BookSearchOrder: String, Sendable, CaseIterable {
+    /// One section per source.
+    case source
+    /// One list of all sources.
+    case newest
+}
+
+/// What the book search found.
+public struct BookSearchResults: Equatable, Sendable {
+    /// One source's editions.
+    public struct SourceGroup: Identifiable, Equatable, Sendable {
+        public var source: LookupSource
+        public var records: [LookupRecord]
+        public var id: LookupSource { source }
+    }
+
+    /// Every source's editions, one source after the other.
+    public var records: [LookupRecord]
+    /// The sources that could not be asked, in the order they were chosen.
+    public var failed: [LookupSource]
+    /// Every source the search asked.
+    public var asked: [LookupSource]
+    /// What was searched, for the order of the mixed list.
+    public var query: LookupQuery?
+
+    public init(
+        records: [LookupRecord], failed: [LookupSource] = [], asked: [LookupSource] = [], query: LookupQuery? = nil
+    ) {
+        self.records = records
+        self.failed = failed
+        self.asked = asked
+        self.query = query
+    }
+
+    /// What the list shows: the checked sources' results, in the chosen order.
+    /// Unchecking a source only hides it, so checking it again needs no search.
+    public func shown(_ chosen: Set<LookupSource>, order: BookSearchOrder) -> BookSearchResults {
+        var shown = self
+        shown.records = records.filter { chosen.contains($0.source) }
+        // Stable, so the sources keep their order within a year.
+        if order == .newest { shown.records = LookupMatching.ordered(shown.records, searching: query) }
+        shown.failed = failed.filter(chosen.contains)
+        return shown
+    }
+
+    /// The checked sources the search didn't ask, checked only afterwards.
+    public func unsearched(_ chosen: [LookupSource]) -> [LookupSource] {
+        chosen.filter { !asked.contains($0) }
+    }
+
+    /// The records by source, for the list's sections. A source that found
+    /// nothing has none.
+    public var groups: [SourceGroup] {
+        records.reduce(into: []) { groups, record in
+            if groups.last?.source == record.source {
+                groups[groups.count - 1].records.append(record)
+            } else {
+                groups.append(SourceGroup(source: record.source, records: [record]))
+            }
+        }
     }
 }
 

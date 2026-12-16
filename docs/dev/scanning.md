@@ -1,6 +1,6 @@
 # Barcode scanning
 
-Add a book by holding the EAN-13 barcode on its back, its ISBN-13, up to a camera: the Mac's camera (or an iPhone as Continuity Camera), or the back camera of the iPhone and iPad. A USB or Bluetooth scanner types into the ISBN field like a keyboard. Overview: [architecture.md](architecture.md).
+Add a book by holding the EAN-13 barcode on its back, its ISBN-13, up to a camera: the Mac's camera (or an iPhone as Continuity Camera), or the back camera of the iPhone and iPad. A USB or Bluetooth scanner types like a keyboard into the book search's field, which its Return runs, or into the ISBN field. Overview: [architecture.md](architecture.md).
 
 ## Reading
 

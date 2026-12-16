@@ -193,8 +193,9 @@ public struct AgentToolCatalog: Sendable {
                  ]),
 
             // Lookup and covers
-            tool("look_up_book", "Look Up Book", "Searches the book sources that are on, in the user’s order, by ISBN or by title and authors. Gives the matching editions of the first source that has the book, each with a record_id for fill_from_lookup.",
+            tool("look_up_book", "Look Up Book", "Searches the book sources that are on. With query, all of them are asked for those words or that ISBN, and their editions come grouped by source, in the user’s order, each with matching titles first, then newest first. Otherwise they are asked in the user’s order by ISBN or by title and authors, and the first that has the book answers. Each edition has a record_id for fill_from_lookup.",
                  .read, [
+                    param("query", string("Any words (title, author, publisher) or an ISBN. When given, the other arguments are not used.")),
                     param("isbn", string("An ISBN-10 or ISBN-13.")),
                     param("title", string("The title, with authors.")),
                     param("authors", stringArray("The authors’ names.")),

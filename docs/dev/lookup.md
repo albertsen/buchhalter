@@ -1,6 +1,6 @@
 # Book lookup
 
-Complete in Add and Edit Book pulls a book's data, cover and synopsis, by a valid ISBN or by title and author. Find Cover fetches only a cover, Find Synopsis only a synopsis. Overview: [architecture.md](architecture.md).
+Complete in Add and Edit Book pulls a book's data, cover and synopsis, by a valid ISBN or by title and author. Find Cover fetches only a cover, Find Synopsis only a synopsis. Adding a book starts with a book search over the same sources. Overview: [architecture.md](architecture.md).
 
 ## Sources
 
@@ -22,6 +22,16 @@ Complete in Add and Edit Book pulls a book's data, cover and synopsis, by a vali
 **Merge rule:** an empty field is filled, an equal one stays, a different one keeps the user's value and is offered ("DNB: 2009 · Use"). A typed title is only offered. Status, dates, rating, notes and collections are never touched. The highlights, notes and Undo are derived from `LookupResult` and the current draft, not stored per field.
 
 Several matches open `EditionPickerSheet`. A book added after a lookup has origin `lookup` and the record id in its origin note. Covers are downloaded once into the book, so the library works offline and syncs with them. The Mac app has `com.apple.security.network.client`.
+
+## Book search
+
+Every way of adding a book by hand opens `BookSearchSheet`; barcode scanning and "type the ISBN" (`ActiveSheet.addBookTypingISBN`) go to the editor as before.
+
+- **Query:** `LookupQuery.search(_:)` turns the one field into `.isbn` (any valid ISBN-10 or ISBN-13, also after "ISBN") or `.text`. DNB: `woe=<word> and … and mat=books sortby jhr/sort.descending` (`woe` is the all-words index; the words are cleaned of CQL syntax; no default order is documented). Google Books: the words joined by `+`, so `inauthor:` and quotes work. Open Library: `q=<text>`, which gives one edition per work.
+- **Sources:** the checkboxes start with the active sources, then keep the last choice (`searchSources` in UserDefaults, `LookupSourceList.searchSelection`). `BookSources.lookup(for:)` builds the `BookLookup`, also for a source that is off in Settings.
+- **Results:** `BookLookup.search` asks all sources at once and returns `BookSearchResults`: every source's records, source by source in the user's order; within one, titles with the searched words first, then newest (`LookupMatching.ordered(_:searching:)`, for both sort orders) (`groups` are the list's sections), the sources asked and those that failed. `shown(_:order:)` filters by the checkboxes and, for Newest first (`searchOrder`), mixes the sources by year; no new search. Nothing is merged across sources, so a row is one source's data and cover. It throws `noSourceReached` when all failed. `BookSearchModel` holds the state and the thumbnails.
+- **Taking one:** the editor opens over the search with a `PickedEdition`; `LookupModel.take` fetches cover and synopsis and merges into a blank draft, so the banner, highlights, Undo and origin `lookup` are Complete's. An edition without a language stays without one; the usual language of the library is not filled in. Stop fills in the edition without cover and synopsis. Cancel returns to the results.
+- **Agents:** `look_up_book` with `query` runs the same search.
 
 ## Synopsis
 
@@ -60,7 +70,7 @@ Offered over a book without a cover (on hover on the Mac, on a tap on iOS), in t
 - **Checking a key:** Save Key runs one search (`isbn:9781804993750`, `maxResults=1`) before saving. Works (also when the quota is used up or busy): saved, Google Books on. Rejected: nothing saved. Unreachable: Save Anyway saves it unchecked.
 - **Records:** printed books only (`printType` `BOOK`, not `isEbook`). A role in brackets is cut from authors, "pt-BR" gives "pt", 0 pages means none. The record id is "googlebooks:<volume id>".
 - **Covers:** large means the content URL with `zoom=3`, then `zoom=2`, then the single-volume request's largest link. Google answers a volume without a scan with grey placeholders; `GoogleBooksCover.isPlaceholder` recognizes them by pixel size and byte count (recorded in `googlebooks-placeholder*.png`).
-- **Branding:** the edition picker shows "powered by Google" (`PoweredByGoogleMark`) and a `Google Books` link on every Google row. Lists are never truncated, because `totalItems` is an estimate (`LookupSource.maximumListedRecords`).
+- **Branding:** the book search sorts Google's results by year, and Newest first mixes them with the other sources', against Google's rule not to reorder or intermix its results (user's choice). The search and the edition picker show "powered by Google" (`PoweredByGoogleMark`) and a `Google Books` link on every Google row. Lists are never truncated, because `totalItems` is an estimate (`LookupSource.maximumListedRecords`).
 
 ## Decisions
 

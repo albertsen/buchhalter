@@ -494,6 +494,9 @@ public final class AgentTools {
 
     private func lookUpBook(_ arguments: Arguments) async throws -> Outcome {
         let lookup = try activeLookup()
+        if let text = try arguments.string("query"), let query = LookupQuery.search(text) {
+            return try await searchBooks(query, lookup: lookup)
+        }
         var draft = BookDraft()
         draft.isbnText = try arguments.string("isbn") ?? ""
         switch ISBN.parse(draft.isbnText) {
@@ -515,6 +518,18 @@ public final class AgentTools {
         return .read(.fields([
             ("source", .string(found[0].source.displayName)), ("total", .integer(total)),
             ("editions", .array(found.map(encoding.record))),
+        ]))
+    }
+
+    /// `look_up_book` with `query`: what the window's book search does.
+    private func searchBooks(_ query: LookupQuery, lookup: BookLookup) async throws -> Outcome {
+        let results = try await lookup.search(query)
+        guard !results.records.isEmpty else { return .message(lookupMessages.noMatch(query)) }
+        for record in results.records { remember(record) }
+        return .read(.fields([
+            ("total", .integer(results.records.count)),
+            ("unreachable", .array(results.failed.map { .string($0.displayName) })),
+            ("editions", .array(results.records.map(encoding.record))),
         ]))
     }
 

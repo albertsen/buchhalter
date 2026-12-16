@@ -11,8 +11,11 @@ public enum LookupMatching {
     ///   typed title and one typed author is one of the record's authors.
     ///   Comparison is case- and diacritic-insensitive.
     /// - ISBN: records that carry the ISBN, deduplicated by it, first kept.
+    /// - Words: every record. The source searched fields the app doesn't see.
     public static func matches(_ records: [LookupRecord], for query: LookupQuery) -> [LookupRecord] {
         switch query {
+        case .text:
+            return records
         case .isbn(let isbn, _):
             guard let first = records.first(where: { $0.isbn13s.contains(isbn.isbn13) }) else { return [] }
             return [first]
@@ -47,6 +50,31 @@ public enum LookupMatching {
             default: return a.offset < b.offset
             }
         }.map(\.element)
+    }
+
+    /// The book search's order: editions whose title has the searched words
+    /// first, then the rest, each newest first. By year alone, any newer book
+    /// that merely mentions the words would come before the one looked for.
+    /// Every word must be in the title or an author's name, at least one of
+    /// them in the title, so "exit party mandel" still finds "Exit Party".
+    static func ordered(_ records: [LookupRecord], searching query: LookupQuery?) -> [LookupRecord] {
+        let newest = ordered(records, preferredLanguage: nil)
+        guard case .text(let text)? = query else { return newest }
+        // Google's "inauthor:" and the like are not words to look for.
+        let words = words(in: text.replacingOccurrences(
+            of: "\\bin(title|author|publisher):", with: "", options: [.regularExpression, .caseInsensitive]
+        ))
+        func isNamed(_ record: LookupRecord) -> Bool {
+            let title = self.words(in: record.title)
+            let authors = record.authors.reduce(into: Set<String>()) { $0.formUnion(self.words(in: $1.name)) }
+            return !words.isDisjoint(with: title) && words.isSubset(of: title.union(authors))
+        }
+        return newest.filter(isNamed) + newest.filter { !isNamed($0) }
+    }
+
+    /// Whole words, without case and accents.
+    private static func words(in text: String) -> Set<String> {
+        Set(TextFolding.fold(text).split { !$0.isLetter && !$0.isNumber }.map(String.init))
     }
 
     // MARK: Author headings

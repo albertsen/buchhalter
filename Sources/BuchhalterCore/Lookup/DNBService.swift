@@ -19,7 +19,8 @@ public struct DNBService: BookLookupService {
     // MARK: URL
 
     /// Title and author: `tit=<word> and tit=<word> and per=<surname> and mat=books`.
-    /// ISBN: `num=<isbn13>`. The query value is percent-encoded with `=` and
+    /// ISBN: `num=<isbn13>`. Words: `woe=<word> and … and mat=books`, newest
+    /// first, since the DNB documents no default order. The query value is percent-encoded with `=` and
     /// `+` escaped, because the query itself contains them.
     static func url(for query: LookupQuery) -> URL {
         let cql: String
@@ -35,6 +36,10 @@ public struct DNBService: BookLookupService {
             }
             clauses.append("mat=books")
             cql = clauses.joined(separator: " and ")
+            limit = maximumRecords
+        case .text(let text):
+            let clauses = words(in: text).map { "woe=\($0)" } + ["mat=books"]
+            cql = clauses.joined(separator: " and ") + " sortby jhr/sort.descending"
             limit = maximumRecords
         }
         var components = URLComponents()
@@ -77,6 +82,10 @@ public struct DNBService: BookLookupService {
 
     @concurrent
     public func search(_ query: LookupQuery) async throws -> LookupResponse {
+        // Only punctuation or CQL operators: there is nothing to ask.
+        if case .text(let text) = query, Self.words(in: text).isEmpty {
+            return LookupResponse(records: [], totalCount: 0)
+        }
         let response: HTTPResponse
         do {
             response = try await client.fetch(Self.url(for: query), timeout: Self.searchTimeout)

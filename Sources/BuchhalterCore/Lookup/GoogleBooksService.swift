@@ -39,7 +39,8 @@ public struct GoogleBooksService: BookLookupService {
     /// ISBN: `q=isbn:<isbn13>`. Title and author: `intitle:<word>` for each
     /// word of the title and `inauthor:<word>` for each word of the first
     /// author's surname, joined with `+`. Every value is percent-encoded
-    /// (ASCII only), so a `+` in the user's text cannot split a term.
+    /// (ASCII only), so a `+` in the user's text cannot split a term. Words
+    /// are sent as typed, so `inauthor:` and quotes keep their meaning.
     static func url(for query: LookupQuery, maxResults: Int = maximumRecords) -> URL {
         let terms: [String]
         switch query {
@@ -51,6 +52,8 @@ public struct GoogleBooksService: BookLookupService {
                 list += DNBService.words(in: DNBService.surname(of: first)).map { "inauthor:\(encode($0))" }
             }
             terms = list
+        case .text(let text):
+            terms = text.split(whereSeparator: \.isWhitespace).map { encode(String($0)) }
         }
         return volumesURL(path: "", query: [
             "q=\(terms.joined(separator: "+"))", "printType=books", "maxResults=\(maxResults)",

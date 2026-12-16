@@ -26,11 +26,29 @@ public enum LookupSource: String, CaseIterable, Sendable {
     }
 }
 
-/// What Complete searches for, built from the sheet's draft.
+/// What a source is asked for: what Complete builds from the sheet's draft, or
+/// what the user typed into the book search.
 public enum LookupQuery: Equatable, Sendable {
     /// `display` is the user's own text, for the status line and the hints.
     case isbn(ISBN, display: String)
     case titleAuthor(title: String, authors: [AuthorDraft])
+    /// Any words, looked for in every field a source searches.
+    case text(String)
+
+    /// The book search's one field: a valid ISBN in any notation, also after
+    /// "ISBN" or "ISBN-13:", is searched as one; anything else as words. Nil
+    /// for an empty field.
+    public static func search(_ input: String) -> LookupQuery? {
+        let text = input.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+        guard !text.isEmpty else { return nil }
+        let number = text.replacingOccurrences(
+            of: "^isbn(-1[03])? ?:?", with: "", options: [.regularExpression, .caseInsensitive]
+        )
+        if case .valid(let isbn) = ISBN.parse(number) {
+            return .isbn(isbn, display: number.trimmingCharacters(in: .whitespaces))
+        }
+        return .text(text)
+    }
 
     /// A valid ISBN wins. Otherwise a title and at least one author give a
     /// title-and-author search, counting the author text not yet turned into a

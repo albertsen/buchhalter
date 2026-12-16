@@ -73,6 +73,14 @@ struct MARCParsingTests {
         #expect(mapped.allSatisfy { !$0.title.contains("\u{98}") && !$0.title.contains("\u{9C}") })
     }
 
+    @Test func aWordSearchAnswerGivesEditions() throws {
+        // `woe=ishiguro and woe=remains and mat=books sortby jhr/sort.descending`.
+        let mapped = try parse("dnb-text-ishiguro.xml").records.compactMap(DNBRecordMapper.record(from:))
+        #expect(!mapped.isEmpty)
+        #expect(mapped.allSatisfy { !$0.title.isEmpty })
+        #expect(mapped.compactMap(\.year) == mapped.compactMap(\.year).sorted(by: >))
+    }
+
     @Test func noMatchFixtureHasNoRecords() throws {
         let result = try parse("dnb-no-match.xml")
         #expect(result.records.isEmpty)

@@ -488,16 +488,16 @@ struct RootView: View {
     private func sheetContent(_ sheet: ActiveSheet) -> some View {
         switch sheet {
         case .addBook:
-            BookEditorSheet(
-                model: model, editing: nil, books: books, collections: collections,
+            BookSearchSheet(
+                model: model, books: books, collections: collections,
                 onAdded: { id in reveal(id) }, onShowBook: { id in reveal(id) }
             )
             .environment(\.library, library)
         case .addBookByAuthor(let authorID):
-            BookEditorSheet(
-                model: model, editing: nil, books: books, collections: collections,
-                onAdded: { id in reveal(id) }, onShowBook: { id in reveal(id) },
-                initialAuthor: library.author(withID: authorID).map { library.suggestedAuthor(for: $0.name) }
+            BookSearchSheet(
+                model: model, books: books, collections: collections,
+                initialAuthor: library.author(withID: authorID).map { library.suggestedAuthor(for: $0.name) },
+                onAdded: { id in reveal(id) }, onShowBook: { id in reveal(id) }
             )
             .environment(\.library, library)
         case .addBookTypingISBN:

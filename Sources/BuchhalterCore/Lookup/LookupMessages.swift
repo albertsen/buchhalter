@@ -30,6 +30,12 @@ public struct LookupMessages: Sendable {
             return String(localized: "Searching Google Books for “\(title)” by \(names(authors))…", locale: locale)
         case let (.isbn(_, display), .googleBooks):
             return String(localized: "Searching Google Books for ISBN \(display)…", locale: locale)
+        case let (.text(text), .dnb):
+            return String(localized: "Searching the Deutsche Nationalbibliothek for “\(text)”…", locale: locale)
+        case let (.text(text), .openLibrary):
+            return String(localized: "Searching Open Library for “\(text)”…", locale: locale)
+        case let (.text(text), .googleBooks):
+            return String(localized: "Searching Google Books for “\(text)”…", locale: locale)
         }
     }
 
@@ -41,6 +47,8 @@ public struct LookupMessages: Sendable {
             String(localized: "No book found for “\(title)” by \(names(authors)). Check the spelling, or enter the ISBN and try again.", locale: locale)
         case let .isbn(_, display):
             String(localized: "No book found for ISBN \(display). Check the number, or enter the title and author instead.", locale: locale)
+        case let .text(text):
+            String(localized: "No book found for “\(text)”. Try fewer words.", locale: locale)
         }
     }
 
@@ -142,6 +150,8 @@ public struct LookupMessages: Sendable {
             String(localized: "\(count) books match “\(title)” by \(names(authors)). Newest first.", locale: locale)
         case let .isbn(_, display):
             String(localized: "\(count) books match ISBN \(display). Newest first.", locale: locale)
+        case let .text(text):
+            String(localized: "\(count) books match “\(text)”. Newest first.", locale: locale)
         }
     }
 

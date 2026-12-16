@@ -149,6 +149,32 @@ public struct BookFormatting: Sendable {
         return parts.joined(separator: " · ")
     }
 
+    // MARK: Book search
+
+    /// "Heyne · 2021 · ISBN 978-3-453-42157-5".
+    public func searchPublication(_ record: LookupRecord) -> String {
+        var parts: [String] = []
+        if let publisher = record.publisher, !publisher.isEmpty { parts.append(publisher) }
+        if let value = record.year { parts.append(year(value)) }
+        if let display = record.isbnDisplay ?? record.isbn13s.first, !display.isEmpty {
+            let isbn = ISBN.formatted(display)
+            parts.append(String(localized: "ISBN \(isbn)", locale: locale))
+        }
+        return parts.joined(separator: " · ")
+    }
+
+    /// "German · Original: English" for a translation whose original language
+    /// the source knows, else the edition's language alone.
+    public func searchLanguages(_ record: LookupRecord) -> String {
+        var parts: [String] = []
+        if let code = record.language { parts.append(languageName(code)) }
+        if let code = record.originalLanguage {
+            let original = languageName(code)
+            parts.append(String(localized: "Original: \(original)", locale: locale))
+        }
+        return parts.joined(separator: " · ")
+    }
+
     /// The row's status line: "Started 3 Oct 2026", "Finished 2 Mar 2019", "Abandoned 5 Nov 2026".
     public func statusLine(_ reading: Reading) -> String? {
         let status = ReadingStatus(raw: reading.statusRaw)

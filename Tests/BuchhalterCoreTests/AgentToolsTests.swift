@@ -256,6 +256,18 @@ struct AgentToolsTests {
         #expect(await call("look_up_book", [("isbn", .string("9783596294312"))]).error == AgentMessages().noSourceOn)
     }
 
+    @Test func aWordSearchGivesEditionsToFillFrom() async throws {
+        let service = FakeLookupService(.dnb, records: [
+            LookupRecord(id: "dnb:7", source: .dnb, title: "Stoner", year: 2013),
+        ])
+        let runner = tools(with: [service])
+        let found = try #require(await call("look_up_book", [("query", .string("stoner williams"))], on: runner).value)
+        #expect(found["editions"]?.array?.first?["record_id"]?.string == "dnb:7")
+        let added = await call("fill_from_lookup", [("record_id", .string("dnb:7"))], on: runner)
+        #expect(added.error == nil)
+        #expect(t.library.fetchBooks().first?.title == "Stoner")
+    }
+
     @Test func coversFromDataAndFromTheWeb() async throws {
         let book = try t.add("Stoner")
         let png = try makePNG()

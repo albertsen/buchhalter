@@ -26,6 +26,12 @@ struct PreparedDraft {
     var result: LookupResult?
 }
 
+/// An edition picked in the book search, and the lookup that found it.
+struct PickedEdition {
+    var record: LookupRecord
+    var lookup: BookLookup
+}
+
 /// Add Book and Edit Book: one sheet, one `BookDraft`, validated while the
 /// user types. The store applies the draft in one undo step.
 struct BookEditorSheet: View {
@@ -47,7 +53,8 @@ struct BookEditorSheet: View {
     var focusISBN: Bool
     /// Starts Complete at once (Choose… in Complete Books), so the edition picker shows.
     var completesOnAppear = false
-
+    /// Add Book from the book search: filled with this edition when it appears.
+    var picked: PickedEdition?
     @State private var draft: BookDraft
     @State private var pendingAuthor = ""
     @State private var duplicates: DuplicateIndex
@@ -67,9 +74,11 @@ struct BookEditorSheet: View {
         model: WindowModel, editing: Book?, books: [Book], collections: [Collection],
         onAdded: @escaping (UUID) -> Void, onShowBook: @escaping (UUID) -> Void,
         scan: ScanEditorConfig? = nil, focusISBN: Bool = false, initialTab: EditorTab = .book,
-        initialAuthor: AuthorDraft? = nil, completesOnAppear: Bool = false
+        initialAuthor: AuthorDraft? = nil, completesOnAppear: Bool = false,
+        picked: PickedEdition? = nil, initialISBN: String? = nil
     ) {
         self.completesOnAppear = completesOnAppear
+        self.picked = picked
         _tab = State(initialValue: initialTab)
         self.model = model
         self.editing = editing
@@ -83,7 +92,11 @@ struct BookEditorSheet: View {
         } else {
             var fresh = BookDraft()
             fresh.language = LanguageOptions.defaultLanguage(books: books)
-            if let scan, let prepared = scan.prepared {
+            if picked != nil {
+                // The edition's language and authors must not meet a preset value;
+                // without a language of its own it gets none, not a guess.
+                fresh.language = nil
+            } else if let scan, let prepared = scan.prepared {
                 fresh = prepared.draft
                 _scannedISBN = State(initialValue: fresh.isbnText)
                 _didAutoComplete = State(initialValue: true)
@@ -96,9 +109,10 @@ struct BookEditorSheet: View {
                 // get the status and collections chosen for the one before.
                 if scan.inARow { scan.round.apply(to: &fresh) }
                 _scannedISBN = State(initialValue: fresh.isbnText)
-            } else if let initialAuthor {
-                // Add Book from an author's books.
-                fresh.authors = [initialAuthor]
+            } else {
+                // Add Book from an author's books, or Enter Manually with an ISBN.
+                if let initialAuthor { fresh.authors = [initialAuthor] }
+                if let initialISBN { fresh.isbnText = initialISBN }
             }
             _draft = State(initialValue: fresh)
         }
@@ -321,6 +335,10 @@ struct BookEditorSheet: View {
         .onAppear {
             if focusISBN { isbnFocused = true }
             // A scanned ISBN is looked up at once.
+            if let picked, let library, !didAutoComplete {
+                didAutoComplete = true
+                lookup.take(picked.record, draft: $draft, using: picked.lookup, library: library)
+            }
             if (scan != nil || completesOnAppear), !didAutoComplete {
                 didAutoComplete = true
                 if sources.hasActiveSource { complete() }

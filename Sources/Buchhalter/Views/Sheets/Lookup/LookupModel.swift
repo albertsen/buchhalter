@@ -28,6 +28,9 @@ final class LookupModel {
 
     private var task: Task<Void, Never>?
     private var generation = UUID()
+    /// Set while a picked edition's cover and synopsis load: Stop still fills
+    /// the sheet with the edition, without them.
+    private var fillPicked: (() -> Void)?
 
     var isRunning: Bool {
         if case .running = phase { true } else { false }
@@ -60,7 +63,7 @@ final class LookupModel {
                     phase = .idle
                     editions = list
                 case .single(let record):
-                    await fill(from: record, draft: draft, using: lookup, library: library, generation: generation)
+                    await fill(from: record, queries: [query], draft: draft, using: lookup, library: library, generation: generation)
                 }
             } catch let error as LookupError {
                 guard self.generation == generation else { return }
@@ -78,7 +81,36 @@ final class LookupModel {
         phase = .running(query, record.source)
         let generation = generation
         task = Task {
-            await fill(from: record, draft: draft, using: lookup, library: library, generation: generation)
+            await fill(from: record, queries: [query], draft: draft, using: lookup, library: library, generation: generation)
+        }
+    }
+
+    /// The book search's edition: its cover and synopsis are fetched and the
+    /// blank draft filled, as after Complete.
+    func take(_ record: LookupRecord, draft: Binding<BookDraft>, using lookup: BookLookup, library: Library) {
+        cancelTask()
+        result = nil
+        editions = nil
+        var found = BookDraft()
+        found.title = record.title
+        found.isbnText = record.isbnDisplay ?? record.isbn13s.first ?? ""
+        found.authors = record.authors.map {
+            AuthorDraft(name: $0.name, sortName: $0.sortName ?? AuthorName.guessSortName($0.name))
+        }
+        let queries = LookupQuery.coverQueries(for: found)
+        let query = queries.first ?? .text(record.title)
+        self.query = query
+        phase = .running(query, record.source)
+        let generation = generation
+        let finish: (Data?, Synopsis?) -> Void = { [weak self] cover, synopsis in
+            self?.merge(record, cover: cover, synopsis: synopsis, into: draft, library: library)
+        }
+        fillPicked = { finish(nil, nil) }
+        task = Task {
+            let (cover, synopsis) = await downloads(for: record, queries: queries, language: record.language, using: lookup)
+            guard self.generation == generation, !Task.isCancelled else { return }
+            fillPicked = nil
+            finish(cover, synopsis)
         }
     }
 
@@ -88,17 +120,21 @@ final class LookupModel {
         phase = .idle
     }
 
-    /// Ends a running lookup without changing anything. A late answer is dropped.
+    /// Ends a running lookup without changing anything, except that a picked
+    /// edition is filled in as far as it is known. A late answer is dropped.
     func stop() {
+        let pending = fillPicked
         cancelTask()
         editions = nil
         phase = .idle
+        pending?()
     }
 
     private func cancelTask() {
         task?.cancel()
         task = nil
         generation = UUID()
+        fillPicked = nil
     }
 
     /// Downloads the cover and finds the synopsis at the same time, then
@@ -107,18 +143,30 @@ final class LookupModel {
     /// record's own text and asks the other sources only when that is missing
     /// or in another language than the book's; it never fails the lookup.
     private func fill(
-        from record: LookupRecord, draft: Binding<BookDraft>, using lookup: BookLookup, library: Library,
-        generation: UUID
+        from record: LookupRecord, queries: [LookupQuery], draft: Binding<BookDraft>, using lookup: BookLookup,
+        library: Library, generation: UUID
     ) async {
-        let queries = query.map { [$0] } ?? []
         let language = record.language ?? draft.wrappedValue.language
-        async let coverData = lookup.cover(for: record)
-        async let found = try? lookup.findSynopsis(queries, first: record, bookLanguage: language)
-        let (cover, synopsis) = await (coverData, found)
+        let (cover, synopsis) = await downloads(for: record, queries: queries, language: language, using: lookup)
         guard self.generation == generation, !Task.isCancelled else { return }
+        merge(record, cover: cover, synopsis: synopsis, into: draft, library: library)
+    }
+
+    private func downloads(
+        for record: LookupRecord, queries: [LookupQuery], language: String?, using lookup: BookLookup
+    ) async -> (Data?, Synopsis?) {
+        async let cover = lookup.cover(for: record)
+        async let found = try? lookup.findSynopsis(queries, first: record, bookLanguage: language)
+        let (data, synopsis) = await (cover, found)
+        return (data, synopsis ?? nil)
+    }
+
+    private func merge(
+        _ record: LookupRecord, cover: Data?, synopsis: Synopsis?, into draft: Binding<BookDraft>, library: Library
+    ) {
         let authors = library.lookupAuthors(record.authors)
         let merged = LookupResult.merge(
-            record, authors: authors, cover: cover, synopsis: synopsis ?? nil, into: draft.wrappedValue
+            record, authors: authors, cover: cover, synopsis: synopsis, into: draft.wrappedValue
         )
         draft.wrappedValue = merged.draft
         result = merged.result

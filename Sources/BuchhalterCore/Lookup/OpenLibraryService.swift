@@ -30,6 +30,8 @@ public struct OpenLibraryService: BookLookupService {
         case .titleAuthor(let title, let authors):
             items = [URLQueryItem(name: "title", value: AuthorName.normalize(title))]
             if let first = authors.first { items.append(URLQueryItem(name: "author", value: AuthorName.normalize(first.name))) }
+        case .text(let text):
+            items = [URLQueryItem(name: "q", value: text)]
         }
         items.append(URLQueryItem(name: "fields", value: fields))
         items.append(URLQueryItem(name: "limit", value: String(maximumRecords)))

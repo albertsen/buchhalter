@@ -64,8 +64,16 @@ final class BookSources {
 
     /// The sources that are on, in the user's order. Google Books counts only
     /// with a saved key; a missing key never flips its switch.
-    var lookup: BookLookup {
-        let services: [any BookLookupService] = list.active(hasGoogleKey: hasGoogleKey).map { source in
+    var lookup: BookLookup { makeLookup(list.active(hasGoogleKey: hasGoogleKey)) }
+
+    /// The book search's: the sources checked there, on in Settings or not,
+    /// in the user's order.
+    func lookup(for chosen: Set<LookupSource>) -> BookLookup {
+        makeLookup(list.ordered(chosen).filter { $0 != .googleBooks || hasGoogleKey })
+    }
+
+    private func makeLookup(_ asked: [LookupSource]) -> BookLookup {
+        let services: [any BookLookupService] = asked.map { source in
             switch source {
             case .dnb: dnb
             case .openLibrary: openLibrary

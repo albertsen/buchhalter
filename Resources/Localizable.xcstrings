@@ -33,6 +33,22 @@
         }
       }
     },
+    "%@ couldn’t be reached." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ war nicht erreichbar."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ couldn’t be reached."
+          }
+        }
+      }
+    },
     "%@ stars" : {
       "localizations" : {
         "de" : {
@@ -311,6 +327,66 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%#@books@ “%2$@” by %3$@. Newest first."
+          },
+          "substitutions" : {
+            "books" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg book matches"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg books match"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld books match “%@”. Newest first." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@books@ zu „%2$@“. Neueste zuerst."
+          },
+          "substitutions" : {
+            "books" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg Buch passt"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg Bücher passen"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@books@ “%2$@”. Newest first."
           },
           "substitutions" : {
             "books" : {
@@ -1225,6 +1301,22 @@
         }
       }
     },
+    "Add…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hinzufügen…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add…"
+          }
+        }
+      }
+    },
     "Agents work on this Mac’s library, and their changes sync like yours. They never see the Google Books key and can’t change Settings." : {
       "localizations" : {
         "de" : {
@@ -1393,6 +1485,22 @@
         }
       }
     },
+    "Any words (title, author, publisher) or an ISBN. When given, the other arguments are not used." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beliebige Wörter (Titel, Autor, Verlag) oder eine ISBN. Wenn angegeben, werden die anderen Argumente nicht verwendet."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Any words (title, author, publisher) or an ISBN. When given, the other arguments are not used."
+          }
+        }
+      }
+    },
     "Applies to “%@” only." : {
       "localizations" : {
         "de" : {
@@ -1421,6 +1529,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Arguments"
+          }
+        }
+      }
+    },
+    "Asking %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frage %@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asking %@."
           }
         }
       }
@@ -1825,6 +1949,22 @@
         }
       }
     },
+    "By source" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach Quelle"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "By source"
+          }
+        }
+      }
+    },
     "Camera" : {
       "localizations" : {
         "de" : {
@@ -2109,6 +2249,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Choose Photo…"
+          }
+        }
+      }
+    },
+    "Choose a source" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quelle wählen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a source"
           }
         }
       }
@@ -3209,6 +3365,22 @@
         }
       }
     },
+    "Enter Manually" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manuell eingeben"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter Manually"
+          }
+        }
+      }
+    },
     "Enter a title and author, or an ISBN" : {
       "localizations" : {
         "de" : {
@@ -3769,6 +3941,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Find Synopsis"
+          }
+        }
+      }
+    },
+    "Find the book to add" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finde das Buch zum Hinzufügen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find the book to add"
           }
         }
       }
@@ -5197,6 +5385,22 @@
         }
       }
     },
+    "No book found for “%@”. Try fewer words." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Buch gefunden für „%@“. Versuche weniger Wörter."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No book found for “%@”. Try fewer words."
+          }
+        }
+      }
+    },
     "No book source is on. Turn one on in Buchhalter’s Settings → Book Lookup." : {
       "localizations" : {
         "de" : {
@@ -5225,6 +5429,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No books"
+          }
+        }
+      }
+    },
+    "No books found" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Bücher gefunden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No books found"
           }
         }
       }
@@ -6565,6 +6785,22 @@
         }
       }
     },
+    "Results" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ergebnisse"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Results"
+          }
+        }
+      }
+    },
     "Resume" : {
       "localizations" : {
         "de" : {
@@ -6773,18 +7009,34 @@
         }
       }
     },
-    "Searches the book sources that are on, in the user’s order, by ISBN or by title and authors. Gives the matching editions of the first source that has the book, each with a record_id for fill_from_lookup." : {
+    "Search again to include %@." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sucht in den eingeschalteten Buchquellen in der Reihenfolge des Nutzers nach ISBN oder nach Titel und Autoren. Gibt die passenden Ausgaben der ersten Quelle, die das Buch hat, jede mit einer record_id für fill_from_lookup."
+            "value" : "Suche erneut, um %@ einzubeziehen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Searches the book sources that are on, in the user’s order, by ISBN or by title and authors. Gives the matching editions of the first source that has the book, each with a record_id for fill_from_lookup."
+            "value" : "Search again to include %@."
+          }
+        }
+      }
+    },
+    "Search in" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suchen in"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search in"
           }
         }
       }
@@ -6821,6 +7073,22 @@
         }
       }
     },
+    "Searching Google Books for “%@”…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suche in Google Books nach „%@“…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Searching Google Books for “%@”…"
+          }
+        }
+      }
+    },
     "Searching Open Library for ISBN %@…" : {
       "localizations" : {
         "de" : {
@@ -6853,6 +7121,22 @@
         }
       }
     },
+    "Searching Open Library for “%@”…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suche in Open Library nach „%@“…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Searching Open Library for “%@”…"
+          }
+        }
+      }
+    },
     "Searching the Deutsche Nationalbibliothek for ISBN %@…" : {
       "localizations" : {
         "de" : {
@@ -6881,6 +7165,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Searching the Deutsche Nationalbibliothek for “%1$@” by %2$@…"
+          }
+        }
+      }
+    },
+    "Searching the Deutsche Nationalbibliothek for “%@”…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suche in der Deutschen Nationalbibliothek nach „%@“…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Searching the Deutsche Nationalbibliothek for “%@”…"
+          }
+        }
+      }
+    },
+    "Searching…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suche läuft…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Searching…"
           }
         }
       }
@@ -9030,18 +9346,18 @@
         }
       }
     },
-    "Tip: an iPhone near this Mac can be the camera (Continuity Camera). A USB barcode scanner works too: scan into the ISBN field of Add Book." : {
+    "Tip: an iPhone near this Mac can be the camera (Continuity Camera). A USB barcode scanner works too: scan into the search field of Add Book." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tipp: Ein iPhone in der Nähe dieses Macs kann die Kamera sein (Integration der Kamera). Ein USB-Barcodescanner geht auch: Scanne in das ISBN-Feld von „Buch hinzufügen“."
+            "value" : "Tipp: Ein iPhone in der Nähe dieses Macs kann die Kamera sein (Integration der Kamera). Ein USB-Barcodescanner geht auch: Scanne in das Suchfeld von „Buch hinzufügen“."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tip: an iPhone near this Mac can be the camera (Continuity Camera). A USB barcode scanner works too: scan into the ISBN field of Add Book."
+            "value" : "Tip: an iPhone near this Mac can be the camera (Continuity Camera). A USB barcode scanner works too: scan into the search field of Add Book."
           }
         }
       }
@@ -9058,6 +9374,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Title"
+          }
+        }
+      }
+    },
+    "Title, author or ISBN" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Titel, Autor oder ISBN"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Title, author or ISBN"
           }
         }
       }
@@ -9142,6 +9474,22 @@
         }
       }
     },
+    "Try fewer words, another source, or enter the book yourself." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versuche weniger Wörter, eine andere Quelle oder gib das Buch selbst ein."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try fewer words, another source, or enter the book yourself."
+          }
+        }
+      }
+    },
     "Turn on a source in Settings" : {
       "localizations" : {
         "de" : {
@@ -9154,6 +9502,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Turn on a source in Settings"
+          }
+        }
+      }
+    },
+    "Turn on at least one source to search." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schalte mindestens eine Quelle ein, um zu suchen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn on at least one source to search."
           }
         }
       }
@@ -9202,6 +9566,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Type a title and author, or an ISBN. Complete looks up the rest in your book sources, including the cover."
+          }
+        }
+      }
+    },
+    "Type a title, an author, a publisher or an ISBN, then press Return." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib Titel, Autor, Verlag oder ISBN ein und drücke die Eingabetaste."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type a title, an author, a publisher or an ISBN, then press Return."
+          }
+        }
+      }
+    },
+    "Type a title, an author, a publisher or an ISBN." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib Titel, Autor, Verlag oder ISBN ein."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type a title, an author, a publisher or an ISBN."
           }
         }
       }
@@ -9654,6 +10050,22 @@
         }
       }
     },
+    "add a key in Settings" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schlüssel in den Einstellungen eintragen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "add a key in Settings"
+          }
+        }
+      }
+    },
     "asc or desc. Without it, asc." : {
       "localizations" : {
         "de" : {
@@ -9954,6 +10366,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "“%@” must be a date like 2026-11-23."
+          }
+        }
+      }
+    },
+    "Searches the book sources that are on. With query, all of them are asked for those words or that ISBN, and their editions come grouped by source, in the user’s order, each with matching titles first, then newest first. Otherwise they are asked in the user’s order by ISBN or by title and authors, and the first that has the book answers. Each edition has a record_id for fill_from_lookup." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sucht in den eingeschalteten Buchquellen. Mit query werden alle nach diesen Wörtern oder dieser ISBN gefragt, und ihre Ausgaben kommen nach Quellen gruppiert, in der Reihenfolge des Nutzers, jeweils passende Titel zuerst, dann neueste. Sonst werden sie in der Reihenfolge des Nutzers nach ISBN oder nach Titel und Autoren gefragt, und die erste Quelle, die das Buch hat, antwortet. Jede Ausgabe hat eine record_id für fill_from_lookup."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Searches the book sources that are on. With query, all of them are asked for those words or that ISBN, and their editions come grouped by source, in the user’s order, each with matching titles first, then newest first. Otherwise they are asked in the user’s order by ISBN or by title and authors, and the first that has the book answers. Each edition has a record_id for fill_from_lookup."
           }
         }
       }

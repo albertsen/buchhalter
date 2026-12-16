@@ -63,6 +63,20 @@ public struct LookupSourceList: Equatable, Sendable {
         entries.filter { $0.isOn && ($0.source != .googleBooks || hasGoogleKey) }.map(\.source)
     }
 
+    /// The sources checked in the book search: the last choice made there
+    /// (`saved`, "dnb,openLibrary"), or the first time the active ones.
+    /// Google Books needs a key; its switch in Settings does not matter here.
+    public func searchSelection(saved: String?, hasGoogleKey: Bool) -> Set<LookupSource> {
+        guard let saved else { return Set(active(hasGoogleKey: hasGoogleKey)) }
+        let chosen = Set(saved.split(separator: ",").compactMap { LookupSource(rawValue: String($0)) })
+        return hasGoogleKey ? chosen : chosen.subtracting([.googleBooks])
+    }
+
+    /// The chosen sources as they are stored, and in the order they are asked.
+    public func ordered(_ chosen: Set<LookupSource>) -> [LookupSource] {
+        entries.map(\.source).filter(chosen.contains)
+    }
+
     /// Google Books stands last among all sources, on or off.
     public var isGoogleBooksLast: Bool { entries.last?.source == .googleBooks }
 }
