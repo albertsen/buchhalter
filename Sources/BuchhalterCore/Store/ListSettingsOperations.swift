@@ -21,6 +21,11 @@ extension ListSettings {
     /// for one string would migrate the real library and add a CloudKit field
     /// for it. The attribute's name no longer fits; the key says what it holds.
     public static let sidebarOrderKey = "sidebarOrder"
+    /// The `key` of the row that holds the user's shops as JSON in
+    /// `sortLevelsRaw`, for the same reason as `sidebarOrderKey`. No row until
+    /// the user changes the list, so no device writes the defaults and they
+    /// cannot appear twice.
+    public static let shopsKey = "shops"
 
     /// Duplicates can exist (no unique constraint with CloudKit); the newest wins.
     @MainActor
@@ -53,6 +58,13 @@ extension ListSettings {
     public static func libraryListOrder(among settings: [ListSettings]) -> LibraryListOrder {
         let row = settings.filter { $0.collection == nil && $0.key == sidebarOrderKey }.max { $0.updatedAt < $1.updatedAt }
         return row.map { LibraryListOrder(raw: $0.sortLevelsRaw) } ?? LibraryListOrder()
+    }
+
+    /// The user's shops in order; the newest row wins. Without one, the defaults.
+    @MainActor
+    public static func shops(among settings: [ListSettings]) -> [Shop] {
+        let row = settings.filter { $0.collection == nil && $0.key == shopsKey }.max { $0.updatedAt < $1.updatedAt }
+        return row.map { Shop.decode($0.sortLevelsRaw) } ?? Shop.defaults
     }
 
     /// The list's own sort, or the old global one while it waits to be
@@ -119,21 +131,7 @@ extension Library {
     /// Sets the order of the built-in lists in the sidebar. Saved at once, never
     /// on the undo stack, like the sort.
     public func setLibraryListOrder(_ order: LibraryListOrder) throws {
-        try withoutUndo {
-            let all = (try? context.fetch(FetchDescriptor<ListSettings>())) ?? []
-            let row = all.filter { $0.collection == nil && $0.key == ListSettings.sidebarOrderKey }
-                .max { $0.updatedAt < $1.updatedAt }
-            let settings: ListSettings
-            if let row {
-                settings = row
-            } else {
-                settings = ListSettings()
-                settings.key = ListSettings.sidebarOrderKey
-                context.insert(settings)
-            }
-            settings.sortLevelsRaw = order.raw
-            settings.updatedAt = .now
-        }
+        try setValue(order.raw, forKey: ListSettings.sidebarOrderKey)
     }
 
     public func libraryListOrder() -> LibraryListOrder {
@@ -145,6 +143,38 @@ extension Library {
     public var hasLibraryListOrder: Bool {
         let all = (try? context.fetch(FetchDescriptor<ListSettings>())) ?? []
         return all.contains { $0.collection == nil && $0.key == ListSettings.sidebarOrderKey }
+    }
+
+    public func shops() -> [Shop] {
+        ListSettings.shops(among: (try? context.fetch(FetchDescriptor<ListSettings>())) ?? [])
+    }
+
+    /// Replaces the whole list. Like the sort, never on the undo stack.
+    public func setShops(_ shops: [Shop]) throws {
+        try setValue(Shop.encode(shops), forKey: ListSettings.shopsKey)
+    }
+
+    public func restoreDefaultShops() throws {
+        try setShops(Shop.defaults)
+    }
+
+    /// Writes the one value of a row that is not a list's settings, into the
+    /// newest row with that key or a new one.
+    private func setValue(_ value: String, forKey key: String) throws {
+        try withoutUndo {
+            let all = (try? context.fetch(FetchDescriptor<ListSettings>())) ?? []
+            let row = all.filter { $0.collection == nil && $0.key == key }.max { $0.updatedAt < $1.updatedAt }
+            let settings: ListSettings
+            if let row {
+                settings = row
+            } else {
+                settings = ListSettings()
+                settings.key = key
+                context.insert(settings)
+            }
+            settings.sortLevelsRaw = value
+            settings.updatedAt = .now
+        }
     }
 
     public func setViewMode(_ mode: ViewMode, for list: LibraryListID) throws {

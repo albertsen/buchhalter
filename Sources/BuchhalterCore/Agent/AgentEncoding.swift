@@ -66,7 +66,8 @@ struct AgentEncoding {
         return .fields(pairs)
     }
 
-    func full(_ book: Book) -> JSONValue {
+    /// With `shops`, also the links to the ones that are usable.
+    func full(_ book: Book, shops: [Shop]? = nil) -> JSONValue {
         var pairs: [(String, JSONValue?)] = [
             ("id", .string(book.id.uuidString)),
             ("title", .string(book.title)),
@@ -91,7 +92,19 @@ struct AgentEncoding {
             pairs.append(("status", .string(Self.statusValue(status))))
             pairs.append(("status_name", .string(statusName(status))))
         }
+        if let shops {
+            pairs.append(("shop_links", .array(shops.compactMap { shop in
+                guard let url = book.shopURL(shop) else { return nil }
+                return .fields([("name", .string(shop.trimmedName)), ("url", .string(url.absoluteString))])
+            })))
+        }
         return .fields(pairs)
+    }
+
+    func shops(_ shops: [Shop]) -> JSONValue {
+        .fields([("shops", .array(shops.map { shop in
+            .fields([("name", .string(shop.name)), ("address", .string(shop.address)), ("usable", .bool(shop.isUsable))])
+        }))])
     }
 
     /// Newest first, as `readingsByCreation`; the first is the current one.

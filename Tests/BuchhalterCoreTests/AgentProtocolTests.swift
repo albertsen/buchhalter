@@ -192,7 +192,7 @@ struct AgentToolCatalogTests {
     @Test func deletingIsDestructiveAndReadingReadOnly() {
         for tool in AgentToolCatalog().tools {
             let annotations = tool.json["annotations"]
-            #expect(annotations?["destructiveHint"]?.bool == tool.name.hasPrefix("delete_"), "\(tool.name)")
+            #expect(annotations?["destructiveHint"]?.bool == (tool.name.hasPrefix("delete_") || tool.name == "set_shops"), "\(tool.name)")
             let reads = tool.name.hasPrefix("list_") || tool.name.hasPrefix("get_") || tool.name == "look_up_book"
             #expect(annotations?["readOnlyHint"]?.bool == reads, "\(tool.name)")
         }

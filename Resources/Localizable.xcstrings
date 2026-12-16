@@ -81,6 +81,22 @@
         }
       }
     },
+    "{search} is replaced with the book’s ISBN, or without one with its title and first author." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{search} wird durch die ISBN des Buchs ersetzt, ohne ISBN durch Titel und ersten Autor."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{search} is replaced with the book’s ISBN, or without one with its title and first author."
+          }
+        }
+      }
+    },
     "%@ · %@" : {
       "localizations" : {
         "de" : {
@@ -869,6 +885,38 @@
         }
       }
     },
+    "A book’s page shows these shops, in this order. Drag to reorder, swipe to delete." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Seite eines Buchs zeigt diese Shops in dieser Reihenfolge. Zum Sortieren ziehen, zum Löschen wischen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A book’s page shows these shops, in this order. Drag to reorder, swipe to delete."
+          }
+        }
+      }
+    },
+    "A book’s page shows these shops, in this order. Drag to reorder." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Seite eines Buchs zeigt diese Shops in dieser Reihenfolge. Zum Sortieren ziehen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A book’s page shows these shops, in this order. Drag to reorder."
+          }
+        }
+      }
+    },
     "A collection can’t go inside itself." : {
       "localizations" : {
         "de" : {
@@ -1317,6 +1365,22 @@
         }
       }
     },
+    "Add Shop" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shop hinzufügen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add Shop"
+          }
+        }
+      }
+    },
     "Add the book even when the library already has its ISBN." : {
       "localizations" : {
         "de" : {
@@ -1465,6 +1529,22 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "Address" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adresse"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Address"
           }
         }
       }
@@ -4817,18 +4897,18 @@
         }
       }
     },
-    "Gives one book with every field: authors in order, readings with dates, stars and notes, collections, synopsis, the book’s note and whether it has a cover." : {
+    "Gives one book with every field: authors in order, readings with dates, stars and notes, collections, synopsis, the book’s note, whether it has a cover and the links to the user’s shops." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gibt ein Buch mit allen Feldern: Autoren in ihrer Reihenfolge, Lektüren mit Daten, Sternen und Notizen, Sammlungen, Klappentext, die Notiz zum Buch und ob es ein Cover hat."
+            "value" : "Liefert ein Buch mit allen Feldern: Autoren in ihrer Reihenfolge, Lektüren mit Daten, Sternen und Notizen, Sammlungen, Klappentext, die Notiz zum Buch, ob es ein Coverbild hat, und die Links zu den Shops des Nutzers."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gives one book with every field: authors in order, readings with dates, stars and notes, collections, synopsis, the book’s note and whether it has a cover."
+            "value" : "Gives one book with every field: authors in order, readings with dates, stars and notes, collections, synopsis, the book’s note, whether it has a cover and the links to the user’s shops."
           }
         }
       }
@@ -5521,6 +5601,22 @@
         }
       }
     },
+    "List Shops" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shops auflisten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "List Shops"
+          }
+        }
+      }
+    },
     "Lists an author’s books, oldest first." : {
       "localizations" : {
         "de" : {
@@ -5581,6 +5677,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lists the Library rows (Reading, Want to Read, Read, All Books, Authors) and the collections, in the sidebar’s order, with their ids and book counts."
+          }
+        }
+      }
+    },
+    "Lists the online shops a book’s page links to, in order, with their addresses." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listet die Online-Shops, auf die die Seite eines Buchs verlinkt, in ihrer Reihenfolge und mit ihren Adressen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lists the online shops a book’s page links to, in order, with their addresses."
           }
         }
       }
@@ -5933,6 +6045,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "New Collection…"
+          }
+        }
+      }
+    },
+    "New Shop" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neuer Shop"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Shop"
           }
         }
       }
@@ -6341,6 +6469,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No rating"
+          }
+        }
+      }
+    },
+    "No Shops" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Shops"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Shops"
           }
         }
       }
@@ -7369,6 +7513,22 @@
         }
       }
     },
+    "Remove Shop" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shop entfernen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove Shop"
+          }
+        }
+      }
+    },
     "Remove Synopsis" : {
       "localizations" : {
         "de" : {
@@ -7465,6 +7625,22 @@
         }
       }
     },
+    "Replaces the whole list of shops: to add, remove, rename or reorder, send the list as it should be. Or restore the four default shops with restore_defaults." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ersetzt die ganze Liste der Shops: Zum Hinzufügen, Entfernen, Umbenennen oder Sortieren die Liste so schicken, wie sie sein soll. Oder mit restore_defaults die vier Standard-Shops wiederherstellen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replaces the whole list of shops: to add, remove, rename or reorder, send the list as it should be. Or restore the four default shops with restore_defaults."
+          }
+        }
+      }
+    },
     "Reset to Default" : {
       "localizations" : {
         "de" : {
@@ -7477,6 +7653,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reset to Default"
+          }
+        }
+      }
+    },
+    "Restore" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiederherstellen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore"
+          }
+        }
+      }
+    },
+    "Restore Default Shops" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standard-Shops wiederherstellen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore Default Shops"
+          }
+        }
+      }
+    },
+    "Restore the default shops instead." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stattdessen die Standard-Shops wiederherstellen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore the default shops instead."
+          }
+        }
+      }
+    },
+    "Restore the default shops?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standard-Shops wiederherstellen?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore the default shops?"
           }
         }
       }
@@ -7961,6 +8201,22 @@
         }
       }
     },
+    "Set Shops" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shops festlegen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set Shops"
+          }
+        }
+      }
+    },
     "Set Status" : {
       "localizations" : {
         "de" : {
@@ -8085,6 +8341,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Settings"
+          }
+        }
+      }
+    },
+    "Shop" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shop"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shop"
+          }
+        }
+      }
+    },
+    "Shops" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shops"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shops"
           }
         }
       }
@@ -8758,6 +9046,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Text to search for."
+          }
+        }
+      }
+    },
+    "The address must start with https:// or http://." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Adresse muss mit https:// oder http:// beginnen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The address must start with https:// or http://."
+          }
+        }
+      }
+    },
+    "The address needs {search}. Until then the shop is not shown on books." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Adresse fehlt {search}. Bis dahin wird der Shop bei Büchern nicht angezeigt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The address needs {search}. Until then the shop is not shown on books."
           }
         }
       }
@@ -9690,6 +10010,54 @@
         }
       }
     },
+    "The search address, starting with https:// or http://, with {search} where the book’s ISBN, or title and author, goes." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Suchadresse, beginnend mit https:// oder http://, mit {search} an der Stelle der ISBN oder von Titel und Autor des Buchs."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The search address, starting with https:// or http://, with {search} where the book’s ISBN, or title and author, goes."
+          }
+        }
+      }
+    },
+    "The shop’s name." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Name des Shops."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The shop’s name."
+          }
+        }
+      }
+    },
+    "The shops, first link first." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Shops, der erste Link zuerst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The shops, first link first."
+          }
+        }
+      }
+    },
     "The sort levels, first one first." : {
       "localizations" : {
         "de" : {
@@ -10102,6 +10470,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This image can't be used."
+          }
+        }
+      }
+    },
+    "This is not a web address." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das ist keine Webadresse."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is not a web address."
           }
         }
       }
@@ -10806,6 +11190,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your books in Buchhalter: find and add them, track what you read and keep your collections."
+          }
+        }
+      }
+    },
+    "Your changes to the list are lost." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Änderungen an der Liste gehen verloren."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your changes to the list are lost."
           }
         }
       }

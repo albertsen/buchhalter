@@ -118,7 +118,7 @@ public final class AgentTools {
         switch name {
         case "list_lists": return listLists()
         case "list_books": return try listBooks(arguments)
-        case "get_book": return .read(encoding.full(try book(arguments)))
+        case "get_book": return .read(encoding.full(try book(arguments), shops: library.shops()))
         case "get_cover": return try cover(arguments)
         case "list_authors": return listAuthors(arguments)
         case "list_author_books": return try listAuthorBooks(arguments)
@@ -143,6 +143,8 @@ public final class AgentTools {
         case "reset_sort": return try resetSort(arguments)
         case "set_view_mode": return try setViewMode(arguments)
         case "set_library_order": return try setLibraryOrder(arguments)
+        case "list_shops": return .read(encoding.shops(library.shops()))
+        case "set_shops": return try setShops(arguments)
         case "look_up_book": return try await lookUpBook(arguments)
         case "fill_from_lookup": return try await fillFromLookup(arguments)
         case "find_cover": return try await findCover(arguments)
@@ -356,14 +358,14 @@ public final class AgentTools {
         let notes = try arguments.optionalString("notes") ?? reading.notes
         try library.updateReading(reading, startedAt: started, endedAt: ended, rating: stars, notes: notes)
         let book = reading.book
-        return .changed(book.map(encoding.full) ?? encoding.reading(reading), subject: book?.title)
+        return .changed(book.map { encoding.full($0) } ?? encoding.reading(reading), subject: book?.title)
     }
 
     private func deleteReading(_ arguments: Arguments) throws -> Outcome {
         let reading = try self.reading(arguments)
         let book = reading.book
         try library.deleteReading(reading)
-        return .changed(book.map(encoding.full) ?? .object([:]), subject: book?.title)
+        return .changed(book.map { encoding.full($0) } ?? .object([:]), subject: book?.title)
     }
 
     // MARK: Collections
@@ -496,6 +498,27 @@ public final class AgentTools {
         }
         try library.setLibraryListOrder(LibraryListOrder(raw: lists.map(\.rawValue).joined(separator: ",")))
         return .changed(listsJSON(), subject: nil)
+    }
+
+    private func setShops(_ arguments: Arguments) throws -> Outcome {
+        let items = try arguments.array("shops")
+        if try arguments.bool("restore_defaults") == true {
+            guard items == nil else { throw Failure(message: messages.invalid("restore_defaults")) }
+            try library.restoreDefaultShops()
+        } else {
+            guard let items else { throw Failure(message: messages.missing("shops")) }
+            // A shop that keeps its name keeps its id, so its row in Settings stays the same.
+            var current = library.shops()
+            let shops = try items.map { item -> Shop in
+                guard let name = item["name"]?.string, let address = item["address"]?.string else {
+                    throw Failure(message: messages.invalid("shops"))
+                }
+                guard let index = current.firstIndex(where: { $0.name == name }) else { return Shop(name: name, address: address) }
+                return Shop(id: current.remove(at: index).id, name: name, address: address)
+            }
+            try library.setShops(shops)
+        }
+        return .changed(encoding.shops(library.shops()), subject: nil)
     }
 
     private func sortResult(_ list: LibraryListID) -> JSONValue {

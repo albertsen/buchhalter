@@ -31,6 +31,25 @@ struct AgentToolsTests {
 
     private func id(_ book: Book) -> JSONValue { .string(book.id.uuidString) }
 
+    @Test func shopsAreReadSetAndRestored() async throws {
+        let book = try t.add("Buddenbrooks", by: ["Thomas Mann"])
+        let shop = JSONValue.fields([("name", .string("S")), ("address", .string("https://a.de/?q={search}"))])
+        let unusable = JSONValue.fields([("name", .string("T")), ("address", .string("https://a.de/"))])
+        let set = await call("set_shops", [("shops", .array([shop, unusable]))])
+        #expect(set.value?["shops"]?.array?.count == 2)
+        #expect(set.change != nil)
+
+        let links = await call("get_book", [("book_id", id(book))]).value?["shop_links"]?.array
+        #expect(links?.count == 1)
+        #expect(links?.first?["url"]?.string == "https://a.de/?q=Buddenbrooks%20Thomas%20Mann")
+
+        #expect(await call("set_shops").error != nil)
+        #expect(t.library.shops().count == 2)
+        _ = await call("set_shops", [("restore_defaults", .bool(true))])
+        #expect(await call("list_shops").value?["shops"]?.array?.count == 4)
+        #expect(t.library.shops() == Shop.defaults)
+    }
+
     @Test func theNoteIsReadAndSet() async throws {
         let book = try t.add("Buddenbrooks")
         _ = await call("update_book", [("book_id", id(book)), ("note", .string("Anna recommended it."))])

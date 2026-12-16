@@ -50,5 +50,6 @@ Remote changes never pass through `Library.change`, so they are never on the und
 - **CloudKit Production for every build.** The library is the one every build reads, so it never moves between environments. Only `make cloudkit-schema` uses Development, with a scratch store.
 - **The old library is copied, never moved.** A copy leaves `~/Library/Application Support/Buchhalter/` as a fallback, which mattered because the first launch was the first time the real store opened through CloudKit.
 - **The sidebar order is a `ListSettings` row,** not a schema change or `NSUbiquitousKeyValueStore`: a new attribute would migrate the real library for one string, KVS would add an entitlement and a second sync path.
+- **The shop list is a `ListSettings` row,** `shops`, the whole list as JSON, for the same reason. No row means the four default shops. The newest row wins, so of two devices' edits before a sync only the later one stays.
 - **Sync status is a pure reducer in the core,** so the states are tested without CloudKit. `CloudSyncMonitor` only maps CloudKit and Core Data types onto it.
 - **Duplicates are merged by a deterministic rule, books never.** Two devices merging at once pick the same survivor. Two books with the same ISBN may be two copies the user owns.

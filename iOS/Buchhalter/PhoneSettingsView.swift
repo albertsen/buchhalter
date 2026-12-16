@@ -2,8 +2,8 @@ import SwiftUI
 
 // iOS-only: the Mac's Settings window as one sheet.
 
-/// Book Lookup (the sources, their order and the Google Books key) and
-/// iCloud, the Mac's two tabs, as sections of one scrolling sheet. The panes
+/// Book Lookup (the sources, their order and the Google Books key), Shops and
+/// iCloud, the Mac's tabs, as sections of one scrolling sheet. The panes
 /// are the shared ones; `section` is where it opens (iCloud from the sync line).
 struct PhoneSettingsView: View {
     @Environment(\.dismiss) private var dismiss
@@ -16,6 +16,9 @@ struct PhoneSettingsView: View {
                     VStack(alignment: .leading, spacing: 0) {
                         sectionTitle("Book Lookup")
                         BookLookupSettingsPane()
+                        Divider().padding(.horizontal, 20)
+                        sectionTitle("Shops")
+                        ShopsSettingsPane()
                         Divider().padding(.horizontal, 20)
                         sectionTitle("iCloud")
                             .id(SettingsSection.iCloud)
