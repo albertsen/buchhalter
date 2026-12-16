@@ -33,7 +33,7 @@ The dialog SHALL have one search field. Text that is a valid ISBN, with or witho
 - **THEN** "Search" / „Suchen“ is disabled
 
 ### Requirement: The user chooses the sources
-Under "Search in" / „Suchen in“ the dialog SHALL show a checkbox (on iOS a chip) per book source, in the order from Settings. The first time, the sources that are on in Settings are checked; after that the last choice on the device. The choice SHALL NOT change the Settings.
+Under "Search in" / „Suchen in“ the dialog SHALL show a checkbox per book source, in the order from Settings. On iPhone and iPad the sources are checkmarks in the menu "Sources and Sorting" / „Quellen und Sortierung“, which also holds the sorting, and the search field is the system's, in the bottom bar with "Enter Manually" beside it. The first time, the sources that are on in Settings are checked; after that the last choice on the device. The choice SHALL NOT change the Settings.
 
 #### Scenario: Google Books without a key
 - **WHEN** no Google Books key is saved

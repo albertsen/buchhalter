@@ -8762,6 +8762,22 @@
         }
       }
     },
+    "Sources and Sorting" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quellen und Sortierung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sources and Sorting"
+          }
+        }
+      }
+    },
     "Start" : {
       "localizations" : {
         "de" : {

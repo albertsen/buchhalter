@@ -31,6 +31,18 @@ extension View {
         modifier(PhoneAuthorsChrome(model: model, prompt: prompt, onAdd: onAdd))
     }
 
+    /// The book search behind Add Book: the system's search field in the
+    /// bottom bar with Enter Manually beside it, Close, and a menu for the
+    /// sources and the sorting.
+    func phoneSearchChrome<Filter: View>(
+        text: Binding<String>, onSearch: @escaping () -> Void, onClose: @escaping () -> Void,
+        onEnterManually: @escaping () -> Void, @ViewBuilder filter: () -> Filter
+    ) -> some View {
+        modifier(PhoneSearchChrome(
+            text: text, onSearch: onSearch, onClose: onClose, onEnterManually: onEnterManually, filter: filter()
+        ))
+    }
+
     /// The full-screen scanner, the Settings sheet and the iPad's keyboard
     /// shortcuts.
     func phoneWindowChrome(
@@ -272,6 +284,48 @@ private struct PhoneAuthorsChrome: ViewModifier {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(action: onAdd) {
                         Label("Add Book", systemImage: "plus")
+                    }
+                }
+            }
+    }
+}
+
+// MARK: Book search
+
+private struct PhoneSearchChrome<Filter: View>: ViewModifier {
+    @Binding var text: String
+    var onSearch: () -> Void
+    var onClose: () -> Void
+    var onEnterManually: () -> Void
+    var filter: Filter
+    @FocusState private var isSearchFocused: Bool
+
+    func body(content: Content) -> some View {
+        content
+            .searchable(text: $text, prompt: Text("Title, author or ISBN"))
+            .searchFocused($isSearchFocused)
+            // Title, Close and the menu stay while the field has the cursor.
+            .searchPresentationToolbarBehavior(.avoidHidingContent)
+            .autocorrectionDisabled()
+            // Also the Return a USB barcode scanner sends.
+            .onSubmit(of: .search) { onSearch() }
+            .onAppear { isSearchFocused = true }
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(role: .close, action: onClose)
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Menu {
+                        filter
+                    } label: {
+                        Label("Sources and Sorting", systemImage: "line.3.horizontal.decrease")
+                    }
+                }
+                DefaultToolbarItem(kind: .search, placement: .bottomBar)
+                ToolbarSpacer(.fixed, placement: .bottomBar)
+                ToolbarItem(placement: .bottomBar) {
+                    Button(action: onEnterManually) {
+                        Label("Enter Manually", systemImage: "square.and.pencil")
                     }
                 }
             }

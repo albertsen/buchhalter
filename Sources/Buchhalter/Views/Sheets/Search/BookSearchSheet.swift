@@ -96,20 +96,23 @@ struct BookSearchSheet: View {
     #if os(iOS)
     private var content: some View {
         NavigationStack {
-            VStack(spacing: 0) {
-                searchField.padding(.horizontal, 16).padding(.bottom, 10)
-                sourceToggles.padding(.horizontal, 16).padding(.bottom, 10)
-                statusArea
-                Button("Enter Manually") { enterManually() }
-                    .padding(.vertical, 12)
-            }
-            .navigationTitle("Add Book")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
+            statusArea
+                .navigationTitle("Add Book")
+                .navigationBarTitleDisplayMode(.inline)
+                .phoneSearchChrome(
+                    text: $text, onSearch: runSearch, onClose: { dismiss() }, onEnterManually: enterManually
+                ) {
+                    Section("Search in") {
+                        ForEach(sources.list.entries) { entry in
+                            sourceToggle(entry.source)
+                        }
+                    }
+                    Picker("Sort", selection: $order) {
+                        Text("By source").tag(BookSearchOrder.source)
+                        Text("Newest first").tag(BookSearchOrder.newest)
+                    }
+                    .pickerStyle(.inline)
                 }
-            }
         }
     }
     #else
@@ -158,6 +161,7 @@ struct BookSearchSheet: View {
 
     // MARK: Search
 
+    #if os(macOS)
     private var searchField: some View {
         TextField("Title, author or ISBN", text: $text)
             .textFieldStyle(.roundedBorder)
@@ -165,9 +169,6 @@ struct BookSearchSheet: View {
             .focused($focus, equals: .query)
             // Also the Return a USB barcode scanner sends.
             .onSubmit { runSearch() }
-            #if os(iOS)
-            .submitLabel(.search)
-            #endif
     }
 
     private var sourceToggles: some View {
@@ -181,6 +182,7 @@ struct BookSearchSheet: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
+    #endif
 
     private func sourceToggle(_ source: LookupSource) -> some View {
         let needsKey = source == .googleBooks && !sources.hasGoogleKey
@@ -192,14 +194,10 @@ struct BookSearchSheet: View {
                 savedSources = sources.list.ordered(next).map(\.rawValue).joined(separator: ",")
             }
         )
+        #if os(macOS)
         return HStack(spacing: 6) {
             Toggle(isOn: isOn) { Text(verbatim: source.displayName) }
-                #if os(macOS)
                 .toggleStyle(.checkbox)
-                #else
-                .toggleStyle(.button)
-                .buttonStyle(.bordered)
-                #endif
                 .disabled(needsKey)
             if needsKey {
                 Text("add a key in Settings")
@@ -208,6 +206,16 @@ struct BookSearchSheet: View {
             }
         }
         .font(.system(size: 12))
+        #else
+        // A menu item: the second text is its subtitle.
+        return Toggle(isOn: isOn) {
+            Text(verbatim: source.displayName)
+            if needsKey { Text("add a key in Settings") }
+        }
+        .disabled(needsKey)
+        // So several sources can be switched at once.
+        .menuActionDismissBehavior(.disabled)
+        #endif
     }
 
     private func runSearch() {
@@ -241,7 +249,9 @@ struct BookSearchSheet: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(resultBackground)
+        #if os(macOS)
+        .background(Color(nsColor: .textBackgroundColor))
+        #endif
     }
 
     @ViewBuilder
@@ -263,15 +273,8 @@ struct BookSearchSheet: View {
         }
     }
 
-    private var resultBackground: Color {
-        #if os(macOS)
-        Color(nsColor: .textBackgroundColor)
-        #else
-        Color(uiColor: .secondarySystemGroupedBackground)
-        #endif
-    }
-
     private func message(_ title: LocalizedStringKey, _ text: LocalizedStringKey) -> some View {
+        #if os(macOS)
         VStack(spacing: 8) {
             Text(title).font(.system(size: 14, weight: .semibold))
             Text(text)
@@ -282,6 +285,9 @@ struct BookSearchSheet: View {
         .fixedSize(horizontal: false, vertical: true)
         .padding(.horizontal, 32)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        #else
+        ContentUnavailableView(title, systemImage: "magnifyingglass", description: Text(text))
+        #endif
     }
 
     private func searching(_ asked: [LookupSource]) -> some View {
@@ -319,14 +325,12 @@ struct BookSearchSheet: View {
 
     private func resultList(_ results: BookSearchResults, unsearched: [LookupSource]) -> some View {
         VStack(alignment: .leading, spacing: 0) {
+            #if os(macOS)
             HStack {
                 Text("\(results.records.count) editions")
                     .font(.system(size: 12))
                     .foregroundStyle(.secondary)
                 Spacer()
-                #if os(iOS)
-                if showsGoogle { PoweredByGoogleMark() }
-                #endif
                 Picker("Sort", selection: $order) {
                     Text("By source").tag(BookSearchOrder.source)
                     Text("Newest first").tag(BookSearchOrder.newest)
@@ -337,7 +341,6 @@ struct BookSearchSheet: View {
             }
             .padding(.horizontal, 12)
             .padding(.vertical, 6)
-            #if os(macOS)
             List(selection: $selection) {
                 entries(results) { record in
                     row(record, isSelected: selection == record.id).tag(record.id)
@@ -380,11 +383,27 @@ struct BookSearchSheet: View {
                 Section {
                     ForEach(group.records) { record in row(record) }
                 } header: {
-                    Text(verbatim: group.source.displayName)
+                    sourceHeader(group.source)
                 }
             }
         case .newest:
+            #if os(iOS)
+            // Google's mark, which the sections show otherwise.
+            if showsGoogle { PoweredByGoogleMark() }
+            #endif
             ForEach(results.records) { record in row(record) }
+        }
+    }
+
+    private func sourceHeader(_ source: LookupSource) -> some View {
+        HStack {
+            Text(verbatim: source.displayName)
+            #if os(iOS)
+            if source == .googleBooks {
+                Spacer()
+                PoweredByGoogleMark()
+            }
+            #endif
         }
     }
 
@@ -404,14 +423,16 @@ struct BookSearchSheet: View {
                         Text(line).font(.system(size: 12)).foregroundStyle(secondary).lineLimit(2)
                     }
                 }
+                #if os(iOS)
+                if let page = record.webPage { googleLink(page, isSelected: false) }
+                #endif
             }
             Spacer(minLength: 0)
             // Google asks for a prominent link to the book's page on every result.
             if let page = record.webPage {
-                Link(destination: page) { Text(verbatim: "Google Books").underline() }
-                    .font(.system(size: 11))
-                    .foregroundStyle(isSelected ? AnyShapeStyle(.white) : AnyShapeStyle(linkColor))
-                    .buttonStyle(.borderless)
+                #if os(macOS)
+                googleLink(page, isSelected: isSelected)
+                #endif
             } else if order == .newest {
                 // Without sections the row names its source.
                 Text(verbatim: record.source.displayName)
@@ -427,6 +448,13 @@ struct BookSearchSheet: View {
         .padding(.vertical, 4)
         .contentShape(Rectangle())
         .task(id: record.id) { await search.loadThumbnail(for: record) }
+    }
+
+    private func googleLink(_ page: URL, isSelected: Bool) -> some View {
+        Link(destination: page) { Text(verbatim: "Google Books").underline() }
+            .font(.system(size: 11))
+            .foregroundStyle(isSelected ? AnyShapeStyle(.white) : AnyShapeStyle(linkColor))
+            .buttonStyle(.borderless)
     }
 
     /// The deep green accent is unreadable on a dark list.
