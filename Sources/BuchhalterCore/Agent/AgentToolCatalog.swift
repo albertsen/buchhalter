@@ -66,7 +66,7 @@ public struct AgentToolCatalog: Sendable {
                     param("list", string("The list: reading, wantToRead, read, all, or a collection’s id. Without it, all books.")),
                     param("query", string("Text to search for.")),
                  ]),
-            tool("get_book", "Get Book", "Gives one book with every field: authors in order, readings with dates, stars and notes, collections, synopsis, the book’s note, whether it has a cover and the links to the user’s shops.",
+            tool("get_book", "Get Book", "Gives one book with every field: authors in order, readings with dates, stars and notes, collections, synopsis, the book’s note, whether it has a cover and its links.",
                  .read, [param("book_id", bookID, required: true)]),
             tool("get_cover", "Get Cover", "Gives a book’s cover as an image.",
                  .read, [param("book_id", bookID, required: true)]),
@@ -188,19 +188,19 @@ public struct AgentToolCatalog: Sendable {
                     param("list", listID, required: true),
                     param("mode", enumeration(["list", "grid"], "list or grid."), required: true),
                  ]),
-            tool("list_shops", "List Shops", "Lists the online shops a book’s page links to, in order, with their addresses.",
+            tool("list_links", "List Links", "Lists the links a book’s page shows, in order, with their addresses.",
                  .read, []),
-            tool("set_shops", "Set Shops", "Replaces the whole list of shops: to add, remove, rename or reorder, send the list as it should be. Or restore the four default shops with restore_defaults.",
+            tool("set_links", "Set Links", "Replaces the whole list of links: to add, remove, rename or reorder, send the list as it should be. Or restore the four default links with restore_defaults.",
                  .delete, [
-                    param("shops", .fields([
+                    param("links", .fields([
                         ("type", .string("array")),
                         ("items", object([
-                            param("name", string("The shop’s name."), required: true),
+                            param("name", string("The link’s name."), required: true),
                             param("address", string("The search address, starting with https:// or http://, with {search} where the book’s ISBN, or title and author, goes."), required: true),
                         ])),
-                        ("description", textValue("The shops, first link first.")),
+                        ("description", textValue("The links, first one first.")),
                     ])),
-                    param("restore_defaults", boolean("Restore the default shops instead.")),
+                    param("restore_defaults", boolean("Restore the default links instead.")),
                  ]),
             tool("set_library_order", "Set Library Order", "Sets the order of the Library rows in the sidebar. Rows left out go to the end.",
                  .change, [

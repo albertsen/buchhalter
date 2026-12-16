@@ -2,8 +2,8 @@ import SwiftData
 import SwiftUI
 import BuchhalterCore
 
-/// The links from a book to the user's shops; no section without a usable one.
-struct ShopLinksSection: View {
+/// The links from a book to the user's links; no section without a usable one.
+struct BookLinksSection: View {
     var book: Book
     @Query private var settings: [ListSettings]
 
@@ -16,19 +16,19 @@ struct ShopLinksSection: View {
     #endif
 
     var body: some View {
-        let links = ListSettings.shops(among: settings).compactMap { shop in
-            book.shopURL(shop).map { (shop: shop, url: $0) }
+        let links = ListSettings.links(among: settings).compactMap { link in
+            book.linkURL(link).map { (link: link, url: $0) }
         }
         if !links.isEmpty {
             VStack(alignment: .leading, spacing: 8) {
-                Text("Shops")
+                Text("Links")
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(.secondary)
                 FlowLayout(spacing: Self.spacing) {
-                    ForEach(links, id: \.shop.id) { link in
+                    ForEach(links, id: \.link.id) { link in
                         Link(destination: link.url) {
                             HStack(spacing: 3) {
-                                Text(verbatim: link.shop.trimmedName)
+                                Text(verbatim: link.link.trimmedName)
                                 Image(systemName: "arrow.up.right")
                                     .font(.system(size: Self.fontSize - 4, weight: .semibold))
                                     .accessibilityHidden(true)

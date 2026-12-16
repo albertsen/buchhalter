@@ -66,8 +66,8 @@ struct AgentEncoding {
         return .fields(pairs)
     }
 
-    /// With `shops`, also the links to the ones that are usable.
-    func full(_ book: Book, shops: [Shop]? = nil) -> JSONValue {
+    /// With `links`, also the links to the ones that are usable.
+    func full(_ book: Book, links: [BookLink]? = nil) -> JSONValue {
         var pairs: [(String, JSONValue?)] = [
             ("id", .string(book.id.uuidString)),
             ("title", .string(book.title)),
@@ -92,18 +92,18 @@ struct AgentEncoding {
             pairs.append(("status", .string(Self.statusValue(status))))
             pairs.append(("status_name", .string(statusName(status))))
         }
-        if let shops {
-            pairs.append(("shop_links", .array(shops.compactMap { shop in
-                guard let url = book.shopURL(shop) else { return nil }
-                return .fields([("name", .string(shop.trimmedName)), ("url", .string(url.absoluteString))])
+        if let links {
+            pairs.append(("links", .array(links.compactMap { link in
+                guard let url = book.linkURL(link) else { return nil }
+                return .fields([("name", .string(link.trimmedName)), ("url", .string(url.absoluteString))])
             })))
         }
         return .fields(pairs)
     }
 
-    func shops(_ shops: [Shop]) -> JSONValue {
-        .fields([("shops", .array(shops.map { shop in
-            .fields([("name", .string(shop.name)), ("address", .string(shop.address)), ("usable", .bool(shop.isUsable))])
+    func links(_ links: [BookLink]) -> JSONValue {
+        .fields([("links", .array(links.map { link in
+            .fields([("name", .string(link.name)), ("address", .string(link.address)), ("usable", .bool(link.isUsable))])
         }))])
     }
 

@@ -21,11 +21,14 @@ extension ListSettings {
     /// for one string would migrate the real library and add a CloudKit field
     /// for it. The attribute's name no longer fits; the key says what it holds.
     public static let sidebarOrderKey = "sidebarOrder"
-    /// The `key` of the row that holds the user's shops as JSON in
+    /// The `key` of the row that holds the user's links as JSON in
     /// `sortLevelsRaw`, for the same reason as `sidebarOrderKey`. No row until
     /// the user changes the list, so no device writes the defaults and they
     /// cannot appear twice.
-    public static let shopsKey = "shops"
+    public static let linksKey = "links"
+    /// What `linksKey` was while the links were called shops. Still read,
+    /// never written: an app from then, on another device, can write it.
+    static let formerLinksKey = "shops"
 
     /// Duplicates can exist (no unique constraint with CloudKit); the newest wins.
     @MainActor
@@ -60,11 +63,11 @@ extension ListSettings {
         return row.map { LibraryListOrder(raw: $0.sortLevelsRaw) } ?? LibraryListOrder()
     }
 
-    /// The user's shops in order; the newest row wins. Without one, the defaults.
+    /// The user's links in order; the newest row wins. Without one, the defaults.
     @MainActor
-    public static func shops(among settings: [ListSettings]) -> [Shop] {
-        let row = settings.filter { $0.collection == nil && $0.key == shopsKey }.max { $0.updatedAt < $1.updatedAt }
-        return row.map { Shop.decode($0.sortLevelsRaw) } ?? Shop.defaults
+    public static func links(among settings: [ListSettings]) -> [BookLink] {
+        let row = settings.filter { $0.collection == nil && ($0.key == linksKey || $0.key == formerLinksKey) }.max { $0.updatedAt < $1.updatedAt }
+        return row.map { BookLink.decode($0.sortLevelsRaw) } ?? BookLink.defaults
     }
 
     /// The list's own sort, or the old global one while it waits to be
@@ -145,17 +148,17 @@ extension Library {
         return all.contains { $0.collection == nil && $0.key == ListSettings.sidebarOrderKey }
     }
 
-    public func shops() -> [Shop] {
-        ListSettings.shops(among: (try? context.fetch(FetchDescriptor<ListSettings>())) ?? [])
+    public func links() -> [BookLink] {
+        ListSettings.links(among: (try? context.fetch(FetchDescriptor<ListSettings>())) ?? [])
     }
 
     /// Replaces the whole list. Like the sort, never on the undo stack.
-    public func setShops(_ shops: [Shop]) throws {
-        try setValue(Shop.encode(shops), forKey: ListSettings.shopsKey)
+    public func setLinks(_ links: [BookLink]) throws {
+        try setValue(BookLink.encode(links), forKey: ListSettings.linksKey)
     }
 
-    public func restoreDefaultShops() throws {
-        try setShops(Shop.defaults)
+    public func restoreDefaultLinks() throws {
+        try setLinks(BookLink.defaults)
     }
 
     /// Writes the one value of a row that is not a list's settings, into the

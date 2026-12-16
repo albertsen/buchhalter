@@ -2,25 +2,25 @@ import SwiftData
 import SwiftUI
 import BuchhalterCore
 
-/// The Shops pane: the online shops a book's page links to. Every change is
-/// saved at once. The Mac edits the selected shop under the list; iOS opens a
-/// page per shop.
-struct ShopsSettingsPane: View {
+/// The Links pane: the online links a book's page links to. Every change is
+/// saved at once. The Mac edits the selected link under the list; iOS opens a
+/// page per link.
+struct LinksSettingsPane: View {
     @Environment(\.modelContext) private var modelContext
     @Query private var settings: [ListSettings]
-    /// The Mac's selected row; on iOS the shop whose page is open.
+    /// The Mac's selected row; on iOS the link whose page is open.
     @State private var selection: UUID?
     @State private var isConfirmingRestore = false
 
-    private var shops: [Shop] { ListSettings.shops(among: settings) }
+    private var links: [BookLink] { ListSettings.links(among: settings) }
     private var library: Library { Library(context: modelContext, undoManager: nil) }
 
     var body: some View {
         content
-            .confirmationDialog("Restore the default shops?", isPresented: $isConfirmingRestore) {
+            .confirmationDialog("Restore the default links?", isPresented: $isConfirmingRestore) {
                 Button("Restore", role: .destructive) {
                     selection = nil
-                    try? library.restoreDefaultShops()
+                    try? library.restoreDefaultLinks()
                 }
                 Button("Cancel", role: .cancel) {}
             } message: {
@@ -30,24 +30,24 @@ struct ShopsSettingsPane: View {
 
     // MARK: Changes
 
-    private func change(_ edit: (inout [Shop]) -> Void) {
-        var list = library.shops()
+    private func change(_ edit: (inout [BookLink]) -> Void) {
+        var list = library.links()
         edit(&list)
-        try? library.setShops(list)
+        try? library.setLinks(list)
     }
 
-    /// Writes a shop's fields, unless it was removed meanwhile.
-    private func update(_ shop: Shop) {
+    /// Writes a link's fields, unless it was removed meanwhile.
+    private func update(_ link: BookLink) {
         change { list in
-            guard let index = list.firstIndex(where: { $0.id == shop.id }) else { return }
-            list[index] = shop
+            guard let index = list.firstIndex(where: { $0.id == link.id }) else { return }
+            list[index] = link
         }
     }
 
     private func add() {
-        let shop = Shop()
-        change { $0.append(shop) }
-        selection = shop.id
+        let link = BookLink()
+        change { $0.append(link) }
+        selection = link.id
     }
 
     private func remove(_ id: UUID) {
@@ -59,8 +59,8 @@ struct ShopsSettingsPane: View {
         change { $0.move(fromOffsets: source, toOffset: destination) }
     }
 
-    private func name(of shop: Shop) -> Text {
-        shop.trimmedName.isEmpty ? Text("New Shop") : Text(verbatim: shop.trimmedName)
+    private func name(of link: BookLink) -> Text {
+        link.trimmedName.isEmpty ? Text("New Link") : Text(verbatim: link.trimmedName)
     }
 
     #if os(macOS)
@@ -68,18 +68,18 @@ struct ShopsSettingsPane: View {
 
     private var content: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("A book’s page shows these shops, in this order. Drag to reorder.")
+            Text("A book’s page shows these links, in this order. Drag to reorder.")
                 .font(.system(size: 12))
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
-            // A fixed height: the window does not resize as shops come and go.
+            // A fixed height: the window does not resize as links come and go.
             List(selection: $selection) {
-                ForEach(shops) { shop in
+                ForEach(links) { link in
                     HStack(spacing: 10) {
-                        name(of: shop)
+                        name(of: link)
                             .lineLimit(1)
                             .frame(width: 120, alignment: .leading)
-                        Text(verbatim: shop.address)
+                        Text(verbatim: link.address)
                             .font(.system(size: 12))
                             .foregroundStyle(.secondary)
                             .lineLimit(1)
@@ -92,8 +92,8 @@ struct ShopsSettingsPane: View {
                     }
                     .font(.system(size: 13))
                     .frame(height: 24)
-                    .accessibilityAction(named: "Move Up") { shift(shop.id, by: -1) }
-                    .accessibilityAction(named: "Move Down") { shift(shop.id, by: 1) }
+                    .accessibilityAction(named: "Move Up") { shift(link.id, by: -1) }
+                    .accessibilityAction(named: "Move Down") { shift(link.id, by: 1) }
                 }
                 .onMove(perform: move)
             }
@@ -102,24 +102,24 @@ struct ShopsSettingsPane: View {
             .clipShape(RoundedRectangle(cornerRadius: 8))
             .overlay { RoundedRectangle(cornerRadius: 8).strokeBorder(Color.secondary.opacity(0.3)) }
             .overlay {
-                if shops.isEmpty { Text("No Shops").foregroundStyle(.secondary) }
+                if links.isEmpty { Text("No Links").foregroundStyle(.secondary) }
             }
             .onDeleteCommand { if let selection { remove(selection) } }
             HStack(spacing: 6) {
                 Button(action: add) { Image(systemName: "plus").frame(width: 14, height: 14) }
-                    .accessibilityLabel("Add Shop")
-                    .help("Add Shop")
+                    .accessibilityLabel("Add Link")
+                    .help("Add Link")
                 Button { if let selection { remove(selection) } } label: {
                     Image(systemName: "minus").frame(width: 14, height: 14)
                 }
                 .disabled(selected == nil)
-                .accessibilityLabel("Remove Shop")
-                .help("Remove Shop")
+                .accessibilityLabel("Remove Link")
+                .help("Remove Link")
                 Spacer()
-                Button("Restore Default Shops") { isConfirmingRestore = true }
+                Button("Restore Default Links") { isConfirmingRestore = true }
             }
-            // One set of fields per shop, so typed text never moves to another row.
-            ShopFields(shop: selected ?? Shop(), onChange: update)
+            // One set of fields per link, so typed text never moves to another row.
+            LinkFields(link: selected ?? BookLink(), onChange: update)
                 .id(selected?.id)
                 .disabled(selected == nil)
         }
@@ -129,10 +129,10 @@ struct ShopsSettingsPane: View {
         .frame(width: 620)
     }
 
-    private var selected: Shop? { shops.first { $0.id == selection } }
+    private var selected: BookLink? { links.first { $0.id == selection } }
 
     private func shift(_ id: UUID, by offset: Int) {
-        guard let index = shops.firstIndex(where: { $0.id == id }), shops.indices.contains(index + offset) else { return }
+        guard let index = links.firstIndex(where: { $0.id == id }), links.indices.contains(index + offset) else { return }
         move(from: IndexSet(integer: index), to: offset > 0 ? index + 2 : index - 1)
     }
     #else
@@ -142,15 +142,15 @@ struct ShopsSettingsPane: View {
 
     private var content: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("A book’s page shows these shops, in this order. Drag to reorder, swipe to delete.")
+            Text("A book’s page shows these links, in this order. Drag to reorder, swipe to delete.")
                 .font(.system(size: 12))
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             List {
-                ForEach(shops) { shop in
-                    Button { selection = shop.id } label: {
+                ForEach(links) { link in
+                    Button { selection = link.id } label: {
                         HStack {
-                            name(of: shop).foregroundStyle(.primary)
+                            name(of: link).foregroundStyle(.primary)
                             Spacer()
                             Image(systemName: "chevron.right")
                                 .font(.footnote.weight(.semibold))
@@ -171,26 +171,26 @@ struct ShopsSettingsPane: View {
             .listStyle(.plain)
             .environment(\.defaultMinListRowHeight, Self.rowHeight)
             .scrollDisabled(true)
-            .frame(height: Self.rowHeight * CGFloat(max(shops.count, 1)))
+            .frame(height: Self.rowHeight * CGFloat(max(links.count, 1)))
             .clipShape(RoundedRectangle(cornerRadius: 8))
             .overlay { RoundedRectangle(cornerRadius: 8).strokeBorder(Color.secondary.opacity(0.3)) }
             .overlay {
-                if shops.isEmpty { Text("No Shops").foregroundStyle(.secondary) }
+                if links.isEmpty { Text("No Links").foregroundStyle(.secondary) }
             }
-            Button("Add Shop", action: add)
+            Button("Add Link", action: add)
                 .frame(minHeight: 36)
-            Button("Restore Default Shops") { isConfirmingRestore = true }
+            Button("Restore Default Links") { isConfirmingRestore = true }
                 .frame(minHeight: 36)
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 16)
         .navigationDestination(item: $selection) { id in
-            if let shop = shops.first(where: { $0.id == id }) {
+            if let link = links.first(where: { $0.id == id }) {
                 ScrollView {
-                    ShopFields(shop: shop, onChange: update)
+                    LinkFields(link: link, onChange: update)
                         .padding(20)
                 }
-                .navigationTitle("Shop")
+                .navigationTitle("Link")
                 .navigationBarTitleDisplayMode(.inline)
             }
         }
@@ -200,12 +200,12 @@ struct ShopsSettingsPane: View {
 
 // MARK: Fields
 
-/// Name and address of one shop. Each keystroke is saved, so closing the
+/// Name and address of one link. Each keystroke is saved, so closing the
 /// window loses nothing; what is wrong with an address shows once the field
 /// is left.
-private struct ShopFields: View {
-    var shop: Shop
-    var onChange: (Shop) -> Void
+private struct LinkFields: View {
+    var link: BookLink
+    var onChange: (BookLink) -> Void
 
     @State private var name: String
     @State private var address: String
@@ -213,16 +213,16 @@ private struct ShopFields: View {
 
     private enum Field { case name, address }
 
-    init(shop: Shop, onChange: @escaping (Shop) -> Void) {
-        self.shop = shop
+    init(link: BookLink, onChange: @escaping (BookLink) -> Void) {
+        self.link = link
         self.onChange = onChange
-        _name = State(initialValue: shop.name)
-        _address = State(initialValue: shop.address)
+        _name = State(initialValue: link.name)
+        _address = State(initialValue: link.address)
     }
 
     /// Nothing while the address is being typed, or before there is one.
-    private var problem: Shop.AddressProblem? {
-        focus == .address || address.isEmpty ? nil : Shop(address: address).addressProblem
+    private var problem: BookLink.AddressProblem? {
+        focus == .address || address.isEmpty ? nil : BookLink(address: address).addressProblem
     }
 
     var body: some View {
@@ -232,13 +232,13 @@ private struct ShopFields: View {
             .onChange(of: name) { save() }
             .onChange(of: address) { save() }
             // A change from another device shows, unless the field is being typed in.
-            .onChange(of: shop.name) { if focus != .name { name = shop.name } }
-            .onChange(of: shop.address) { if focus != .address { address = shop.address } }
+            .onChange(of: link.name) { if focus != .name { name = link.name } }
+            .onChange(of: link.address) { if focus != .address { address = link.address } }
     }
 
     private func save() {
-        guard name != shop.name || address != shop.address else { return }
-        onChange(Shop(id: shop.id, name: name, address: address))
+        guard name != link.name || address != link.address else { return }
+        onChange(BookLink(id: link.id, name: name, address: address))
     }
 
     private var nameField: some View {
@@ -265,7 +265,7 @@ private struct ShopFields: View {
         Group {
             switch problem {
             case nil: Text("{search} is replaced with the book’s ISBN, or without one with its title and first author.")
-            case .missingPlaceholder: Text("The address needs {search}. Until then the shop is not shown on books.")
+            case .missingPlaceholder: Text("The address needs {search}. Until then the link is not shown on books.")
             case .missingScheme: Text("The address must start with https:// or http://.")
             case .notAnAddress: Text("This is not a web address.")
             }

@@ -25,7 +25,7 @@ The app needs the `com.apple.security.network.server` entitlement to listen.
 - A feature that adds something the user can do in the window adds its tool to `AgentToolCatalog` and `AgentTools`. Each tool is a read, a change or a delete, which sets its MCP annotations.
 - Calls run on the main context through `Library` without an undo manager: saved at once, not on the window's undo stack. One connection's calls run one at a time, in order.
 - Collections nest: `list_lists` gives each with `parent_id` and `path`, in tree order; `create_collection` takes `parent_id`; `move_collection` takes `parent_id` (empty for the top level), `position` among siblings, or both; `delete_collection` takes the collections inside with it, and with `books` also their books (`only_here` or `all`; the default keeps them). `remove_from_collection` refuses, and changes nothing, for a book that is only in a collection inside the given one.
-- `list_shops` and `set_shops` (the whole list, or `restore_defaults`; delete kind, because it can remove shops). `get_book` adds `shop_links`.
+- `list_links` and `set_links` (the whole list, or `restore_defaults`; delete kind, because it can remove links). `get_book` adds `links`.
 - `look_up_book` with `query` runs the window's book search (`BookLookup.search`, all sources that are on); with `isbn` or `title` it runs like Complete.
 - Lookup results are kept per connection (the last 200, by `record_id`) for `fill_from_lookup`. A book added from one has origin `assistant` and the record id as origin note.
 - `set_cover` takes a URL or a file. The helper turns a file into `image_base64`; the app never opens a path.

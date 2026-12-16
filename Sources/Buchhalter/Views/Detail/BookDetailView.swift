@@ -58,7 +58,7 @@ struct BookDetailView: View {
                 NoteSection(model: model, book: book)
                 SynopsisSection(model: model, book: book)
                 CollectionChips(model: model, book: book, collections: collections)
-                ShopLinksSection(book: book)
+                BookLinksSection(book: book)
                 ReadingsSection(model: model, book: book)
             }
             .padding(.horizontal, isCompact ? 20 : 32)
