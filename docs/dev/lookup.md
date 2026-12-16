@@ -49,7 +49,7 @@ Mac only. The core's `Completion/` area runs Complete over a list, a collection 
 
 ## Find Cover
 
-Offered over a book without a cover (on hover on the Mac, on a tap on iOS) and in the cover's context menu (`BookLookup.findCover`). It searches by the ISBN, then by title and authors (`LookupQuery.coverQueries`, the title cut at the first colon or parenthesis). Each search asks every source that is on and takes the first cover that downloads: the matching editions' own covers first (at most 5 per source and search), then Open Library's work cover, which can show another edition. Unlike Complete it falls through to the next source when one has no cover. No cover gives "No cover found", with an Open Settings… button when Google Books has no key or is off. A cover set by hand while it runs wins.
+Offered over a book without a cover (on hover on the Mac, on a tap on iOS), in the cover's context menu and in the cover row of Add and Edit Book (`BookLookup.findCover`). It searches by the ISBN, then by title and authors (`LookupQuery.coverQueries`, the title cut at the first colon or parenthesis). Each search asks every source that is on and takes the first cover that downloads: the matching editions' own covers first (at most 5 per source and search), then Open Library's work cover, which can show another edition. Unlike Complete it falls through to the next source when one has no cover. No cover gives "No cover found", with an Open Settings… button when Google Books has no key or is off. A cover set by hand while it runs wins.
 
 ## Google Books
 

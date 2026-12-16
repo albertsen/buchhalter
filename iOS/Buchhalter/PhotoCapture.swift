@@ -7,10 +7,12 @@ import UIKit
 
 /// The editor's cover as a button: a tap opens Choose Photo… (the photo
 /// library, no permission needed), Take Photo… (the camera, when the device
-/// has one) and Remove Image.
+/// has one), then Find Cover without a cover and Remove Image with one.
 struct PhoneCoverMenu<Cover: View>: View {
     var hasCover: Bool
+    var canFind: Bool
     var onImage: (Data) -> Void
+    var onFind: () -> Void
     var onRemove: () -> Void
     @ViewBuilder var cover: () -> Cover
     @State private var item: PhotosPickerItem?
@@ -25,6 +27,9 @@ struct PhoneCoverMenu<Cover: View>: View {
             }
             if hasCover {
                 Button("Remove Image", systemImage: "trash", role: .destructive, action: onRemove)
+            } else {
+                Button("Find Cover", systemImage: "magnifyingglass", action: onFind)
+                    .disabled(!canFind)
             }
         } label: {
             cover()

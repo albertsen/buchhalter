@@ -53,6 +53,7 @@ struct BookEditorSheet: View {
     @State private var duplicates: DuplicateIndex
     @State private var usedLanguages: [String]
     @State private var lookup = LookupModel()
+    @State private var coverSearch = CoverSearch()
     @FocusState private var isbnFocused: Bool
     @State private var isbnLeft = false
     @State private var isScanning = false
@@ -112,6 +113,16 @@ struct BookEditorSheet: View {
 
     /// What Complete would search for, or nil while the sheet has too little.
     private var lookupQuery: LookupQuery? { LookupQuery(draft: draft, pendingAuthor: pendingAuthor) }
+
+    /// Find Cover's searches, counting the author text not yet turned into a chip.
+    private var coverQueries: [LookupQuery] {
+        var searched = draft
+        let pending = AuthorName.normalize(pendingAuthor)
+        if !pending.isEmpty {
+            searched.authors.append(AuthorDraft(name: pending, sortName: AuthorName.guessSortName(pending)))
+        }
+        return LookupQuery.coverQueries(for: searched)
+    }
 
     private func isFilled(_ field: LookupField) -> Bool {
         lookup.result?.isHighlighted(field, in: draft) ?? false
@@ -303,7 +314,10 @@ struct BookEditorSheet: View {
         .onChange(of: draft.title) { lookup.clearHint() }
         .onChange(of: draft.authors) { lookup.clearHint() }
         .onChange(of: draft.isbnText) { lookup.clearHint() }
-        .onDisappear { lookup.stop() }
+        .onDisappear {
+            lookup.stop()
+            coverSearch.stop()
+        }
         .onAppear {
             if focusISBN { isbnFocused = true }
             // A scanned ISBN is looked up at once.
@@ -471,6 +485,7 @@ struct BookEditorSheet: View {
             CoverPicker(
                 coverData: $draft.coverData, title: draft.title,
                 author: draft.authors.map(\.name).joined(separator: ", "),
+                queries: coverQueries, language: draft.language, search: coverSearch,
                 highlighted: isFilled(.cover), offer: coverOffer
             )
         }
