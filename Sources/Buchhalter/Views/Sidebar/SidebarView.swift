@@ -153,7 +153,7 @@ struct SidebarView: View {
     private var collectionRows: some View {
         let tree = CollectionTree(collections)
         ForEach(tree.roots) { collection in
-            CollectionRow(model: model, collection: collection, tree: tree, count: counts[.collection(collection.id)] ?? 0)
+            CollectionRow(model: model, collection: collection, tree: tree, count: counts[.collection(collection.id)] ?? 0, marksInside: true)
                 .tag(LibraryListID.collection(collection.id))
         }
         .onMove { offsets, destination in
@@ -189,6 +189,9 @@ struct SidebarView: View {
             Text(counts[list] ?? 0, format: .number)
                 .foregroundStyle(.secondary)
                 .monospacedDigit()
+            #if os(iOS)
+            InsideMark(isShown: false)
+            #endif
         }
         .tag(list)
     }

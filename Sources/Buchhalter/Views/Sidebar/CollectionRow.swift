@@ -10,6 +10,9 @@ struct CollectionRow: View {
     var collection: Collection
     var tree: CollectionTree
     var count: Int
+    /// Whether the row itself marks that there are collections inside. Off in
+    /// an open collection, where every row is a link with the system's chevron.
+    var marksInside = false
     @State private var name = ""
     @State private var error: String?
     @State private var isDropTarget = false
@@ -40,6 +43,11 @@ struct CollectionRow: View {
             Text(count, format: .number)
                 .foregroundStyle(.secondary)
                 .monospacedDigit()
+            #if os(iOS)
+            if marksInside {
+                InsideMark(isShown: !tree.children(of: collection).isEmpty)
+            }
+            #endif
         }
         .padding(.vertical, 1)
         .background(isDropTarget ? Theme.accent.opacity(0.25) : Color.clear, in: RoundedRectangle(cornerRadius: 5))
@@ -81,6 +89,23 @@ struct CollectionRow: View {
         }
     }
 }
+
+#if os(iOS)
+/// The ">" after the count of a sidebar row with collections inside. It keeps
+/// its room when hidden, so the counts stay in one column.
+struct InsideMark: View {
+    var isShown: Bool
+
+    var body: some View {
+        Image(systemName: "chevron.right")
+            .font(.footnote.weight(.semibold))
+            .foregroundStyle(.tertiary)
+            .opacity(isShown ? 1 : 0)
+            .accessibilityHidden(!isShown)
+            .accessibilityLabel("Has collections inside")
+    }
+}
+#endif
 
 /// What a right click (or long press) on a collection offers.
 struct CollectionMenu: View {

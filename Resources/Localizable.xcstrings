@@ -5105,6 +5105,22 @@
         }
       }
     },
+    "Has collections inside" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enthält Sammlungen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Has collections inside"
+          }
+        }
+      }
+    },
     "Hide" : {
       "localizations" : {
         "de" : {

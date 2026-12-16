@@ -109,7 +109,7 @@ The Mac sidebar SHALL show the system's disclosure triangle on a collection with
 - **THEN** it is still open
 
 ### Requirement: iPhone and iPad drill down
-On iPhone and iPad the Library screen and sidebar SHALL list only top-level collections, without triangles. An open collection SHALL show its direct collections under "Collections" / „Sammlungen“, above its books under "Books" / „Bücher“. Tapping one opens it; back returns to its parent. A long press offers the collection's menu.
+On iPhone and iPad the Library screen and sidebar SHALL list only top-level collections, without triangles. A collection with collections inside SHALL show a ">" after its count of all books, those inside included. An open collection SHALL show its direct collections under "Collections" / „Sammlungen“, above its books under "Books" / „Bücher“. Tapping one opens it; back returns to its parent. A long press offers the collection's menu.
 
 #### Scenario: Drill down
 - **WHEN** the user taps "Classics", then "Russian"
