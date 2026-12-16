@@ -10,15 +10,6 @@ import Foundation
 /// walk can loop and no collection disappears in the meantime.
 @MainActor
 public struct CollectionTree {
-    /// A line of an indented list: the Mac sidebar's and the menus'.
-    public struct Row: Identifiable {
-        public let collection: Collection
-        /// 0 at the top level.
-        public let level: Int
-        public let hasChildren: Bool
-        public var id: UUID { collection.id }
-    }
-
     /// Between the names of a path: "Classics › Russian".
     public static let pathSeparator = " \u{203A} "
 
@@ -68,21 +59,6 @@ public struct CollectionTree {
     /// Every collection, each followed by what is inside it.
     public var flattened: [Collection] {
         roots.flatMap { [$0] + descendants(of: $0) }
-    }
-
-    /// The rows of the folded tree: what is inside a collection shows only
-    /// while the collection is in `open`.
-    public func rows(open: Set<UUID>) -> [Row] {
-        var result: [Row] = []
-        func append(_ collections: [Collection], level: Int) {
-            for collection in collections {
-                let inside = children(of: collection)
-                result.append(Row(collection: collection, level: level, hasChildren: !inside.isEmpty))
-                if open.contains(collection.id) { append(inside, level: level + 1) }
-            }
-        }
-        append(roots, level: 0)
-        return result
     }
 
     // MARK: Moving

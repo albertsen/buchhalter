@@ -30,14 +30,10 @@ struct NestedCollectionTests {
         "Classics › Russian › Short Stories", "Owned",
     ]
 
-    @Test func theTreeKeepsOrderAndFolds() throws {
+    @Test func theTreeKeepsOrder() throws {
         let s = try Sample()
         #expect(s.paths == original)
         let tree = s.t.library.collectionTree()
-        #expect(tree.rows(open: []).map(\.collection.name) == ["Classics", "Owned"])
-        let rows = tree.rows(open: [s.classics.id])
-        #expect(rows.map(\.level) == [0, 1, 1, 0])
-        #expect(rows.map(\.hasChildren) == [true, false, true, false])
         #expect(tree.moveTargets(for: s.russian).map(\.name) == ["Classics", "English", "Owned"])
     }
 

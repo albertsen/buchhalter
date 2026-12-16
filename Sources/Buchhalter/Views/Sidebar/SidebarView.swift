@@ -26,6 +26,26 @@ struct SidebarView: View {
         if open { ids.insert(id) } else { ids.remove(id) }
         openRaw = ids.map(\.uuidString).sorted().joined(separator: ",")
     }
+
+    /// Folds a collection out or in; one with nothing inside stays as it is.
+    private func toggleOpen(_ id: UUID) {
+        guard collections.contains(where: { $0.parent?.id == id }) else { return }
+        setOpen(id, !openIDs.contains(id))
+    }
+
+    @ViewBuilder
+    private func rowMenu(_ list: LibraryListID?) -> some View {
+        switch list {
+        case .collection(let id):
+            if let collection = collections.first(where: { $0.id == id }) {
+                CollectionMenu(model: model, collection: collection, tree: CollectionTree(collections))
+            }
+        case .authors, nil:
+            EmptyView()
+        case let list?:
+            CompleteBooksMenuItem(model: model, target: .list(list))
+        }
+    }
     #endif
 
     /// The user's order of the Library rows (`LibraryListOrder`).
@@ -57,6 +77,13 @@ struct SidebarView: View {
         }
         .listStyle(.sidebar)
         #if os(macOS)
+        // The list's menu, not the rows': only this way does a double click
+        // reach a row without breaking its selection.
+        .contextMenu(forSelectionType: LibraryListID.self) { ids in
+            rowMenu(ids.first)
+        } primaryAction: { ids in
+            if case .collection(let id) = ids.first { toggleOpen(id) }
+        }
         .onChange(of: model.creatingCollectionIn) { _, parent in
             if let parent { setOpen(parent, true) }
         }
@@ -93,63 +120,14 @@ struct SidebarView: View {
     // MARK: Collections
 
     #if os(macOS)
-    /// A line of the folded tree, or the name field of a new collection at
-    /// its future place.
-    private enum Entry: Identifiable {
-        case row(CollectionTree.Row)
-        case newField(parent: UUID?, level: Int)
-
-        var id: String {
-            switch self {
-            case .row(let row): row.id.uuidString
-            case .newField: "new"
-            }
-        }
-    }
-
-    private func entries(_ tree: CollectionTree) -> [Entry] {
-        let rows = tree.rows(open: openIDs)
-        var result = rows.map(Entry.row)
-        if let parent = model.creatingCollectionIn, let index = rows.firstIndex(where: { $0.id == parent }) {
-            // After everything that shows inside the parent.
-            let level = rows[index].level
-            let end = rows[(index + 1)...].firstIndex { $0.level <= level } ?? rows.count
-            result.insert(.newField(parent: parent, level: level + 1), at: end)
-        }
-        if model.isCreatingCollection { result.append(.newField(parent: nil, level: 0)) }
-        return result
-    }
-
     private var collectionRows: some View {
         let tree = CollectionTree(collections)
-        let entries = entries(tree)
-        return ForEach(entries) { entry in
-            switch entry {
-            case .row(let row):
-                CollectionRow(
-                    model: model, collection: row.collection, tree: tree,
-                    count: counts[.collection(row.id)] ?? 0, level: row.level,
-                    isOpen: row.hasChildren ? openIDs.contains(row.id) : nil,
-                    toggle: { setOpen(row.id, !openIDs.contains(row.id)) }
-                )
-                .tag(LibraryListID.collection(row.id))
-            case .newField(let parent, let level):
-                NewCollectionRow(model: model, parentID: parent)
-                    .padding(.leading, CollectionRow.indent(level))
-            }
-        }
-        // A drop between rows: in front of the row below, as its sibling.
-        .dropDestination(for: LibraryDragItem.self) { items, index in
-            let below = entries.dropFirst(index).lazy.compactMap { entry -> Collection? in
-                if case .row(let row) = entry { row.collection } else { nil }
-            }.first
-            model.attempt {
-                for item in items where item.kind == .collection {
-                    if let dragged = library?.collection(withID: item.id) {
-                        try library?.placeCollection(dragged, before: below)
-                    }
-                }
-            }
+        return Group {
+            CollectionLevel(
+                model: model, tree: tree, parent: nil, counts: counts,
+                isOpen: { id in Binding(get: { openIDs.contains(id) }, set: { setOpen(id, $0) }) }
+            )
+            if model.isCreatingCollection { NewCollectionRow(model: model) }
         }
     }
 
@@ -213,15 +191,61 @@ struct SidebarView: View {
                 .monospacedDigit()
         }
         .tag(list)
-        #if os(macOS)
-        .contextMenu {
-            if list != .authors { CompleteBooksMenuItem(model: model, target: .list(list)) }
-        }
-        #endif
     }
 }
 
-/// The inline name field for a new collection at the end of the list.
+#if os(macOS)
+/// The collections inside `parent` (the top level for nil), each folding out to
+/// its own level. The system draws the triangles and indents the levels.
+private struct CollectionLevel: View {
+    @Environment(\.library) private var library
+    var model: WindowModel
+    var tree: CollectionTree
+    var parent: Collection?
+    var counts: [LibraryListID: Int]
+    var isOpen: (UUID) -> Binding<Bool>
+
+    var body: some View {
+        let siblings = tree.children(of: parent)
+        ForEach(siblings) { collection in
+            // A collection with nothing inside yet gets a triangle for the name field.
+            if !tree.children(of: collection).isEmpty || model.creatingCollectionIn == collection.id {
+                DisclosureGroup(isExpanded: isOpen(collection.id)) {
+                    CollectionLevel(model: model, tree: tree, parent: collection, counts: counts, isOpen: isOpen)
+                    if model.creatingCollectionIn == collection.id {
+                        NewCollectionRow(model: model, parentID: collection.id)
+                    }
+                } label: {
+                    row(collection)
+                }
+            } else {
+                row(collection)
+            }
+        }
+        // A drop between rows: in front of the row below, or last on this level.
+        .dropDestination(for: LibraryDragItem.self) { items, index in
+            model.attempt {
+                for item in items where item.kind == .collection {
+                    guard let library, let dragged = library.collection(withID: item.id),
+                          tree.canMove(dragged, into: parent) else { continue }
+                    if siblings.indices.contains(index) {
+                        try library.placeCollection(dragged, before: siblings[index])
+                    } else {
+                        try library.moveCollection(dragged, into: parent)
+                    }
+                }
+            }
+        }
+    }
+
+    private func row(_ collection: Collection) -> some View {
+        CollectionRow(model: model, collection: collection, tree: tree, count: counts[.collection(collection.id)] ?? 0)
+            .tag(LibraryListID.collection(collection.id))
+    }
+}
+#endif
+
+/// The inline name field for a new collection at the end of its level.
 struct NewCollectionRow: View {
     var model: WindowModel
     /// The collection it goes inside; nil for the top level.

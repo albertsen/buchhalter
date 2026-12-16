@@ -4977,22 +4977,6 @@
         }
       }
     },
-    "Hide Collections Inside" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sammlungen darin ausblenden"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hide Collections Inside"
-          }
-        }
-      }
-    },
     "Hide Keyboard" : {
       "localizations" : {
         "de" : {
@@ -8069,22 +8053,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Show Book"
-          }
-        }
-      }
-    },
-    "Show Collections Inside" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sammlungen darin einblenden"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Show Collections Inside"
           }
         }
       }

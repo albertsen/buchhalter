@@ -2,20 +2,14 @@ import SwiftUI
 import BuchhalterCore
 
 /// A collection in the sidebar, and on iOS in the collection it is inside:
-/// name and count, an inline rename field, a context menu, and on the Mac a
-/// triangle and a drop target.
+/// name and count, an inline rename field and a drop target. On the Mac the
+/// sidebar's list gives it its context menu and folds it.
 struct CollectionRow: View {
     @Environment(\.library) private var library
     var model: WindowModel
     var collection: Collection
     var tree: CollectionTree
     var count: Int
-    /// The Mac sidebar's indentation; 0 at the top level.
-    var level = 0
-    /// The Mac sidebar's triangle: whether it is open. Nil on a collection
-    /// with nothing inside. It sits in the sidebar's margin, so it moves nothing.
-    var isOpen: Bool? = nil
-    var toggle: () -> Void = {}
     @State private var name = ""
     @State private var error: String?
     @State private var isDropTarget = false
@@ -29,18 +23,14 @@ struct CollectionRow: View {
                     onCancel: { model.renamingCollectionID = nil }
                 )
                 .onAppear { name = collection.name; error = nil }
-                #if os(macOS)
-                .padding(.leading, Self.indent(level))
-                #endif
             } else {
                 row
             }
         }
-        .contextMenu { menu }
+        #if os(iOS)
+        .contextMenu { CollectionMenu(model: model, collection: collection, tree: tree) }
+        #endif
     }
-
-    static func indent(_ level: Int) -> CGFloat { CGFloat(level) * 16 }
-    private static let triangleWidth: CGFloat = 12
 
     private var row: some View {
         HStack(spacing: 6) {
@@ -51,9 +41,6 @@ struct CollectionRow: View {
                 .foregroundStyle(.secondary)
                 .monospacedDigit()
         }
-        #if os(macOS)
-        .padding(.leading, Self.indent(level))
-        #endif
         .padding(.vertical, 1)
         .background(isDropTarget ? Theme.accent.opacity(0.25) : Color.clear, in: RoundedRectangle(cornerRadius: 5))
         #if os(macOS)
@@ -62,31 +49,7 @@ struct CollectionRow: View {
         .dropDestination(for: LibraryDragItem.self) { items, _ in
             drop(items)
         } isTargeted: { isDropTarget = $0 }
-        #if os(macOS)
-        // Left of the folder, in the margin: the top level lines up with the
-        // Library rows, with or without a triangle.
-        .overlay(alignment: .leading) {
-            triangle.offset(x: Self.indent(level) - Self.triangleWidth)
-        }
-        #endif
     }
-
-    #if os(macOS)
-    @ViewBuilder
-    private var triangle: some View {
-        if let isOpen {
-            Button(action: toggle) {
-                Image(systemName: isOpen ? "chevron.down" : "chevron.right")
-                    .font(.system(size: 9, weight: .semibold))
-                    .foregroundStyle(.secondary)
-                    .frame(width: Self.triangleWidth, height: 14)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel(isOpen ? Text("Hide Collections Inside") : Text("Show Collections Inside"))
-        }
-    }
-    #endif
 
     /// A book goes into the collection; a collection moves inside it, unless
     /// that would put it inside itself or it is there already.
@@ -108,8 +71,25 @@ struct CollectionRow: View {
         return true
     }
 
-    @ViewBuilder
-    private var menu: some View {
+    private func rename() {
+        guard let library else { return }
+        do {
+            try library.renameCollection(collection, to: name)
+            model.renamingCollectionID = nil
+        } catch {
+            self.error = error.localizedDescription
+        }
+    }
+}
+
+/// What a right click (or long press) on a collection offers.
+struct CollectionMenu: View {
+    @Environment(\.library) private var library
+    var model: WindowModel
+    var collection: Collection
+    var tree: CollectionTree
+
+    var body: some View {
         #if os(macOS)
         CompleteBooksMenuItem(model: model, target: .list(.collection(collection.id)))
         Divider()
@@ -141,16 +121,6 @@ struct CollectionRow: View {
                 model.attempt { try library?.moveCollection(collection, into: parent) }
             }
         )) { title }
-    }
-
-    private func rename() {
-        guard let library else { return }
-        do {
-            try library.renameCollection(collection, to: name)
-            model.renamingCollectionID = nil
-        } catch {
-            self.error = error.localizedDescription
-        }
     }
 }
 

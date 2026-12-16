@@ -98,7 +98,11 @@ Book menus, the book editor's collection picker, chips and "Move To" SHALL name 
 - **THEN** its chip reads "Classics › Russian"
 
 ### Requirement: The Mac sidebar folds out
-The Mac sidebar SHALL show a triangle on a collection with collections inside, indent each level, and remember on that Mac which are open. No row SHALL move sideways when a collection gets or loses its first child.
+The Mac sidebar SHALL show the system's disclosure triangle on a collection with collections inside, indent each level, and remember on that Mac which are open. A click on the triangle or a double click on the row SHALL fold it out or in.
+
+#### Scenario: Double click
+- **WHEN** the user double clicks "Classics", which is folded in
+- **THEN** the collections inside it show
 
 #### Scenario: Relaunch
 - **WHEN** the user opens "Classics" and relaunches
